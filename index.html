@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v6 -->
+<!-- Version: v7 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -17,7 +17,7 @@
   })();
 </script>
 <style>
-  /* Theme: Sumi & Washi — Cinnabar Vermilion (Primary) + Aizome Indigo (Secondary) */
+  /* Theme: Sumi & Washi — Cinnabar Vermilion (Primary), Aizome Indigo (Secondary), Ochre Gold (Highlights) */
   :root {
     --bg: #faf8f4;
     --surface: #f1eee7;
@@ -29,7 +29,8 @@
     --border-strong: #c9c2b5;
 
     --accent: #a83529;    /* Primary hierarchy: H2 chapters, Tier 1 cards, progress bar */
-    --accent-2: #265073;  /* Secondary hierarchy: H3 subsections, links, Tier 2 & Skill cards */
+    --accent-2: #265073;  /* Secondary hierarchy: H3 subsections, point labels, links, Tier 2 & Skill cards */
+    --hl: #8a5600;        /* Inline highlights: key values, numbers, and terms (regular weight, no bold) */
 
     --note-bg: #fbf4e4;   --note-bar: #b37a18;
     --terms-bg: #f2efe9;  --terms-bar: #7c766c;
@@ -51,6 +52,7 @@
 
       --accent: #e67667;
       --accent-2: #82b0db;
+      --hl: #e0b458;
 
       --note-bg: #221d14;   --note-bar: #d49b38;
       --terms-bg: #191b20;  --terms-bar: #6e7380;
@@ -69,6 +71,7 @@
 
     --accent: #e67667;
     --accent-2: #82b0db;
+    --hl: #e0b458;
 
     --note-bg: #221d14;   --note-bar: #d49b38;
     --terms-bg: #191b20;  --terms-bar: #6e7380;
@@ -284,7 +287,7 @@
   }
   a:hover { text-decoration-color: var(--accent-2); }
 
-  /* Typographic & Color Hierarchy */
+  /* Typographic & Color Hierarchy — Bold reserved strictly for headings & point labels */
   h1, h2, h3, h4 {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     letter-spacing: -0.02em;
@@ -374,7 +377,28 @@
     color: var(--heading);
   }
 
-  /* Unified subtle inline tags (replaces multi-color element spans) */
+  /* Option A: Tinted Point Headings (Bold + Secondary Accent) */
+  .label {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    color: var(--accent-2);
+  }
+  .data-note .label { color: var(--note-bar); }
+
+  /* Inline Term & Value Highlights (Color only, regular weight — no bold) */
+  .hl {
+    color: var(--hl);
+    font-weight: 400;
+  }
+
+  /* Table Row Labels (Heading weight) */
+  .row-head {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-weight: 700;
+    color: var(--heading);
+  }
+
+  /* Unified subtle inline tags */
   .elem-tag {
     display: inline-block;
     color: var(--heading);
@@ -382,7 +406,7 @@
     border: 1px solid var(--border);
     padding: 0.04em 0.48em;
     border-radius: 6px;
-    font-weight: 600;
+    font-weight: 500;
     font-size: 0.9em;
     line-height: 1.45;
     white-space: nowrap;
@@ -415,7 +439,7 @@
     border-left: none;
     scroll-margin-top: calc(var(--header-h) + 32px);
   }
-  .attr-card.tier-1 h4 { color: var(--heading); }
+  .attr-card.tier-1 h4,
   .attr-card.tier-2 h4 { color: var(--heading); }
   .attr-card p {
     margin: 0 0 0.55rem;
@@ -431,7 +455,7 @@
   .attr-card li:last-child { margin-bottom: 0; }
 
   p { margin: 0.65rem 0 1rem; text-wrap: pretty; }
-  strong { font-weight: 600; color: var(--heading); }
+  strong { font-weight: 700; color: var(--heading); }
 
   ul, ol { padding-left: 1.25rem; margin: 0.5rem 0 1.15rem; }
   li { margin-bottom: 0.45rem; }
@@ -645,7 +669,7 @@
 <p class="intro">This guide focuses exclusively on High-Tier Arcana.</p>
 
 <div class="callout data-note">
-  <p><strong>⚠️ Data note:</strong> The ranges in this guide are based on observation of thousands of runes. If you get values outside them, you are either very lucky or very unlucky.</p>
+  <p><span class="label">⚠️ Data note:</span> The ranges in this guide are based on observation of thousands of runes. If you get values outside them, you are either very lucky or very unlucky.</p>
 </div>
 
 <nav class="quick-nav" aria-label="Quick chapters">
@@ -664,30 +688,30 @@
 <div class="callout key-terms">
   <p class="title">💡 Key Terms</p>
   <ul>
-    <li><strong>Arcana skill:</strong> the special skill that activates during Boss battles.</li>
-    <li><strong>Rune set:</strong> the runes needed to activate an arcana skill. A high-tier set is 4 runes, one per element.</li>
-    <li><strong>Activation:</strong> the moment the skill takes effect, once its condition is met and its countdown has finished.</li>
-    <li><strong>Tier:</strong> Low, Mid, or High. Higher tiers need more runes, and high-tier skills generally need a Ninja of the matching element.</li>
+    <li><span class="label">Arcana skill:</span> the special skill that activates during Boss battles.</li>
+    <li><span class="label">Rune set:</span> the runes needed to activate an arcana skill. A high-tier set is <span class="hl">4 runes</span>, one per element.</li>
+    <li><span class="label">Activation:</span> the moment the skill takes effect, once its condition is met and its countdown has finished.</li>
+    <li><span class="label">Tier:</span> Low, Mid, or High. Higher tiers need more runes, and high-tier skills generally need a Ninja of the matching element.</li>
   </ul>
 </div>
 
 <ul>
-  <li>Arcana is a <strong>battle buff system</strong> built around <strong>4 rune slots</strong>.</li>
+  <li>Arcana is a battle buff system built around <span class="hl">4 rune slots</span>.</li>
   <li>Equipping a full rune set unlocks a special skill that activates during Boss battles.</li>
   <li>The runes in a set also provide stat bonuses and attribute effects.</li>
 </ul>
 
 <h3 id="11-arcana-tiers-and-activation-requirements">1.1 Arcana Tiers and Activation Requirements</h3>
-<p>Arcana is divided into <strong>Low</strong>, <strong>Mid</strong>, and <strong>High</strong> tiers:</p>
+<p>Arcana is divided into <span class="hl">Low</span>, <span class="hl">Mid</span>, and <span class="hl">High</span> tiers:</p>
 <ul>
-  <li><strong>Low-tier arcana skills:</strong> Require 2 low-tier runes to activate. No Ninja restrictions.</li>
-  <li><strong>Mid-tier arcana skills:</strong> Require 3 mid-tier runes to activate. No Ninja restrictions. The exception is mid-tier Divine Blessing, which requires 4 runes.</li>
-  <li><strong>High-tier arcana skills:</strong> Require 4 high-tier runes to activate. A Ninja of the matching element is required. The exception is high-tier Divine Blessing, which has no Ninja restriction.</li>
+  <li><span class="label">Low-tier arcana skills:</span> Require <span class="hl">2</span> low-tier runes to activate. No Ninja restrictions.</li>
+  <li><span class="label">Mid-tier arcana skills:</span> Require <span class="hl">3</span> mid-tier runes to activate. No Ninja restrictions. The exception is mid-tier <span class="hl">Divine Blessing</span>, which requires <span class="hl">4</span> runes.</li>
+  <li><span class="label">High-tier arcana skills:</span> Require <span class="hl">4</span> high-tier runes to activate. A Ninja of the matching element is required. The exception is high-tier <span class="hl">Divine Blessing</span>, which has no Ninja restriction.</li>
 </ul>
 
 <h3 id="12-rune-sets">1.2 Rune Sets</h3>
 <ul>
-  <li>Every arcana skill requires a rune set to activate. A high-tier rune set is 4 runes of the same arcana skill, one of each element (<span class="elem-tag">Wind</span>, <span class="elem-tag">Lightning</span>, <span class="elem-tag">Water</span>, <span class="elem-tag">Fire</span>).</li>
+  <li>Every arcana skill requires a rune set to activate. A high-tier rune set is <span class="hl">4 runes</span> of the same arcana skill, one of each element (<span class="elem-tag">Wind</span>, <span class="elem-tag">Lightning</span>, <span class="elem-tag">Water</span>, <span class="elem-tag">Fire</span>).</li>
   <li>An incomplete or incorrect combination of runes will not activate the arcana skill.</li>
 </ul>
 
@@ -698,9 +722,9 @@
       <tr><th>Feature</th><th>Complete set</th><th>Incomplete or incorrect set</th></tr>
     </thead>
     <tbody>
-      <tr><td><strong>Rune Stats</strong> (I) and (II)</td><td>✅ Work</td><td>✅ Work</td></tr>
-      <tr><td><strong>Rune Attributes</strong> (I) and (II)</td><td>✅ Work once the skill activates</td><td>❌ Ineffective</td></tr>
-      <tr><td><strong>Arcana skill</strong></td><td>✅ Activates</td><td>❌ Does not activate</td></tr>
+      <tr><td><span class="row-head">Rune Stats</span> (I) and (II)</td><td>✅ Work</td><td>✅ Work</td></tr>
+      <tr><td><span class="row-head">Rune Attributes</span> (I) and (II)</td><td>✅ Work once the skill activates</td><td>❌ Ineffective</td></tr>
+      <tr><td><span class="row-head">Arcana skill</span></td><td>✅ Activates</td><td>❌ Does not activate</td></tr>
     </tbody>
   </table>
 </div>
@@ -713,53 +737,53 @@
 <div class="callout key-terms">
   <p class="title">💡 Key Terms</p>
   <ul>
-    <li><strong>Screen Sweep:</strong> a hit that covers the whole screen. The damage it deals to the Boss varies depending on the skill.</li>
-    <li><strong>Screen clearing:</strong> Roar and Screen Sweep may not clear every projectile, especially when the Boss has an indestructible attack pattern.</li>
+    <li><span class="label">Screen Sweep:</span> a hit that covers the whole screen. The damage it deals to the Boss varies depending on the skill.</li>
+    <li><span class="label">Screen clearing:</span> Roar and Screen Sweep may not clear every projectile, especially when the Boss has an indestructible attack pattern.</li>
   </ul>
 </div>
 
 <div class="attr-card skill">
   <h3 id="21-kamaitachi-wind-element-ninja-only">2.1 Kamaitachi (Wind Element Ninja Only)</h3>
   <ul>
-    <li><strong>Skill Effect:</strong> Summons Kamaitachi to continuously fire <strong>wind blades</strong> at the Boss, then <strong>charge</strong> toward the Boss dealing collision DMG.</li>
-    <li><strong>Activation Condition:</strong> Use your <strong>main weapon skill twice</strong>.</li>
-    <li><strong>Countdown:</strong> <strong>55 seconds</strong> in a Boss battle. Weapon uses accumulate during the countdown.</li>
+    <li><span class="label">Skill Effect:</span> Summons Kamaitachi to continuously fire wind blades at the Boss, then charge toward the Boss dealing collision DMG.</li>
+    <li><span class="label">Activation Condition:</span> Use your main weapon skill <span class="hl">twice</span>.</li>
+    <li><span class="label">Countdown:</span> <span class="hl">55 seconds</span> in a Boss battle. Weapon uses accumulate during the countdown.</li>
   </ul>
 </div>
 
 <div class="attr-card skill">
   <h3 id="22-beast-bull-lightning-element-ninja-only">2.2 Beast Bull (Lightning Element Ninja Only)</h3>
   <ul>
-    <li><strong>Skill Effect:</strong> Summons Minotaur to charge back and forth once, stop in front of the Ninja to <strong>roar</strong>, and dash away.</li>
-    <li><strong>Activation Condition:</strong> Activates <strong>automatically</strong> once the countdown finishes.</li>
-    <li><strong>Countdown:</strong> <strong>60 seconds</strong> in a Boss battle.</li>
+    <li><span class="label">Skill Effect:</span> Summons Minotaur to charge back and forth once, stop in front of the Ninja to <span class="hl">roar</span>, and dash away.</li>
+    <li><span class="label">Activation Condition:</span> Activates <span class="hl">automatically</span> once the countdown finishes.</li>
+    <li><span class="label">Countdown:</span> <span class="hl">60 seconds</span> in a Boss battle.</li>
   </ul>
 </div>
 
 <div class="attr-card skill">
   <h3 id="23-blowfish-water-element-ninja-only">2.3 Blowfish (Water Element Ninja Only)</h3>
   <ul>
-    <li><strong>Skill Effect:</strong> Summons Blowfish to <strong>block damage in front for 4s</strong>, then <strong>deal Screen Sweep DMG</strong>. The sweep damage scales based on the damage blocked.</li>
-    <li><strong>Activation Condition:</strong> Accumulate <strong>500 points of damage taken</strong> from the Boss.</li>
-    <li><strong>Countdown:</strong> <strong>55 seconds</strong> in a Boss battle. Damage taken accumulates during the countdown.</li>
+    <li><span class="label">Skill Effect:</span> Summons Blowfish to block damage in front for <span class="hl">4s</span>, then deal <span class="hl">Screen Sweep</span> DMG. The sweep damage scales based on the damage blocked.</li>
+    <li><span class="label">Activation Condition:</span> Accumulate <span class="hl">500</span> points of damage taken from the Boss.</li>
+    <li><span class="label">Countdown:</span> <span class="hl">55 seconds</span> in a Boss battle. Damage taken accumulates during the countdown.</li>
   </ul>
 </div>
 
 <div class="attr-card skill">
   <h3 id="24-candle-dragon-fire-element-ninja-only">2.4 Candle Dragon (Fire Element Ninja Only)</h3>
   <ul>
-    <li><strong>Skill Effect:</strong> Summons Candle Dragon to fire <strong>4 fireballs</strong> forward, then <strong>charge</strong> toward the Boss dealing collision DMG.</li>
-    <li><strong>Activation Condition:</strong> Play <strong>without taking damage</strong> in a Boss battle.</li>
-    <li><strong>Countdown:</strong> <strong>50 seconds</strong> in a Boss battle. Taking damage pauses the countdown for 5s rather than resetting it.</li>
+    <li><span class="label">Skill Effect:</span> Summons Candle Dragon to fire <span class="hl">4 fireballs</span> forward, then charge toward the Boss dealing collision DMG.</li>
+    <li><span class="label">Activation Condition:</span> Play <span class="hl">without taking damage</span> in a Boss battle.</li>
+    <li><span class="label">Countdown:</span> <span class="hl">50 seconds</span> in a Boss battle. Taking damage pauses the countdown for <span class="hl">5s</span> rather than resetting it.</li>
   </ul>
 </div>
 
 <div class="attr-card skill">
   <h3 id="25-divine-blessing-all-ninjas">2.5 Divine Blessing (All Ninjas)</h3>
   <ul>
-    <li><strong>Skill Effect:</strong> The Ninja grows in size and gains <strong>temporary invincibility</strong>, releasing a <strong>Screen Sweep</strong> effect when invincibility ends.</li>
-    <li><strong>Activation Condition:</strong> <strong>HP drops below 50%</strong> in a Boss battle.</li>
-    <li><strong>Countdown:</strong> <strong>60 seconds</strong> in a Boss battle.</li>
+    <li><span class="label">Skill Effect:</span> The Ninja grows in size and gains <span class="hl">temporary invincibility</span>, releasing a <span class="hl">Screen Sweep</span> effect when invincibility ends.</li>
+    <li><span class="label">Activation Condition:</span> HP drops <span class="hl">below 50%</span> in a Boss battle.</li>
+    <li><span class="label">Countdown:</span> <span class="hl">60 seconds</span> in a Boss battle.</li>
   </ul>
 </div>
 
@@ -770,26 +794,26 @@
 <div class="callout key-terms">
   <p class="title">💡 Key Terms</p>
   <ul>
-    <li><strong>Activation condition:</strong> what has to happen in battle before the skill is allowed to activate (for example, taking no damage).</li>
-    <li><strong>Countdown:</strong> a timer that starts when the Boss HP bar appears. The skill activates only when the countdown has finished and the condition is met.</li>
-    <li><strong>Relay:</strong> switching to another Ninja during battle. See <a href="#33-relay">3.3 Relay</a> for how it affects countdowns.</li>
+    <li><span class="label">Activation condition:</span> what has to happen in battle before the skill is allowed to activate (for example, taking no damage).</li>
+    <li><span class="label">Countdown:</span> a timer that starts when the Boss HP bar appears. The skill activates only when the countdown has finished and the condition is met.</li>
+    <li><span class="label">Relay:</span> switching to another Ninja during battle. See <a href="#33-relay">3.3 Relay</a> for how it affects countdowns.</li>
   </ul>
 </div>
 
 <h3 id="31-activation-basics">3.1 Activation Basics</h3>
 <ul>
-  <li>Every arcana skill activates <strong>once per battle</strong> by default, once its countdown has finished and its activation condition is met.</li>
+  <li>Every arcana skill activates <span class="hl">once per battle</span> by default, once its countdown has finished and its activation condition is met.</li>
   <li>Both the condition and the countdown must be fulfilled. Each skill has its own (see <a href="#2-high-tier-arcana-skills">Section 2</a>).</li>
-  <li>Each arcana skill requires its <strong>rune set</strong> to activate (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</li>
+  <li>Each arcana skill requires its <span class="hl">rune set</span> to activate (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</li>
   <li>Some rune attributes add bonus activations (see <a href="#34-bonus-activations">3.4 Bonus Activations</a>).</li>
 </ul>
 
 <h3 id="32-countdown-and-condition">3.2 Countdown and Condition</h3>
 <ul>
-  <li><strong>Start:</strong> The countdown starts when the Boss HP bar appears, as long as your Ninja is the correct element for the skill. Without the correct element Ninja, the countdown won’t start.</li>
-  <li><strong>Both are required:</strong> You can meet the condition early, but the skill still waits for the countdown to end. If you haven’t met the condition by then, it activates as soon as you do.</li>
-  <li><strong>Accumulating conditions:</strong> Kamaitachi’s weapon uses and Blowfish’s damage taken both accumulate during the countdown.</li>
-  <li><strong>Candle Dragon:</strong> Taking damage pauses the countdown for 5s instead of resetting it.</li>
+  <li><span class="label">Start:</span> The countdown starts when the Boss HP bar appears, as long as your Ninja is the correct element for the skill. Without the correct element Ninja, the countdown won’t start.</li>
+  <li><span class="label">Both are required:</span> You can meet the condition early, but the skill still waits for the countdown to end. If you haven’t met the condition by then, it activates as soon as you do.</li>
+  <li><span class="label">Accumulating conditions:</span> Kamaitachi’s weapon uses and Blowfish’s damage taken both accumulate during the countdown.</li>
+  <li><span class="label">Candle Dragon:</span> Taking damage pauses the countdown for <span class="hl">5s</span> instead of resetting it.</li>
 </ul>
 
 <h3 id="33-relay">3.3 Relay</h3>
@@ -811,7 +835,7 @@
       </tr>
       <tr>
         <td>After the skill has used all its activations</td>
-        <td>No countdown is left to restart. A relay can still activate the skill if you have the <strong>Skill Activation on Relay</strong> attribute.</td>
+        <td>No countdown is left to restart. A relay can still activate the skill if you have the <span class="hl">Skill Activation on Relay</span> attribute.</td>
       </tr>
       <tr>
         <td>2nd relay</td>
@@ -823,10 +847,10 @@
 
 <h3 id="34-bonus-activations">3.4 Bonus Activations</h3>
 <ul>
-  <li>Once per battle is the default. Two rune attributes add bonus activations on top of it: <a href="#511-additional-skill-activation-wind-element-runes-only"><strong>Additional Skill Activation</strong></a> and <a href="#512-skill-activation-on-relay-lightning-element-runes-only"><strong>Skill Activation on Relay</strong></a>.</li>
-  <li><strong>Additional Skill Activation</strong> has its own countdown. It starts only after the first activation, and it’s a separate wait from the first one.</li>
-  <li><strong>Condition for the additional activation:</strong> You must meet the activation condition again, because it resets along with the countdown.</li>
-  <li><strong>Skill Activation on Relay</strong> ignores the condition. It also doesn’t wait on any countdown, so it activates on your 1st relay no matter which element Ninja you started with or relay into.</li>
+  <li>Once per battle is the default. Two rune attributes add bonus activations on top of it: <a href="#511-additional-skill-activation-wind-element-runes-only">Additional Skill Activation</a> and <a href="#512-skill-activation-on-relay-lightning-element-runes-only">Skill Activation on Relay</a>.</li>
+  <li><span class="hl">Additional Skill Activation</span> has its own countdown. It starts only after the first activation, and it’s a separate wait from the first one.</li>
+  <li><span class="label">Condition for the additional activation:</span> You must meet the activation condition again, because it resets along with the countdown.</li>
+  <li><span class="hl">Skill Activation on Relay</span> ignores the condition. It also doesn’t wait on any countdown, so it activates on your <span class="hl">1st relay</span> no matter which element Ninja you started with or relay into.</li>
 </ul>
 
 
@@ -836,8 +860,8 @@
 <div class="callout key-terms">
   <p class="title">💡 Key Terms: Stat vs. Attribute</p>
   <ul>
-    <li><strong>Stat:</strong> a plain numeric bonus on the rune, such as ATK or Max HP. Stats always work for the deployed Ninja, even with an incomplete set.</li>
-    <li><strong>Attribute:</strong> a special effect that modifies the arcana skill, such as an extra activation or bonus crit. Attributes only work once the skill activates.</li>
+    <li><span class="label">Stat:</span> a plain numeric bonus on the rune, such as ATK or Max HP. Stats always work for the deployed Ninja, even with an incomplete set.</li>
+    <li><span class="label">Attribute:</span> a special effect that modifies the arcana skill, such as an extra activation or bonus crit. Attributes only work once the skill activates.</li>
   </ul>
 </div>
 
@@ -849,10 +873,10 @@
   <li><span class="elem-tag">Water</span></li>
   <li><span class="elem-tag">Fire</span></li>
 </ul>
-<p>You can get runes from a weekly event called <strong>4 Symbols Exploration</strong>.</p>
+<p>You can get runes from a weekly event called <span class="hl">4 Symbols Exploration</span>.</p>
 
 <h3 id="42-leveling-milestones">4.2 Leveling Milestones</h3>
-<p>Runes can be leveled from <strong>Lv. 1 to Lv. 10</strong>. Leveling up runes increases base stats and unlocks additional <strong>Rune Attributes</strong> and <strong>Rune Stats</strong> at specific levels.</p>
+<p>Runes can be leveled from <span class="hl">Lv. 1 to Lv. 10</span>. Leveling up runes increases base stats and unlocks additional Rune Attributes and Rune Stats at specific levels.</p>
 
 <div class="table-wrap">
   <table>
@@ -860,25 +884,25 @@
       <tr><th>Level</th><th>Unlocks</th><th>What it gives</th></tr>
     </thead>
     <tbody>
-      <tr><td><strong>Lv. 1</strong></td><td>Rune Stat (I) and Rune Attribute (I)</td><td>+50 elemental ATK (grows with level), plus a random attribute from First, Second, or Third Class</td></tr>
-      <tr><td><strong>Lv. 5</strong></td><td>Rune Attribute (II)</td><td>A random attribute from Second or Third Class</td></tr>
-      <tr><td><strong>Lv. 8</strong></td><td>Rune Stat (II)</td><td>A random stat that does not grow with level</td></tr>
+      <tr><td><span class="row-head">Lv. 1</span></td><td>Rune Stat (I) and Rune Attribute (I)</td><td><span class="hl">+50</span> elemental ATK (grows with level), plus a random attribute from First, Second, or Third Class</td></tr>
+      <tr><td><span class="row-head">Lv. 5</span></td><td>Rune Attribute (II)</td><td>A random attribute from Second or Third Class</td></tr>
+      <tr><td><span class="row-head">Lv. 8</span></td><td>Rune Stat (II)</td><td>A random stat that does not grow with level</td></tr>
     </tbody>
   </table>
 </div>
 
 <h3 id="43-rune-stats">4.3 Rune Stat Slots</h3>
 <ul>
-  <li><strong>Rune Stat (I)</strong> (unlocks at Lv. 1): Gain +50 elemental ATK. Increases by +50 at every level up, up to a max of 500.</li>
-  <li><strong>Rune Stat (II)</strong> (unlocks at Lv. 8): Gain a random stat. It does not increase with level up. It stays at what it rolled, including past Lv. 8.</li>
-  <li><strong>Lv. 8 stats pool:</strong> ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</li>
+  <li><span class="label">Rune Stat (I)</span> (unlocks at <span class="hl">Lv. 1</span>): Gain <span class="hl">+50</span> elemental ATK. Increases by <span class="hl">+50</span> at every level up, up to a max of <span class="hl">500</span>.</li>
+  <li><span class="label">Rune Stat (II)</span> (unlocks at <span class="hl">Lv. 8</span>): Gain a random stat. It does not increase with level up. It stays at what it rolled, including past Lv. 8.</li>
+  <li><span class="label">Lv. 8 stats pool:</span> ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</li>
   <li>Rune Stats work for any deployed Ninja, even with an incomplete or incorrect set (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</li>
 </ul>
 
 <h3 id="44-rune-attribute-slots">4.4 Rune Attribute Slots</h3>
 <ul>
-  <li><strong>Rune Attribute (I)</strong> (unlocks at Lv. 1): Gain a random attribute from First Class, Second Class, or Third Class.</li>
-  <li><strong>Rune Attribute (II)</strong> (unlocks at Lv. 5): Gain another random attribute from Second Class or Third Class. First Class attributes can’t roll at this level.</li>
+  <li><span class="label">Rune Attribute (I)</span> (unlocks at <span class="hl">Lv. 1</span>): Gain a random attribute from First Class, Second Class, or Third Class.</li>
+  <li><span class="label">Rune Attribute (II)</span> (unlocks at <span class="hl">Lv. 5</span>): Gain another random attribute from Second Class or Third Class. First Class attributes can’t roll at this level.</li>
   <li>Attribute (II) can roll the same attribute as Attribute (I), but only Second and Third Class attributes can be duplicated this way.</li>
   <li>The First Class and Second Class attribute pools are limited by the element of the rune.</li>
   <li>Attributes stay ineffective without arcana skill activation (see <a href="#12-rune-sets">1.2 Rune Sets</a>). Full details are in <a href="#5-rune-attributes">Section 5</a>.</li>
@@ -889,14 +913,14 @@
 <h4 id="451-upgrade-costs">4.5.1 Upgrade Costs</h4>
 <ul>
   <li>Certain materials are used to level up runes.</li>
-  <li>The material cost to level up a rune <strong>increases with each level</strong>.</li>
+  <li>The material cost to level up a rune increases with each level.</li>
 </ul>
 
 <h4 id="452-dismantle-system-and-refund-rate">4.5.2 Dismantle System and Refund Rate</h4>
 <ul>
-  <li>Unwanted or poorly rolled runes can be <strong>dismantled</strong> for upgrade materials.</li>
-  <li>Dismantling a <strong>Lv. 1 rune</strong> yields a <strong>fixed base amount</strong> of materials.</li>
-  <li>Leveled-up runes return the base amount <strong>plus 80% of the upgrade materials</strong> spent on them.</li>
+  <li>Unwanted or poorly rolled runes can be dismantled for upgrade materials.</li>
+  <li>Dismantling a <span class="hl">Lv. 1</span> rune yields a fixed base amount of materials.</li>
+  <li>Leveled-up runes return the base amount plus <span class="hl">80%</span> of the upgrade materials spent on them.</li>
 </ul>
 
 
@@ -906,9 +930,9 @@
 <div class="callout key-terms">
   <p class="title">💡 Key Terms: Class and Pool</p>
   <ul>
-    <li><strong>Class:</strong> a convenient classification of all available attributes for all runes. This is based on attribute rarity and impact upon gameplay.</li>
-    <li><strong>Pool:</strong> the list of attributes a slot can roll from. Some pools are limited by the rune’s element.</li>
-    <li><strong>Stack:</strong> identical attributes add together. All identical attributes equipped in a rune set stack together.</li>
+    <li><span class="label">Class:</span> a convenient classification of all available attributes for all runes. This is based on attribute rarity and impact upon gameplay.</li>
+    <li><span class="label">Pool:</span> the list of attributes a slot can roll from. Some pools are limited by the rune’s element.</li>
+    <li><span class="label">Stack:</span> identical attributes add together. All identical attributes equipped in a rune set stack together.</li>
   </ul>
   <p><em>Example: Attribute (II) draws from the Second and Third Class pools. Second Class is limited to the rune’s element, and Third Class is open to every element.</em></p>
 </div>
@@ -923,17 +947,17 @@
 <div class="attr-card tier-1">
   <h4 id="511-additional-skill-activation-wind-element-runes-only">5.1.1 Additional Skill Activation (Wind Element Runes Only)</h4>
   <ul>
-    <li>Grants <strong>+1 arcana skill activation</strong> per battle at <strong>20% to 50%</strong> of original skill DMG.</li>
+    <li>Grants <span class="hl">+1 arcana skill activation</span> per battle at <span class="hl">20% to 50%</span> of original skill DMG.</li>
     <li>The additional activation has its own countdown, which starts after the first activation.</li>
-    <li>All equipped <strong>Second Class</strong> and <strong>Third Class</strong> rune attributes take effect upon skill activation.</li>
+    <li>All equipped <span class="hl">Second Class</span> and <span class="hl">Third Class</span> rune attributes take effect upon skill activation.</li>
   </ul>
 </div>
 
 <div class="attr-card tier-1">
   <h4 id="512-skill-activation-on-relay-lightning-element-runes-only">5.1.2 Skill Activation on Relay (Lightning Element Runes Only)</h4>
   <ul>
-    <li>Immediately triggers the arcana skill once upon your <strong>1st relay</strong> at <strong>50% to 100%</strong> of original DMG.</li>
-    <li>All equipped <strong>Second Class</strong> and <strong>Third Class</strong> rune attributes take effect upon skill activation.</li>
+    <li>Immediately triggers the arcana skill once upon your <span class="hl">1st relay</span> at <span class="hl">50% to 100%</span> of original DMG.</li>
+    <li>All equipped <span class="hl">Second Class</span> and <span class="hl">Third Class</span> rune attributes take effect upon skill activation.</li>
     <li>Does not trigger on a 2nd relay.</li>
   </ul>
 </div>
@@ -941,7 +965,7 @@
 <div class="attr-card tier-1">
   <h4 id="513-skill-countdown-reduction-water-element-runes-only">5.1.3 Skill Countdown Reduction (Water Element Runes Only)</h4>
   <ul>
-    <li>Reduces the skill’s Boss battle countdown by <strong>5s to 12s</strong>.</li>
+    <li>Reduces the skill’s Boss battle countdown by <span class="hl">5s to 12s</span>.</li>
     <li>Also shortens the additional activation countdown.</li>
   </ul>
 </div>
@@ -950,11 +974,11 @@
   <h4 id="514-skill-upgrade-fire-element-runes-only">5.1.4 Skill Upgrade (Fire Element Runes Only)</h4>
   <p>Enhances the active effect of the specific arcana skill:</p>
   <ul>
-    <li><strong>Kamaitachi:</strong> Increases Wind Blade release duration by <strong>+0.5s to +1.5s</strong>.</li>
-    <li><strong>Beast Bull:</strong> Increases <strong>Roar DMG</strong>. The Roar can clear the screen.</li>
-    <li><strong>Blowfish:</strong> Increases <strong>Screen Sweep DMG</strong> at the end of the skill.</li>
-    <li><strong>Candle Dragon:</strong> Releases <strong>+1 to +2 extra Fireballs</strong>.</li>
-    <li><strong>Divine Blessing:</strong> Increases invincibility duration by <strong>+0.5s to +1.5s</strong>.</li>
+    <li><span class="label">Kamaitachi:</span> Increases Wind Blade release duration by <span class="hl">+0.5s to +1.5s</span>.</li>
+    <li><span class="label">Beast Bull:</span> Increases <span class="hl">Roar DMG</span>. The Roar can clear the screen.</li>
+    <li><span class="label">Blowfish:</span> Increases <span class="hl">Screen Sweep DMG</span> at the end of the skill.</li>
+    <li><span class="label">Candle Dragon:</span> Releases <span class="hl">+1 to +2 extra Fireballs</span>.</li>
+    <li><span class="label">Divine Blessing:</span> Increases invincibility duration by <span class="hl">+0.5s to +1.5s</span>.</li>
   </ul>
 </div>
 
@@ -968,7 +992,7 @@
 <div class="attr-card tier-2">
   <h4 id="521-permanent-atk-boost-wind-element-runes-only">5.2.1 Permanent ATK Boost (Wind Element Runes Only)</h4>
   <ul>
-    <li>Gain a permanent stack of <strong>+50 to +120 ATK</strong> after the first skill activation.</li>
+    <li>Gain a permanent stack of <span class="hl">+50 to +120 ATK</span> after the first skill activation.</li>
     <li>Can stack with identical attributes.</li>
     <li>Triggers once per battle. Bonus activations do not grant this boost again.</li>
   </ul>
@@ -977,7 +1001,7 @@
 <div class="attr-card tier-2">
   <h4 id="522-skill-crit-dmg-lightning-element-runes-only">5.2.2 Skill Crit DMG (Lightning Element Runes Only)</h4>
   <ul>
-    <li>Gain <strong>+10% to +30%</strong> Crit DMG for the arcana skill.</li>
+    <li>Gain <span class="hl">+10% to +30%</span> Crit DMG for the arcana skill.</li>
     <li>Can stack with identical attributes.</li>
   </ul>
 </div>
@@ -985,7 +1009,7 @@
 <div class="attr-card tier-2">
   <h4 id="523-skill-dmg-increase-water-element-runes-only">5.2.3 Skill DMG Increase (Water Element Runes Only)</h4>
   <ul>
-    <li>Gain <strong>+10% to +15%</strong> DMG for the arcana skill.</li>
+    <li>Gain <span class="hl">+10% to +15%</span> DMG for the arcana skill.</li>
     <li>Can stack with identical attributes.</li>
   </ul>
 </div>
@@ -993,7 +1017,7 @@
 <div class="attr-card tier-2">
   <h4 id="524-skill-crit-rate-fire-element-runes-only">5.2.4 Skill Crit Rate (Fire Element Runes Only)</h4>
   <ul>
-    <li>Gain <strong>+5% to +25%</strong> Crit Rate for the arcana skill.</li>
+    <li>Gain <span class="hl">+5% to +25%</span> Crit Rate for the arcana skill.</li>
     <li>Can stack with identical attributes.</li>
   </ul>
 </div>
@@ -1008,27 +1032,27 @@
 <div class="attr-card">
   <h4 id="531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost (for 10 seconds)</h4>
   <ul>
-    <li><strong>Beast Bull, Blowfish, Divine Blessing:</strong> Gain <strong>+50 to +120 ATK</strong> on skill activation.</li>
-    <li><strong>Candle Dragon:</strong> Gain <strong>+6 to +20 ATK</strong> per Fireball hit.</li>
-    <li><strong>Kamaitachi:</strong> Gain <strong>+2 to +8 ATK</strong> per Wind Blade hit.</li>
+    <li><span class="label">Beast Bull, Blowfish, Divine Blessing:</span> Gain <span class="hl">+50 to +120 ATK</span> on skill activation.</li>
+    <li><span class="label">Candle Dragon:</span> Gain <span class="hl">+6 to +20 ATK</span> per Fireball hit.</li>
+    <li><span class="label">Kamaitachi:</span> Gain <span class="hl">+2 to +8 ATK</span> per Wind Blade hit.</li>
     <li>Can stack with identical attributes.</li>
-    <li>Capped at <strong>400 ATK</strong> per activation.</li>
+    <li>Capped at <span class="hl">400 ATK</span> per activation.</li>
   </ul>
 </div>
 
 <div class="attr-card">
   <h4 id="532-hp-recovery--instant-heal">5.3.2 HP Recovery / Instant Heal</h4>
   <ul>
-    <li>Recover <strong>+50 to +120 HP</strong> immediately upon activation.</li>
+    <li>Recover <span class="hl">+50 to +120 HP</span> immediately upon activation.</li>
     <li>Can stack with identical attributes.</li>
-    <li>Capped at <strong>500 HP</strong> per activation.</li>
+    <li>Capped at <span class="hl">500 HP</span> per activation.</li>
   </ul>
 </div>
 
 <div class="attr-card">
   <h4 id="533-hp-recovery-speed--regeneration-for-10-seconds">5.3.3 HP Recovery Speed / Regeneration (for 10 seconds)</h4>
   <ul>
-    <li>Recover <strong>+5 to +10 HP/s</strong> continuously for 10 seconds.</li>
+    <li>Recover <span class="hl">+5 to +10 HP/s</span> continuously for 10 seconds.</li>
     <li>Can stack with identical attributes.</li>
   </ul>
 </div>
@@ -1036,7 +1060,7 @@
 <div class="attr-card">
   <h4 id="534-effect-resistance">5.3.4 Effect Resistance</h4>
   <ul>
-    <li>Gain <strong>+5% to +8%</strong> debuff resistance.</li>
+    <li>Gain <span class="hl">+5% to +8%</span> debuff resistance.</li>
     <li>Can stack with identical attributes.</li>
   </ul>
 </div>
