@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v7 -->
+<!-- Version: v8 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -28,9 +28,9 @@
     --border: #e5e0d6;
     --border-strong: #c9c2b5;
 
-    --accent: #a83529;    /* Primary hierarchy: H2 chapters, Tier 1 cards, progress bar */
-    --accent-2: #265073;  /* Secondary hierarchy: H3 subsections, point labels, links, Tier 2 & Skill cards */
-    --hl: #8a5600;        /* Inline highlights: key values, numbers, and terms (regular weight, no bold) */
+    --accent: #a83529;    /* Level 1: H2 chapters, Tier 1 cards, progress bar */
+    --accent-2: #265073;  /* Level 2: H3 subsections, links, Tier 2 & Skill cards */
+    --hl: #8a5600;        /* Inline highlights: key values, numbers, and terms (regular weight) */
 
     --note-bg: #fbf4e4;   --note-bar: #b37a18;
     --terms-bg: #f2efe9;  --terms-bar: #7c766c;
@@ -287,7 +287,7 @@
   }
   a:hover { text-decoration-color: var(--accent-2); }
 
-  /* Typographic & Color Hierarchy — Bold reserved strictly for headings & point labels */
+  /* Typographic & Color Hierarchy — Bold reserved strictly for headings & point titles */
   h1, h2, h3, h4 {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     letter-spacing: -0.02em;
@@ -366,24 +366,56 @@
     color: var(--accent-2);
   }
 
-  /* Level 3 Sub-item: Crisp Ink/Off-White with Subtle Marker */
+  /* Level 3 Sub-item: Crisp Ink/Off-White with Subtle Left Bar */
   h4 {
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.4;
-    margin: 1.6rem 0 0.5rem;
+    margin: 1.6rem 0 0.55rem;
     padding-left: 11px;
     border-left: 3px solid var(--border-strong);
     color: var(--heading);
   }
 
-  /* Option A: Tinted Point Headings (Bold + Secondary Accent) */
+  /* Stacked Point Headings (same left-bar hierarchy as H4, distinct from H3 blue) */
+  .point-list {
+    margin: 0.9rem 0 1.2rem;
+  }
+  .point {
+    margin: 1.05rem 0;
+  }
+  .point:first-child { margin-top: 0; }
+  .point:last-child { margin-bottom: 0; }
+  .point-title {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--heading);
+    padding-left: 10px;
+    border-left: 2.5px solid var(--border-strong);
+    margin: 0 0 0.3rem;
+  }
+  .point-meta {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-left: 4px;
+  }
+  .point > p {
+    margin: 0;
+    padding-left: 12.5px;
+    text-wrap: pretty;
+  }
+
+  /* Fallback inline label (neutral crisp heading weight, never clashes with H3 blue) */
   .label {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     font-weight: 700;
-    color: var(--accent-2);
+    color: var(--heading);
   }
-  .data-note .label { color: var(--note-bar); }
 
   /* Inline Term & Value Highlights (Color only, regular weight — no bold) */
   .hl {
@@ -434,22 +466,41 @@
   }
   .attr-card h3,
   .attr-card h4 {
-    margin: 0 0 0.55rem;
+    margin: 0 0 0.7rem;
     padding-left: 0;
     border-left: none;
     scroll-margin-top: calc(var(--header-h) + 32px);
   }
   .attr-card.tier-1 h4,
   .attr-card.tier-2 h4 { color: var(--heading); }
-  .attr-card p {
-    margin: 0 0 0.55rem;
+  .attr-card > p {
+    margin: 0 0 0.75rem;
     font-size: 0.95rem;
     color: var(--text-muted);
+  }
+  .attr-card .point-list {
+    margin: 0;
+  }
+  .attr-card .point {
+    margin: 0.85rem 0;
+  }
+  .attr-card .point:first-child { margin-top: 0; }
+  .attr-card .point:last-child { margin-bottom: 0; }
+  .attr-card .point-title {
+    font-size: 0.92rem;
+  }
+  .attr-card .point > p {
+    font-size: 0.95rem;
   }
   .attr-card ul {
     margin: 0;
     padding-left: 1.2rem;
     font-size: 0.96rem;
+  }
+  .attr-card .point-list + ul {
+    margin-top: 0.95rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--border);
   }
   .attr-card li { margin-bottom: 0.4rem; }
   .attr-card li:last-child { margin-bottom: 0; }
@@ -480,11 +531,24 @@
     font-size: 0.9rem;
     letter-spacing: 0.01em;
     color: var(--heading);
-    margin: 0 0 0.5rem;
+    margin: 0 0 0.65rem;
   }
-  .callout ul { margin: 0.35rem 0 0; }
+  .callout .point-list { margin: 0; }
+  .callout .point { margin: 0.7rem 0; }
+  .callout .point:first-child { margin-top: 0; }
+  .callout .point:last-child { margin-bottom: 0; }
+  .callout .point-title { font-size: 0.9rem; margin-bottom: 0.18rem; }
+  .callout .point > p { font-size: 0.93rem; }
+  .callout .note-example {
+    margin: 0.8rem 0 0;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.92rem;
+  }
   .data-note { --bar-c: var(--note-bar);  --bg-c: var(--note-bg); }
   .key-terms { --bar-c: var(--terms-bar); --bg-c: var(--terms-bg); }
+  .data-note .title { color: var(--note-bar); margin-bottom: 0.35rem; }
 
   /* Tables */
   .table-wrap {
@@ -669,7 +733,8 @@
 <p class="intro">This guide focuses exclusively on High-Tier Arcana.</p>
 
 <div class="callout data-note">
-  <p><span class="label">⚠️ Data note:</span> The ranges in this guide are based on observation of thousands of runes. If you get values outside them, you are either very lucky or very unlucky.</p>
+  <p class="title">⚠️ Data Note</p>
+  <p>The ranges in this guide are based on observation of thousands of runes. If you get values outside them, you are either very lucky or very unlucky.</p>
 </div>
 
 <nav class="quick-nav" aria-label="Quick chapters">
@@ -687,12 +752,24 @@
 
 <div class="callout key-terms">
   <p class="title">💡 Key Terms</p>
-  <ul>
-    <li><span class="label">Arcana skill:</span> the special skill that activates during Boss battles.</li>
-    <li><span class="label">Rune set:</span> the runes needed to activate an arcana skill. A high-tier set is <span class="hl">4 runes</span>, one per element.</li>
-    <li><span class="label">Activation:</span> the moment the skill takes effect, once its condition is met and its countdown has finished.</li>
-    <li><span class="label">Tier:</span> Low, Mid, or High. Higher tiers need more runes, and high-tier skills generally need a Ninja of the matching element.</li>
-  </ul>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Arcana skill</div>
+      <p>The special skill that activates during Boss battles.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Rune set</div>
+      <p>The runes needed to activate an arcana skill. A high-tier set is <span class="hl">4 runes</span>, one per element.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Activation</div>
+      <p>The moment the skill takes effect, once its condition is met and its countdown has finished.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Tier</div>
+      <p>Low, Mid, or High. Higher tiers need more runes, and high-tier skills generally need a Ninja of the matching element.</p>
+    </div>
+  </div>
 </div>
 
 <ul>
@@ -703,11 +780,20 @@
 
 <h3 id="11-arcana-tiers-and-activation-requirements">1.1 Arcana Tiers and Activation Requirements</h3>
 <p>Arcana is divided into <span class="hl">Low</span>, <span class="hl">Mid</span>, and <span class="hl">High</span> tiers:</p>
-<ul>
-  <li><span class="label">Low-tier arcana skills:</span> Require <span class="hl">2</span> low-tier runes to activate. No Ninja restrictions.</li>
-  <li><span class="label">Mid-tier arcana skills:</span> Require <span class="hl">3</span> mid-tier runes to activate. No Ninja restrictions. The exception is mid-tier <span class="hl">Divine Blessing</span>, which requires <span class="hl">4</span> runes.</li>
-  <li><span class="label">High-tier arcana skills:</span> Require <span class="hl">4</span> high-tier runes to activate. A Ninja of the matching element is required. The exception is high-tier <span class="hl">Divine Blessing</span>, which has no Ninja restriction.</li>
-</ul>
+<div class="point-list">
+  <div class="point">
+    <div class="point-title">Low-tier arcana skills</div>
+    <p>Require <span class="hl">2</span> low-tier runes to activate. No Ninja restrictions.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Mid-tier arcana skills</div>
+    <p>Require <span class="hl">3</span> mid-tier runes to activate. No Ninja restrictions. The exception is mid-tier <span class="hl">Divine Blessing</span>, which requires <span class="hl">4</span> runes.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">High-tier arcana skills</div>
+    <p>Require <span class="hl">4</span> high-tier runes to activate. A Ninja of the matching element is required. The exception is high-tier <span class="hl">Divine Blessing</span>, which has no Ninja restriction.</p>
+  </div>
+</div>
 
 <h3 id="12-rune-sets">1.2 Rune Sets</h3>
 <ul>
@@ -736,55 +822,106 @@
 
 <div class="callout key-terms">
   <p class="title">💡 Key Terms</p>
-  <ul>
-    <li><span class="label">Screen Sweep:</span> a hit that covers the whole screen. The damage it deals to the Boss varies depending on the skill.</li>
-    <li><span class="label">Screen clearing:</span> Roar and Screen Sweep may not clear every projectile, especially when the Boss has an indestructible attack pattern.</li>
-  </ul>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Screen Sweep</div>
+      <p>A hit that covers the whole screen. The damage it deals to the Boss varies depending on the skill.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Screen clearing</div>
+      <p>Roar and Screen Sweep may not clear every projectile, especially when the Boss has an indestructible attack pattern.</p>
+    </div>
+  </div>
 </div>
 
 <div class="attr-card skill">
   <h3 id="21-kamaitachi-wind-element-ninja-only">2.1 Kamaitachi (Wind Element Ninja Only)</h3>
-  <ul>
-    <li><span class="label">Skill Effect:</span> Summons Kamaitachi to continuously fire wind blades at the Boss, then charge toward the Boss dealing collision DMG.</li>
-    <li><span class="label">Activation Condition:</span> Use your main weapon skill <span class="hl">twice</span>.</li>
-    <li><span class="label">Countdown:</span> <span class="hl">55 seconds</span> in a Boss battle. Weapon uses accumulate during the countdown.</li>
-  </ul>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Skill Effect</div>
+      <p>Summons Kamaitachi to continuously fire wind blades at the Boss, then charge toward the Boss dealing collision DMG.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Activation Condition</div>
+      <p>Use your main weapon skill <span class="hl">twice</span>.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Countdown</div>
+      <p><span class="hl">55 seconds</span> in a Boss battle. Weapon uses accumulate during the countdown.</p>
+    </div>
+  </div>
 </div>
 
 <div class="attr-card skill">
   <h3 id="22-beast-bull-lightning-element-ninja-only">2.2 Beast Bull (Lightning Element Ninja Only)</h3>
-  <ul>
-    <li><span class="label">Skill Effect:</span> Summons Minotaur to charge back and forth once, stop in front of the Ninja to <span class="hl">roar</span>, and dash away.</li>
-    <li><span class="label">Activation Condition:</span> Activates <span class="hl">automatically</span> once the countdown finishes.</li>
-    <li><span class="label">Countdown:</span> <span class="hl">60 seconds</span> in a Boss battle.</li>
-  </ul>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Skill Effect</div>
+      <p>Summons Minotaur to charge back and forth once, stop in front of the Ninja to <span class="hl">roar</span>, and dash away.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Activation Condition</div>
+      <p>Activates <span class="hl">automatically</span> once the countdown finishes.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Countdown</div>
+      <p><span class="hl">60 seconds</span> in a Boss battle.</p>
+    </div>
+  </div>
 </div>
 
 <div class="attr-card skill">
   <h3 id="23-blowfish-water-element-ninja-only">2.3 Blowfish (Water Element Ninja Only)</h3>
-  <ul>
-    <li><span class="label">Skill Effect:</span> Summons Blowfish to block damage in front for <span class="hl">4s</span>, then deal <span class="hl">Screen Sweep</span> DMG. The sweep damage scales based on the damage blocked.</li>
-    <li><span class="label">Activation Condition:</span> Accumulate <span class="hl">500</span> points of damage taken from the Boss.</li>
-    <li><span class="label">Countdown:</span> <span class="hl">55 seconds</span> in a Boss battle. Damage taken accumulates during the countdown.</li>
-  </ul>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Skill Effect</div>
+      <p>Summons Blowfish to block damage in front for <span class="hl">4s</span>, then deal <span class="hl">Screen Sweep</span> DMG. The sweep damage scales based on the damage blocked.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Activation Condition</div>
+      <p>Accumulate <span class="hl">500</span> points of damage taken from the Boss.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Countdown</div>
+      <p><span class="hl">55 seconds</span> in a Boss battle. Damage taken accumulates during the countdown.</p>
+    </div>
+  </div>
 </div>
 
 <div class="attr-card skill">
   <h3 id="24-candle-dragon-fire-element-ninja-only">2.4 Candle Dragon (Fire Element Ninja Only)</h3>
-  <ul>
-    <li><span class="label">Skill Effect:</span> Summons Candle Dragon to fire <span class="hl">4 fireballs</span> forward, then charge toward the Boss dealing collision DMG.</li>
-    <li><span class="label">Activation Condition:</span> Play <span class="hl">without taking damage</span> in a Boss battle.</li>
-    <li><span class="label">Countdown:</span> <span class="hl">50 seconds</span> in a Boss battle. Taking damage pauses the countdown for <span class="hl">5s</span> rather than resetting it.</li>
-  </ul>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Skill Effect</div>
+      <p>Summons Candle Dragon to fire <span class="hl">4 fireballs</span> forward, then charge toward the Boss dealing collision DMG.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Activation Condition</div>
+      <p>Play <span class="hl">without taking damage</span> in a Boss battle.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Countdown</div>
+      <p><span class="hl">50 seconds</span> in a Boss battle. Taking damage pauses the countdown for <span class="hl">5s</span> rather than resetting it.</p>
+    </div>
+  </div>
 </div>
 
 <div class="attr-card skill">
   <h3 id="25-divine-blessing-all-ninjas">2.5 Divine Blessing (All Ninjas)</h3>
-  <ul>
-    <li><span class="label">Skill Effect:</span> The Ninja grows in size and gains <span class="hl">temporary invincibility</span>, releasing a <span class="hl">Screen Sweep</span> effect when invincibility ends.</li>
-    <li><span class="label">Activation Condition:</span> HP drops <span class="hl">below 50%</span> in a Boss battle.</li>
-    <li><span class="label">Countdown:</span> <span class="hl">60 seconds</span> in a Boss battle.</li>
-  </ul>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Skill Effect</div>
+      <p>The Ninja grows in size and gains <span class="hl">temporary invincibility</span>, releasing a <span class="hl">Screen Sweep</span> effect when invincibility ends.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Activation Condition</div>
+      <p>HP drops <span class="hl">below 50%</span> in a Boss battle.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Countdown</div>
+      <p><span class="hl">60 seconds</span> in a Boss battle.</p>
+    </div>
+  </div>
 </div>
 
 
@@ -793,11 +930,20 @@
 
 <div class="callout key-terms">
   <p class="title">💡 Key Terms</p>
-  <ul>
-    <li><span class="label">Activation condition:</span> what has to happen in battle before the skill is allowed to activate (for example, taking no damage).</li>
-    <li><span class="label">Countdown:</span> a timer that starts when the Boss HP bar appears. The skill activates only when the countdown has finished and the condition is met.</li>
-    <li><span class="label">Relay:</span> switching to another Ninja during battle. See <a href="#33-relay">3.3 Relay</a> for how it affects countdowns.</li>
-  </ul>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Activation condition</div>
+      <p>What has to happen in battle before the skill is allowed to activate (for example, taking no damage).</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Countdown</div>
+      <p>A timer that starts when the Boss HP bar appears. The skill activates only when the countdown has finished and the condition is met.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Relay</div>
+      <p>Switching to another Ninja during battle. See <a href="#33-relay">3.3 Relay</a> for how it affects countdowns.</p>
+    </div>
+  </div>
 </div>
 
 <h3 id="31-activation-basics">3.1 Activation Basics</h3>
@@ -809,12 +955,24 @@
 </ul>
 
 <h3 id="32-countdown-and-condition">3.2 Countdown and Condition</h3>
-<ul>
-  <li><span class="label">Start:</span> The countdown starts when the Boss HP bar appears, as long as your Ninja is the correct element for the skill. Without the correct element Ninja, the countdown won’t start.</li>
-  <li><span class="label">Both are required:</span> You can meet the condition early, but the skill still waits for the countdown to end. If you haven’t met the condition by then, it activates as soon as you do.</li>
-  <li><span class="label">Accumulating conditions:</span> Kamaitachi’s weapon uses and Blowfish’s damage taken both accumulate during the countdown.</li>
-  <li><span class="label">Candle Dragon:</span> Taking damage pauses the countdown for <span class="hl">5s</span> instead of resetting it.</li>
-</ul>
+<div class="point-list">
+  <div class="point">
+    <div class="point-title">Start</div>
+    <p>The countdown starts when the Boss HP bar appears, as long as your Ninja is the correct element for the skill. Without the correct element Ninja, the countdown won’t start.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Both are required</div>
+    <p>You can meet the condition early, but the skill still waits for the countdown to end. If you haven’t met the condition by then, it activates as soon as you do.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Accumulating conditions</div>
+    <p>Kamaitachi’s weapon uses and Blowfish’s damage taken both accumulate during the countdown.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Candle Dragon</div>
+    <p>Taking damage pauses the countdown for <span class="hl">5s</span> instead of resetting it.</p>
+  </div>
+</div>
 
 <h3 id="33-relay">3.3 Relay</h3>
 <p>Relaying during a battle also affects your arcana skill’s countdowns. What happens depends on when you relay:</p>
@@ -849,7 +1007,7 @@
 <ul>
   <li>Once per battle is the default. Two rune attributes add bonus activations on top of it: <a href="#511-additional-skill-activation-wind-element-runes-only">Additional Skill Activation</a> and <a href="#512-skill-activation-on-relay-lightning-element-runes-only">Skill Activation on Relay</a>.</li>
   <li><span class="hl">Additional Skill Activation</span> has its own countdown. It starts only after the first activation, and it’s a separate wait from the first one.</li>
-  <li><span class="label">Condition for the additional activation:</span> You must meet the activation condition again, because it resets along with the countdown.</li>
+  <li>For the additional activation, you must meet the activation condition again, because it resets along with the countdown.</li>
   <li><span class="hl">Skill Activation on Relay</span> ignores the condition. It also doesn’t wait on any countdown, so it activates on your <span class="hl">1st relay</span> no matter which element Ninja you started with or relay into.</li>
 </ul>
 
@@ -859,10 +1017,16 @@
 
 <div class="callout key-terms">
   <p class="title">💡 Key Terms: Stat vs. Attribute</p>
-  <ul>
-    <li><span class="label">Stat:</span> a plain numeric bonus on the rune, such as ATK or Max HP. Stats always work for the deployed Ninja, even with an incomplete set.</li>
-    <li><span class="label">Attribute:</span> a special effect that modifies the arcana skill, such as an extra activation or bonus crit. Attributes only work once the skill activates.</li>
-  </ul>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Stat</div>
+      <p>A plain numeric bonus on the rune, such as ATK or Max HP. Stats always work for the deployed Ninja, even with an incomplete set.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Attribute</div>
+      <p>A special effect that modifies the arcana skill, such as an extra activation or bonus crit. Attributes only work once the skill activates.</p>
+    </div>
+  </div>
 </div>
 
 <h3 id="41-rune-elements-and-sources">4.1 Rune Elements and Sources</h3>
@@ -892,17 +1056,34 @@
 </div>
 
 <h3 id="43-rune-stats">4.3 Rune Stat Slots</h3>
-<ul>
-  <li><span class="label">Rune Stat (I)</span> (unlocks at <span class="hl">Lv. 1</span>): Gain <span class="hl">+50</span> elemental ATK. Increases by <span class="hl">+50</span> at every level up, up to a max of <span class="hl">500</span>.</li>
-  <li><span class="label">Rune Stat (II)</span> (unlocks at <span class="hl">Lv. 8</span>): Gain a random stat. It does not increase with level up. It stays at what it rolled, including past Lv. 8.</li>
-  <li><span class="label">Lv. 8 stats pool:</span> ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</li>
-  <li>Rune Stats work for any deployed Ninja, even with an incomplete or incorrect set (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</li>
-</ul>
+<div class="point-list">
+  <div class="point">
+    <div class="point-title">Rune Stat (I) <span class="point-meta">· Unlocks at <span class="hl">Lv. 1</span></span></div>
+    <p>Gain <span class="hl">+50</span> elemental ATK. Increases by <span class="hl">+50</span> at every level up, up to a max of <span class="hl">500</span>.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Rune Stat (II) <span class="point-meta">· Unlocks at <span class="hl">Lv. 8</span></span></div>
+    <p>Gain a random stat. It does not increase with level up. It stays at what it rolled, including past Lv. 8.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Lv. 8 stats pool</div>
+    <p>ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</p>
+  </div>
+</div>
+<p>Rune Stats work for any deployed Ninja, even with an incomplete or incorrect set (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</p>
 
 <h3 id="44-rune-attribute-slots">4.4 Rune Attribute Slots</h3>
+<div class="point-list">
+  <div class="point">
+    <div class="point-title">Rune Attribute (I) <span class="point-meta">· Unlocks at <span class="hl">Lv. 1</span></span></div>
+    <p>Gain a random attribute from First Class, Second Class, or Third Class.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Rune Attribute (II) <span class="point-meta">· Unlocks at <span class="hl">Lv. 5</span></span></div>
+    <p>Gain another random attribute from Second Class or Third Class. First Class attributes can’t roll at this level.</p>
+  </div>
+</div>
 <ul>
-  <li><span class="label">Rune Attribute (I)</span> (unlocks at <span class="hl">Lv. 1</span>): Gain a random attribute from First Class, Second Class, or Third Class.</li>
-  <li><span class="label">Rune Attribute (II)</span> (unlocks at <span class="hl">Lv. 5</span>): Gain another random attribute from Second Class or Third Class. First Class attributes can’t roll at this level.</li>
   <li>Attribute (II) can roll the same attribute as Attribute (I), but only Second and Third Class attributes can be duplicated this way.</li>
   <li>The First Class and Second Class attribute pools are limited by the element of the rune.</li>
   <li>Attributes stay ineffective without arcana skill activation (see <a href="#12-rune-sets">1.2 Rune Sets</a>). Full details are in <a href="#5-rune-attributes">Section 5</a>.</li>
@@ -929,12 +1110,21 @@
 
 <div class="callout key-terms">
   <p class="title">💡 Key Terms: Class and Pool</p>
-  <ul>
-    <li><span class="label">Class:</span> a convenient classification of all available attributes for all runes. This is based on attribute rarity and impact upon gameplay.</li>
-    <li><span class="label">Pool:</span> the list of attributes a slot can roll from. Some pools are limited by the rune’s element.</li>
-    <li><span class="label">Stack:</span> identical attributes add together. All identical attributes equipped in a rune set stack together.</li>
-  </ul>
-  <p><em>Example: Attribute (II) draws from the Second and Third Class pools. Second Class is limited to the rune’s element, and Third Class is open to every element.</em></p>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Class</div>
+      <p>A convenient classification of all available attributes for all runes. This is based on attribute rarity and impact upon gameplay.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Pool</div>
+      <p>The list of attributes a slot can roll from. Some pools are limited by the rune’s element.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Stack</div>
+      <p>Identical attributes add together. All identical attributes equipped in a rune set stack together.</p>
+    </div>
+  </div>
+  <p class="note-example"><em>Example: Attribute (II) draws from the Second and Third Class pools. Second Class is limited to the rune’s element, and Third Class is open to every element.</em></p>
 </div>
 
 <h3 id="51-first-class-attribute-pool">5.1 First Class Attribute Pool</h3>
@@ -973,13 +1163,28 @@
 <div class="attr-card tier-1">
   <h4 id="514-skill-upgrade-fire-element-runes-only">5.1.4 Skill Upgrade (Fire Element Runes Only)</h4>
   <p>Enhances the active effect of the specific arcana skill:</p>
-  <ul>
-    <li><span class="label">Kamaitachi:</span> Increases Wind Blade release duration by <span class="hl">+0.5s to +1.5s</span>.</li>
-    <li><span class="label">Beast Bull:</span> Increases <span class="hl">Roar DMG</span>. The Roar can clear the screen.</li>
-    <li><span class="label">Blowfish:</span> Increases <span class="hl">Screen Sweep DMG</span> at the end of the skill.</li>
-    <li><span class="label">Candle Dragon:</span> Releases <span class="hl">+1 to +2 extra Fireballs</span>.</li>
-    <li><span class="label">Divine Blessing:</span> Increases invincibility duration by <span class="hl">+0.5s to +1.5s</span>.</li>
-  </ul>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Kamaitachi</div>
+      <p>Increases Wind Blade release duration by <span class="hl">+0.5s to +1.5s</span>.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Beast Bull</div>
+      <p>Increases <span class="hl">Roar DMG</span>. The Roar can clear the screen.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Blowfish</div>
+      <p>Increases <span class="hl">Screen Sweep DMG</span> at the end of the skill.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Candle Dragon</div>
+      <p>Releases <span class="hl">+1 to +2 extra Fireballs</span>.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Divine Blessing</div>
+      <p>Increases invincibility duration by <span class="hl">+0.5s to +1.5s</span>.</p>
+    </div>
+  </div>
 </div>
 
 <h3 id="52-second-class-attribute-pool">5.2 Second Class Attribute Pool</h3>
@@ -1031,10 +1236,21 @@
 
 <div class="attr-card">
   <h4 id="531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost (for 10 seconds)</h4>
+  <div class="point-list">
+    <div class="point">
+      <div class="point-title">Beast Bull, Blowfish, Divine Blessing</div>
+      <p>Gain <span class="hl">+50 to +120 ATK</span> on skill activation.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Candle Dragon</div>
+      <p>Gain <span class="hl">+6 to +20 ATK</span> per Fireball hit.</p>
+    </div>
+    <div class="point">
+      <div class="point-title">Kamaitachi</div>
+      <p>Gain <span class="hl">+2 to +8 ATK</span> per Wind Blade hit.</p>
+    </div>
+  </div>
   <ul>
-    <li><span class="label">Beast Bull, Blowfish, Divine Blessing:</span> Gain <span class="hl">+50 to +120 ATK</span> on skill activation.</li>
-    <li><span class="label">Candle Dragon:</span> Gain <span class="hl">+6 to +20 ATK</span> per Fireball hit.</li>
-    <li><span class="label">Kamaitachi:</span> Gain <span class="hl">+2 to +8 ATK</span> per Wind Blade hit.</li>
     <li>Can stack with identical attributes.</li>
     <li>Capped at <span class="hl">400 ATK</span> per activation.</li>
   </ul>
