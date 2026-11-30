@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Version: v6 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -16,25 +17,22 @@
   })();
 </script>
 <style>
+  /* Theme: Sumi & Washi — Cinnabar Vermilion (Primary) + Aizome Indigo (Secondary) */
   :root {
-    --bg: #faf9f6;
-    --surface: #f2f0ea;
+    --bg: #faf8f4;
+    --surface: #f1eee7;
     --surface-raised: #ffffff;
-    --text: #1e1d1b;
-    --text-muted: #5c5953;
-    --border: #e5e1d8;
-    --link: #1f5ea8;
-    --accent: #4c3ab5;
+    --heading: #161513;
+    --text: #22201d;
+    --text-muted: #5d5952;
+    --border: #e5e0d6;
+    --border-strong: #c9c2b5;
 
-    --wind: #1f7a48;
-    --lightning: #9a6c00;
-    --water: #1d63a3;
-    --fire: #c23b2b;
-    --blessing: #7a3eb2;
+    --accent: #a83529;    /* Primary hierarchy: H2 chapters, Tier 1 cards, progress bar */
+    --accent-2: #265073;  /* Secondary hierarchy: H3 subsections, links, Tier 2 & Skill cards */
 
-    --note-bg: #fdf6e3;   --note-bar: #c28b00;
-    --terms-bg: #f2f1ec;  --terms-bar: #757067;
-    --glance-bg: #eef5fc; --glance-bar: #1d63a3;
+    --note-bg: #fbf4e4;   --note-bar: #b37a18;
+    --terms-bg: #f2efe9;  --terms-bar: #7c766c;
 
     --header-h: 52px;
     --drawer-w: 300px;
@@ -43,45 +41,37 @@
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #121316;
-      --surface: #1a1c21;
-      --surface-raised: #1e2127;
-      --text: #e6e4df;
-      --text-muted: #9e9b93;
+      --surface: #191b20;
+      --surface-raised: #1e2026;
+      --heading: #f3f1ec;
+      --text: #dedad2;
+      --text-muted: #9d9991;
       --border: #2a2d35;
-      --link: #7cb6f7;
-      --accent: #9c88f5;
+      --border-strong: #404450;
 
-      --wind: #4cc782;
-      --lightning: #eab839;
-      --water: #5fa8eb;
-      --fire: #f07360;
-      --blessing: #ba8ae8;
+      --accent: #e67667;
+      --accent-2: #82b0db;
 
-      --note-bg: #241f12;   --note-bar: #d9a426;
-      --terms-bg: #1a1c21;  --terms-bar: #6e7380;
-      --glance-bg: #13202e; --glance-bar: #5fa8eb;
+      --note-bg: #221d14;   --note-bar: #d49b38;
+      --terms-bg: #191b20;  --terms-bar: #6e7380;
     }
   }
 
   :root[data-theme="dark"] {
     --bg: #121316;
-    --surface: #1a1c21;
-    --surface-raised: #1e2127;
-    --text: #e6e4df;
-    --text-muted: #9e9b93;
+    --surface: #191b20;
+    --surface-raised: #1e2026;
+    --heading: #f3f1ec;
+    --text: #dedad2;
+    --text-muted: #9d9991;
     --border: #2a2d35;
-    --link: #7cb6f7;
-    --accent: #9c88f5;
+    --border-strong: #404450;
 
-    --wind: #4cc782;
-    --lightning: #eab839;
-    --water: #5fa8eb;
-    --fire: #f07360;
-    --blessing: #ba8ae8;
+    --accent: #e67667;
+    --accent-2: #82b0db;
 
-    --note-bg: #241f12;   --note-bar: #d9a426;
-    --terms-bg: #1a1c21;  --terms-bar: #6e7380;
-    --glance-bg: #13202e; --glance-bar: #5fa8eb;
+    --note-bg: #221d14;   --note-bar: #d49b38;
+    --terms-bg: #191b20;  --terms-bar: #6e7380;
   }
 
   * { box-sizing: border-box; }
@@ -135,7 +125,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--surface-raised);
-    color: var(--text);
+    color: var(--heading);
     font: 600 0.85rem/1 "Plus Jakarta Sans", sans-serif;
     cursor: pointer;
     flex-shrink: 0;
@@ -207,11 +197,12 @@
   .drawer-brand {
     font: 800 0.95rem/1.2 "Plus Jakarta Sans", sans-serif;
     letter-spacing: -0.01em;
+    color: var(--heading);
   }
   .drawer-close {
     border: none;
     background: var(--surface);
-    color: var(--text);
+    color: var(--heading);
     width: 32px;
     height: 32px;
     border-radius: 8px;
@@ -240,9 +231,7 @@
   .drawer-nav > ol > li { margin-bottom: 10px; }
 
   .drawer-nav a {
-    display: flex;
-    align-items: baseline;
-    gap: 7px;
+    display: block;
     padding: 6px 10px;
     border-radius: 8px;
     text-decoration: none;
@@ -255,7 +244,7 @@
     font-family: "Plus Jakarta Sans", sans-serif;
     font-weight: 700;
     font-size: 0.9rem;
-    color: var(--text);
+    color: var(--heading);
   }
   .drawer-nav ul {
     padding-left: 12px;
@@ -271,21 +260,12 @@
 
   .drawer-nav a:hover {
     background: var(--surface);
-    color: var(--text);
+    color: var(--heading);
   }
   .drawer-nav a.active {
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     color: var(--accent);
     font-weight: 600;
-  }
-
-  .dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--bar);
-    flex-shrink: 0;
-    transform: translateY(-1px);
   }
 
   /* Main content layout */
@@ -296,19 +276,19 @@
   }
 
   a {
-    color: var(--link);
+    color: var(--accent-2);
     text-decoration: underline;
-    text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+    text-decoration-color: color-mix(in srgb, var(--accent-2) 38%, transparent);
     text-underline-offset: 3px;
     transition: text-decoration-color 0.15s ease;
   }
-  a:hover { text-decoration-color: var(--link); }
+  a:hover { text-decoration-color: var(--accent-2); }
 
+  /* Typographic & Color Hierarchy */
   h1, h2, h3, h4 {
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     letter-spacing: -0.02em;
     text-wrap: balance;
-    color: var(--text);
   }
 
   h1 {
@@ -316,6 +296,7 @@
     font-weight: 800;
     line-height: 1.15;
     margin: 0.25rem 0 0.5rem;
+    color: var(--heading);
   }
 
   .intro {
@@ -339,7 +320,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
     background: var(--surface-raised);
-    color: var(--text);
+    color: var(--heading);
     text-decoration: none;
     font: 600 0.86rem/1.3 "Plus Jakarta Sans", sans-serif;
     transition: border-color 0.15s ease, background 0.15s ease;
@@ -355,87 +336,77 @@
     width: 22px;
     height: 22px;
     border-radius: 6px;
-    background: var(--surface);
-    color: var(--text-muted);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
     font-size: 0.76rem;
     font-weight: 700;
     flex-shrink: 0;
   }
 
+  /* Level 1 Chapter: Primary Theme Accent (Vermilion) */
   h2 {
-    font-size: 1.42rem;
-    font-weight: 700;
+    font-size: 1.45rem;
+    font-weight: 800;
     line-height: 1.25;
-    margin: 3rem 0 1rem;
+    margin: 3.1rem 0 1rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--border);
+    color: var(--accent);
   }
 
+  /* Level 2 Subsection: Secondary Theme Accent (Indigo) */
   h3 {
     font-size: 1.15rem;
     font-weight: 700;
     line-height: 1.35;
     margin: 2.1rem 0 0.65rem;
+    color: var(--accent-2);
   }
 
+  /* Level 3 Sub-item: Crisp Ink/Off-White with Subtle Marker */
   h4 {
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.4;
     margin: 1.6rem 0 0.5rem;
-    padding-left: 12px;
-    border-left: 3px solid var(--border);
+    padding-left: 11px;
+    border-left: 3px solid var(--border-strong);
+    color: var(--heading);
   }
 
-  /* Elemental color accents */
-  .wind      { --bar: var(--wind); }
-  .lightning { --bar: var(--lightning); }
-  .water     { --bar: var(--water); }
-  .fire      { --bar: var(--fire); }
-  .blessing  { --bar: var(--blessing); }
-
-  h3.wind::before, h3.lightning::before, h3.water::before,
-  h3.fire::before, h3.blessing::before {
-    content: "";
+  /* Unified subtle inline tags (replaces multi-color element spans) */
+  .elem-tag {
     display: inline-block;
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: var(--bar);
-    margin: -2px 9px 0 0;
-    vertical-align: middle;
-  }
-
-  h4.wind, h4.lightning, h4.water, h4.fire, h4.blessing {
-    border-left-color: var(--bar);
-  }
-
-  span.wind, span.lightning, span.water, span.fire, span.blessing {
-    color: var(--bar);
-    background: color-mix(in srgb, var(--bar) 12%, transparent);
-    padding: 0.08em 0.45em;
+    color: var(--heading);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.04em 0.48em;
     border-radius: 6px;
     font-weight: 600;
-    font-size: 0.92em;
+    font-size: 0.9em;
+    line-height: 1.45;
     white-space: nowrap;
   }
 
-  /* Skill & Attribute cards (Sections 2 & 5) */
+  /* Skill & Attribute cards (Sections 2 & 5) — Theme-based tier hierarchy */
   .attr-card {
     margin: 1rem 0;
     padding: 15px 16px;
     border-radius: 12px;
     background: var(--surface-raised);
     border: 1px solid var(--border);
+    border-left: 3.5px solid var(--border-strong);
   }
-  .attr-card.wind,
-  .attr-card.lightning,
-  .attr-card.water,
-  .attr-card.fire,
-  .attr-card.blessing {
-    background: color-mix(in srgb, var(--bar) 6%, var(--surface-raised));
-    border-color: color-mix(in srgb, var(--bar) 22%, var(--border));
-    border-left: 3.5px solid var(--bar);
+  .attr-card.tier-1 {
+    background: color-mix(in srgb, var(--accent) 4.5%, var(--surface-raised));
+    border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
+    border-left: 3.5px solid var(--accent);
+  }
+  .attr-card.tier-2,
+  .attr-card.skill {
+    background: color-mix(in srgb, var(--accent-2) 4.5%, var(--surface-raised));
+    border-color: color-mix(in srgb, var(--accent-2) 22%, var(--border));
+    border-left: 3.5px solid var(--accent-2);
   }
   .attr-card h3,
   .attr-card h4 {
@@ -444,20 +415,8 @@
     border-left: none;
     scroll-margin-top: calc(var(--header-h) + 32px);
   }
-  .attr-card.wind h4::before,
-  .attr-card.lightning h4::before,
-  .attr-card.water h4::before,
-  .attr-card.fire h4::before,
-  .attr-card.blessing h4::before {
-    content: "";
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--bar);
-    margin: -2px 8px 0 0;
-    vertical-align: middle;
-  }
+  .attr-card.tier-1 h4 { color: var(--heading); }
+  .attr-card.tier-2 h4 { color: var(--heading); }
   .attr-card p {
     margin: 0 0 0.55rem;
     font-size: 0.95rem;
@@ -472,7 +431,7 @@
   .attr-card li:last-child { margin-bottom: 0; }
 
   p { margin: 0.65rem 0 1rem; text-wrap: pretty; }
-  strong { font-weight: 600; }
+  strong { font-weight: 600; color: var(--heading); }
 
   ul, ol { padding-left: 1.25rem; margin: 0.5rem 0 1.15rem; }
   li { margin-bottom: 0.45rem; }
@@ -496,12 +455,12 @@
     font-weight: 700;
     font-size: 0.9rem;
     letter-spacing: 0.01em;
+    color: var(--heading);
     margin: 0 0 0.5rem;
   }
   .callout ul { margin: 0.35rem 0 0; }
-  .glance    { --bar-c: var(--glance-bar); --bg-c: var(--glance-bg); }
-  .data-note { --bar-c: var(--note-bar);   --bg-c: var(--note-bg); }
-  .key-terms { --bar-c: var(--terms-bar);  --bg-c: var(--terms-bg); }
+  .data-note { --bar-c: var(--note-bar);  --bg-c: var(--note-bg); }
+  .key-terms { --bar-c: var(--terms-bar); --bg-c: var(--terms-bg); }
 
   /* Tables */
   .table-wrap {
@@ -544,6 +503,7 @@
     font-weight: 700;
     font-size: 1rem;
     line-height: 1.4;
+    color: var(--heading);
     margin-top: 1.25rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--border);
@@ -610,11 +570,11 @@
       <li>
         <a href="#2-high-tier-arcana-skills">2. High-Tier Arcana Skills</a>
         <ul>
-          <li><a href="#21-kamaitachi-wind-element-ninja-only"><span class="dot wind"></span>2.1 Kamaitachi</a></li>
-          <li><a href="#22-beast-bull-lightning-element-ninja-only"><span class="dot lightning"></span>2.2 Beast Bull</a></li>
-          <li><a href="#23-blowfish-water-element-ninja-only"><span class="dot water"></span>2.3 Blowfish</a></li>
-          <li><a href="#24-candle-dragon-fire-element-ninja-only"><span class="dot fire"></span>2.4 Candle Dragon</a></li>
-          <li><a href="#25-divine-blessing-all-ninjas"><span class="dot blessing"></span>2.5 Divine Blessing</a></li>
+          <li><a href="#21-kamaitachi-wind-element-ninja-only">2.1 Kamaitachi</a></li>
+          <li><a href="#22-beast-bull-lightning-element-ninja-only">2.2 Beast Bull</a></li>
+          <li><a href="#23-blowfish-water-element-ninja-only">2.3 Blowfish</a></li>
+          <li><a href="#24-candle-dragon-fire-element-ninja-only">2.4 Candle Dragon</a></li>
+          <li><a href="#25-divine-blessing-all-ninjas">2.5 Divine Blessing</a></li>
         </ul>
       </li>
       <li>
@@ -648,19 +608,19 @@
           <li>
             <a href="#51-first-class-attribute-pool">5.1 First Class Pool</a>
             <ul>
-              <li><a href="#511-additional-skill-activation-wind-element-runes-only"><span class="dot wind"></span>5.1.1 Additional Activation</a></li>
-              <li><a href="#512-skill-activation-on-relay-lightning-element-runes-only"><span class="dot lightning"></span>5.1.2 Activation on Relay</a></li>
-              <li><a href="#513-skill-countdown-reduction-water-element-runes-only"><span class="dot water"></span>5.1.3 Countdown Reduction</a></li>
-              <li><a href="#514-skill-upgrade-fire-element-runes-only"><span class="dot fire"></span>5.1.4 Skill Upgrade</a></li>
+              <li><a href="#511-additional-skill-activation-wind-element-runes-only">5.1.1 Additional Activation</a></li>
+              <li><a href="#512-skill-activation-on-relay-lightning-element-runes-only">5.1.2 Activation on Relay</a></li>
+              <li><a href="#513-skill-countdown-reduction-water-element-runes-only">5.1.3 Countdown Reduction</a></li>
+              <li><a href="#514-skill-upgrade-fire-element-runes-only">5.1.4 Skill Upgrade</a></li>
             </ul>
           </li>
           <li>
             <a href="#52-second-class-attribute-pool">5.2 Second Class Pool</a>
             <ul>
-              <li><a href="#521-permanent-atk-boost-wind-element-runes-only"><span class="dot wind"></span>5.2.1 Permanent ATK Boost</a></li>
-              <li><a href="#522-skill-crit-dmg-lightning-element-runes-only"><span class="dot lightning"></span>5.2.2 Skill Crit DMG</a></li>
-              <li><a href="#523-skill-dmg-increase-water-element-runes-only"><span class="dot water"></span>5.2.3 Skill DMG Increase</a></li>
-              <li><a href="#524-skill-crit-rate-fire-element-runes-only"><span class="dot fire"></span>5.2.4 Skill Crit Rate</a></li>
+              <li><a href="#521-permanent-atk-boost-wind-element-runes-only">5.2.1 Permanent ATK Boost</a></li>
+              <li><a href="#522-skill-crit-dmg-lightning-element-runes-only">5.2.2 Skill Crit DMG</a></li>
+              <li><a href="#523-skill-dmg-increase-water-element-runes-only">5.2.3 Skill DMG Increase</a></li>
+              <li><a href="#524-skill-crit-rate-fire-element-runes-only">5.2.4 Skill Crit Rate</a></li>
             </ul>
           </li>
           <li>
@@ -727,7 +687,7 @@
 
 <h3 id="12-rune-sets">1.2 Rune Sets</h3>
 <ul>
-  <li>Every arcana skill requires a rune set to activate. A high-tier rune set is 4 runes of the same arcana skill, one of each element (<span class="wind">Wind</span>, <span class="lightning">Lightning</span>, <span class="water">Water</span>, <span class="fire">Fire</span>).</li>
+  <li>Every arcana skill requires a rune set to activate. A high-tier rune set is 4 runes of the same arcana skill, one of each element (<span class="elem-tag">Wind</span>, <span class="elem-tag">Lightning</span>, <span class="elem-tag">Water</span>, <span class="elem-tag">Fire</span>).</li>
   <li>An incomplete or incorrect combination of runes will not activate the arcana skill.</li>
 </ul>
 
@@ -758,8 +718,8 @@
   </ul>
 </div>
 
-<div class="attr-card wind">
-  <h3 id="21-kamaitachi-wind-element-ninja-only" class="wind">2.1 Kamaitachi (Wind Element Ninja Only)</h3>
+<div class="attr-card skill">
+  <h3 id="21-kamaitachi-wind-element-ninja-only">2.1 Kamaitachi (Wind Element Ninja Only)</h3>
   <ul>
     <li><strong>Skill Effect:</strong> Summons Kamaitachi to continuously fire <strong>wind blades</strong> at the Boss, then <strong>charge</strong> toward the Boss dealing collision DMG.</li>
     <li><strong>Activation Condition:</strong> Use your <strong>main weapon skill twice</strong>.</li>
@@ -767,8 +727,8 @@
   </ul>
 </div>
 
-<div class="attr-card lightning">
-  <h3 id="22-beast-bull-lightning-element-ninja-only" class="lightning">2.2 Beast Bull (Lightning Element Ninja Only)</h3>
+<div class="attr-card skill">
+  <h3 id="22-beast-bull-lightning-element-ninja-only">2.2 Beast Bull (Lightning Element Ninja Only)</h3>
   <ul>
     <li><strong>Skill Effect:</strong> Summons Minotaur to charge back and forth once, stop in front of the Ninja to <strong>roar</strong>, and dash away.</li>
     <li><strong>Activation Condition:</strong> Activates <strong>automatically</strong> once the countdown finishes.</li>
@@ -776,8 +736,8 @@
   </ul>
 </div>
 
-<div class="attr-card water">
-  <h3 id="23-blowfish-water-element-ninja-only" class="water">2.3 Blowfish (Water Element Ninja Only)</h3>
+<div class="attr-card skill">
+  <h3 id="23-blowfish-water-element-ninja-only">2.3 Blowfish (Water Element Ninja Only)</h3>
   <ul>
     <li><strong>Skill Effect:</strong> Summons Blowfish to <strong>block damage in front for 4s</strong>, then <strong>deal Screen Sweep DMG</strong>. The sweep damage scales based on the damage blocked.</li>
     <li><strong>Activation Condition:</strong> Accumulate <strong>500 points of damage taken</strong> from the Boss.</li>
@@ -785,8 +745,8 @@
   </ul>
 </div>
 
-<div class="attr-card fire">
-  <h3 id="24-candle-dragon-fire-element-ninja-only" class="fire">2.4 Candle Dragon (Fire Element Ninja Only)</h3>
+<div class="attr-card skill">
+  <h3 id="24-candle-dragon-fire-element-ninja-only">2.4 Candle Dragon (Fire Element Ninja Only)</h3>
   <ul>
     <li><strong>Skill Effect:</strong> Summons Candle Dragon to fire <strong>4 fireballs</strong> forward, then <strong>charge</strong> toward the Boss dealing collision DMG.</li>
     <li><strong>Activation Condition:</strong> Play <strong>without taking damage</strong> in a Boss battle.</li>
@@ -794,8 +754,8 @@
   </ul>
 </div>
 
-<div class="attr-card blessing">
-  <h3 id="25-divine-blessing-all-ninjas" class="blessing">2.5 Divine Blessing (All Ninjas)</h3>
+<div class="attr-card skill">
+  <h3 id="25-divine-blessing-all-ninjas">2.5 Divine Blessing (All Ninjas)</h3>
   <ul>
     <li><strong>Skill Effect:</strong> The Ninja grows in size and gains <strong>temporary invincibility</strong>, releasing a <strong>Screen Sweep</strong> effect when invincibility ends.</li>
     <li><strong>Activation Condition:</strong> <strong>HP drops below 50%</strong> in a Boss battle.</li>
@@ -884,10 +844,10 @@
 <h3 id="41-rune-elements-and-sources">4.1 Rune Elements and Sources</h3>
 <p>Runes come in 4 elements:</p>
 <ul>
-  <li><span class="wind">Wind</span></li>
-  <li><span class="lightning">Lightning</span></li>
-  <li><span class="water">Water</span></li>
-  <li><span class="fire">Fire</span></li>
+  <li><span class="elem-tag">Wind</span></li>
+  <li><span class="elem-tag">Lightning</span></li>
+  <li><span class="elem-tag">Water</span></li>
+  <li><span class="elem-tag">Fire</span></li>
 </ul>
 <p>You can get runes from a weekly event called <strong>4 Symbols Exploration</strong>.</p>
 
@@ -960,8 +920,8 @@
   <li>Can be obtained at rune Level 1 only.</li>
 </ul>
 
-<div class="attr-card wind">
-  <h4 id="511-additional-skill-activation-wind-element-runes-only" class="wind">5.1.1 Additional Skill Activation (Wind Element Runes Only)</h4>
+<div class="attr-card tier-1">
+  <h4 id="511-additional-skill-activation-wind-element-runes-only">5.1.1 Additional Skill Activation (Wind Element Runes Only)</h4>
   <ul>
     <li>Grants <strong>+1 arcana skill activation</strong> per battle at <strong>20% to 50%</strong> of original skill DMG.</li>
     <li>The additional activation has its own countdown, which starts after the first activation.</li>
@@ -969,8 +929,8 @@
   </ul>
 </div>
 
-<div class="attr-card lightning">
-  <h4 id="512-skill-activation-on-relay-lightning-element-runes-only" class="lightning">5.1.2 Skill Activation on Relay (Lightning Element Runes Only)</h4>
+<div class="attr-card tier-1">
+  <h4 id="512-skill-activation-on-relay-lightning-element-runes-only">5.1.2 Skill Activation on Relay (Lightning Element Runes Only)</h4>
   <ul>
     <li>Immediately triggers the arcana skill once upon your <strong>1st relay</strong> at <strong>50% to 100%</strong> of original DMG.</li>
     <li>All equipped <strong>Second Class</strong> and <strong>Third Class</strong> rune attributes take effect upon skill activation.</li>
@@ -978,16 +938,16 @@
   </ul>
 </div>
 
-<div class="attr-card water">
-  <h4 id="513-skill-countdown-reduction-water-element-runes-only" class="water">5.1.3 Skill Countdown Reduction (Water Element Runes Only)</h4>
+<div class="attr-card tier-1">
+  <h4 id="513-skill-countdown-reduction-water-element-runes-only">5.1.3 Skill Countdown Reduction (Water Element Runes Only)</h4>
   <ul>
     <li>Reduces the skill’s Boss battle countdown by <strong>5s to 12s</strong>.</li>
     <li>Also shortens the additional activation countdown.</li>
   </ul>
 </div>
 
-<div class="attr-card fire">
-  <h4 id="514-skill-upgrade-fire-element-runes-only" class="fire">5.1.4 Skill Upgrade (Fire Element Runes Only)</h4>
+<div class="attr-card tier-1">
+  <h4 id="514-skill-upgrade-fire-element-runes-only">5.1.4 Skill Upgrade (Fire Element Runes Only)</h4>
   <p>Enhances the active effect of the specific arcana skill:</p>
   <ul>
     <li><strong>Kamaitachi:</strong> Increases Wind Blade release duration by <strong>+0.5s to +1.5s</strong>.</li>
@@ -1005,8 +965,8 @@
   <li>Can be obtained at rune Level 1 and 5 only.</li>
 </ul>
 
-<div class="attr-card wind">
-  <h4 id="521-permanent-atk-boost-wind-element-runes-only" class="wind">5.2.1 Permanent ATK Boost (Wind Element Runes Only)</h4>
+<div class="attr-card tier-2">
+  <h4 id="521-permanent-atk-boost-wind-element-runes-only">5.2.1 Permanent ATK Boost (Wind Element Runes Only)</h4>
   <ul>
     <li>Gain a permanent stack of <strong>+50 to +120 ATK</strong> after the first skill activation.</li>
     <li>Can stack with identical attributes.</li>
@@ -1014,24 +974,24 @@
   </ul>
 </div>
 
-<div class="attr-card lightning">
-  <h4 id="522-skill-crit-dmg-lightning-element-runes-only" class="lightning">5.2.2 Skill Crit DMG (Lightning Element Runes Only)</h4>
+<div class="attr-card tier-2">
+  <h4 id="522-skill-crit-dmg-lightning-element-runes-only">5.2.2 Skill Crit DMG (Lightning Element Runes Only)</h4>
   <ul>
     <li>Gain <strong>+10% to +30%</strong> Crit DMG for the arcana skill.</li>
     <li>Can stack with identical attributes.</li>
   </ul>
 </div>
 
-<div class="attr-card water">
-  <h4 id="523-skill-dmg-increase-water-element-runes-only" class="water">5.2.3 Skill DMG Increase (Water Element Runes Only)</h4>
+<div class="attr-card tier-2">
+  <h4 id="523-skill-dmg-increase-water-element-runes-only">5.2.3 Skill DMG Increase (Water Element Runes Only)</h4>
   <ul>
     <li>Gain <strong>+10% to +15%</strong> DMG for the arcana skill.</li>
     <li>Can stack with identical attributes.</li>
   </ul>
 </div>
 
-<div class="attr-card fire">
-  <h4 id="524-skill-crit-rate-fire-element-runes-only" class="fire">5.2.4 Skill Crit Rate (Fire Element Runes Only)</h4>
+<div class="attr-card tier-2">
+  <h4 id="524-skill-crit-rate-fire-element-runes-only">5.2.4 Skill Crit Rate (Fire Element Runes Only)</h4>
   <ul>
     <li>Gain <strong>+5% to +25%</strong> Crit Rate for the arcana skill.</li>
     <li>Can stack with identical attributes.</li>
@@ -1109,9 +1069,7 @@
   <dd>No to the first. Yes to the second, but only for Second and Third Class attributes. See <a href="#44-rune-attribute-slots">4.4 Rune Attribute Slots</a>.</dd>
 
   <dt>Q: Can I roll the same Second Class attribute in both slots on one rune?</dt>
-
   <dd>Yes, though so far this has only been confirmed for Permanent ATK Boost. See <a href="#44-rune-attribute-slots">4.4 Rune Attribute Slots</a>.</dd>
-
 
   <dt>Q: Does Rune Stat (II) get stronger when I level the rune past 8?</dt>
   <dd>No. See <a href="#43-rune-stats">4.3 Rune Stat Slots</a>.</dd>
