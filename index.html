@@ -1,24 +1,35 @@
 <!DOCTYPE html>
-<!-- Version: v14 -->
+<!-- Version: v15 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ninja Must Die: Arcana System</title>
+<meta name="description" content="Complete guide to High-Tier Arcana in Ninja Must Die: skills, activation mechanics, relay rules, rune attributes, effect pools, and FAQ.">
+<meta property="og:title" content="Ninja Must Die: Arcana System">
+<meta property="og:description" content="Complete guide to High-Tier Arcana in Ninja Must Die: skills, activation mechanics, relay rules, rune attributes, effect pools, and FAQ.">
+<meta property="og:type" content="article">
+<meta name="theme-color" id="themeColorMeta" content="#faf8f4">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a83529'/%3E%3Ctext x='16' y='22.5' text-anchor='middle' font-family='system-ui,sans-serif' font-size='19' font-weight='800' fill='%23faf8f4'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap" rel="stylesheet">
 <script>
   (function () {
-    const saved = localStorage.getItem('nmd-theme');
-    if (saved === 'light' || saved === 'dark') {
-      document.documentElement.setAttribute('data-theme', saved);
-    }
+    var saved = null;
+    try { saved = localStorage.getItem('nmd-theme'); } catch (e) {}
+    var theme = (saved === 'light' || saved === 'dark')
+      ? saved
+      : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+    var meta = document.getElementById('themeColorMeta');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#121316' : '#faf8f4');
   })();
 </script>
 <style>
   /* Theme: Sumi & Washi | Cinnabar Vermilion (Primary), Aizome Indigo (Secondary), Ochre Gold (Highlights) */
   :root {
+    color-scheme: light;
     --bg: #faf8f4;
     --surface: #f1eee7;
     --surface-raised: #ffffff;
@@ -39,27 +50,8 @@
     --drawer-w: 300px;
   }
 
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #121316;
-      --surface: #191b20;
-      --surface-raised: #1e2026;
-      --heading: #f3f1ec;
-      --text: #dedad2;
-      --text-muted: #9d9991;
-      --border: #2a2d35;
-      --border-strong: #404450;
-
-      --accent: #e67667;
-      --accent-2: #82b0db;
-      --hl: #e0b458;
-
-      --note-bg: #221d14;   --note-bar: #d49b38;
-      --terms-bg: #191b20;  --terms-bar: #6e7380;
-    }
-  }
-
   :root[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #121316;
     --surface: #191b20;
     --surface-raised: #1e2026;
@@ -79,6 +71,11 @@
 
   * { box-sizing: border-box; }
 
+  :focus-visible {
+    outline: 2px solid var(--accent-2);
+    outline-offset: 2px;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 18px);
@@ -96,6 +93,24 @@
 
   body.drawer-open { overflow: hidden; }
 
+  /* Skip link for keyboard navigation */
+  .skip-link {
+    position: fixed;
+    top: -100px;
+    left: 12px;
+    z-index: 100;
+    padding: 8px 14px;
+    border-radius: 8px;
+    background: var(--surface-raised);
+    border: 1px solid var(--accent-2);
+    color: var(--heading);
+    font: 600 0.88rem/1.2 "Inter", system-ui, -apple-system, sans-serif;
+    text-decoration: none;
+  }
+  .skip-link:focus-visible {
+    top: 10px;
+  }
+
   /* Sticky top bar */
   .topbar {
     position: sticky;
@@ -107,6 +122,7 @@
     justify-content: space-between;
     gap: 12px;
     padding: 0 14px;
+    background: var(--bg);
     background: color-mix(in srgb, var(--bg) 86%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -161,9 +177,15 @@
     font: 700 0.9rem/1.2 "Inter", system-ui, -apple-system, sans-serif;
     letter-spacing: -0.01em;
     color: var(--text-muted);
+    text-decoration: none;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    border-radius: 6px;
+    transition: color 0.15s ease;
+  }
+  .topbar-title:hover {
+    color: var(--heading);
   }
 
   .progress-bar {
@@ -171,9 +193,12 @@
     left: 0;
     bottom: -1px;
     height: 2px;
-    width: 0%;
+    width: 100%;
     background: var(--accent);
-    transition: width 0.08s linear;
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 0.08s linear;
+    pointer-events: none;
   }
 
   /* Left slide-out drawer */
@@ -204,10 +229,15 @@
     border-right: 1px solid var(--border);
     transform: translateX(-100%);
     transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .drawer.open {
+    transform: translateX(0);
     will-change: transform;
   }
-  .drawer.open { transform: translateX(0); }
-  .drawer.dragging { transition: none; }
+  .drawer.dragging {
+    transition: none;
+    will-change: transform;
+  }
 
   .drawer-head {
     display: flex;
@@ -287,6 +317,7 @@
     color: var(--heading);
   }
   .drawer-nav a.active {
+    background: var(--surface);
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     color: var(--accent);
     font-weight: 600;
@@ -302,6 +333,7 @@
   a {
     color: var(--accent-2);
     text-decoration: underline;
+    text-decoration-color: var(--accent-2);
     text-decoration-color: color-mix(in srgb, var(--accent-2) 38%, transparent);
     text-underline-offset: 3px;
     transition: text-decoration-color 0.15s ease;
@@ -361,6 +393,7 @@
     width: 22px;
     height: 22px;
     border-radius: 6px;
+    background: var(--surface);
     background: color-mix(in srgb, var(--accent) 12%, transparent);
     color: var(--accent);
     font-size: 0.76rem;
@@ -462,7 +495,9 @@
     margin: 1rem 0;
     padding: 15px 16px;
     border-radius: 12px;
+    background: var(--surface-raised);
     background: color-mix(in srgb, var(--accent-2) 4.5%, var(--surface-raised));
+    border: 1px solid var(--border);
     border: 1px solid color-mix(in srgb, var(--accent-2) 22%, var(--border));
     border-left: 3.5px solid var(--accent-2);
   }
@@ -520,6 +555,7 @@
     margin: 1.35rem 0;
     padding: 14px 16px;
     border-radius: 12px;
+    border: 1px solid var(--border);
     border: 1px solid color-mix(in srgb, var(--bar-c) 22%, var(--border));
     border-left: 3.5px solid var(--bar-c);
     background: var(--bg-c);
@@ -620,6 +656,7 @@
     .drawer {
       transform: translateX(0);
       transition: none;
+      will-change: auto;
     }
     .drawer-close,
     .drawer-backdrop,
@@ -627,30 +664,66 @@
     .topbar { padding: 0 28px; }
     main { padding-top: 40px; }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .drawer,
+    .drawer-backdrop,
+    .progress-bar,
+    .menu-btn,
+    .icon-btn,
+    .topbar-title,
+    .drawer-nav a,
+    .quick-nav a,
+    a { transition: none !important; }
+  }
+
+  @media print {
+    .topbar,
+    .drawer,
+    .drawer-backdrop,
+    .quick-nav,
+    .skip-link { display: none !important; }
+    body {
+      padding-left: 0;
+      background: #ffffff;
+      color: #000000;
+    }
+    main {
+      max-width: none;
+      padding: 0;
+    }
+    h2, h3, h4 { break-after: avoid; }
+    .attr-card,
+    .callout,
+    .table-wrap { break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
 
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <header class="topbar">
   <div class="topbar-left">
     <button class="menu-btn" id="menuBtn" type="button" aria-label="Open index" aria-controls="drawer" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
-    <span class="topbar-title">Arcana System</span>
+    <a class="topbar-title" href="#" aria-label="Arcana System — Back to top">Arcana System</a>
   </div>
   <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color theme">
-    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    <svg id="themeIcon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
     <span id="themeLabel">Theme</span>
   </button>
-  <div class="progress-bar" id="progressBar"></div>
+  <div class="progress-bar" id="progressBar" aria-hidden="true"></div>
 </header>
 
-<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
 
 <aside class="drawer" id="drawer" aria-label="Table of contents">
   <div class="drawer-head">
     <span class="drawer-brand">Arcana Guide Index</span>
-    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close index">&times;</button>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close index"><span aria-hidden="true">&times;</span></button>
   </div>
   <nav class="drawer-nav" id="drawerNav">
     <ol>
@@ -727,23 +800,23 @@
   </nav>
 </aside>
 
-<main>
+<main id="main-content">
 
 <h1>Ninja Must Die: Arcana System</h1>
 <p class="intro">This guide focuses exclusively on High-Tier Arcana.</p>
 
 <div class="callout data-note">
-  <p class="title">⚠️ Data Note</p>
+  <p class="title"><span aria-hidden="true">⚠️</span> Data Note</p>
   <p>The ranges in this guide are based on observation of thousands of runes. If you get values outside them, you are either very lucky or very unlucky.</p>
 </div>
 
 <nav class="quick-nav" aria-label="Quick chapters">
-  <a href="#1-how-arcana-works"><span class="num">1</span>How Arcana Works</a>
-  <a href="#2-high-tier-arcana-skills"><span class="num">2</span>High-Tier Skills</a>
-  <a href="#3-activation-mechanics"><span class="num">3</span>Activation Mechanics</a>
-  <a href="#4-runes"><span class="num">4</span>Runes</a>
-  <a href="#5-rune-effects"><span class="num">5</span>Rune Effects</a>
-  <a href="#6-faq"><span class="num">6</span>FAQ</a>
+  <a href="#1-how-arcana-works"><span class="num" aria-hidden="true">1</span>How Arcana Works</a>
+  <a href="#2-high-tier-arcana-skills"><span class="num" aria-hidden="true">2</span>High-Tier Skills</a>
+  <a href="#3-activation-mechanics"><span class="num" aria-hidden="true">3</span>Activation Mechanics</a>
+  <a href="#4-runes"><span class="num" aria-hidden="true">4</span>Runes</a>
+  <a href="#5-rune-effects"><span class="num" aria-hidden="true">5</span>Rune Effects</a>
+  <a href="#6-faq"><span class="num" aria-hidden="true">6</span>FAQ</a>
 </nav>
 
 
@@ -751,7 +824,7 @@
 <h2 id="1-how-arcana-works">1. How Arcana Works</h2>
 
 <div class="callout key-terms">
-  <p class="title">💡 Key Terms</p>
+  <p class="title"><span aria-hidden="true">💡</span> Key Terms</p>
   <div class="point-list">
     <div class="point">
       <div class="point-title">Arcana skill</div>
@@ -809,9 +882,9 @@
       <tr><th>Feature</th><th>Complete set</th><th>Incomplete or incorrect set</th></tr>
     </thead>
     <tbody>
-      <tr><td><span class="row-head">Rune Attributes</span> (I) and (II)</td><td>✅ Work</td><td>✅ Work</td></tr>
-      <tr><td><span class="row-head">Rune Effects</span> (I) and (II)</td><td>✅ Work once the skill activates</td><td>❌ Ineffective</td></tr>
-      <tr><td><span class="row-head">Arcana skill</span></td><td>✅ Activates</td><td>❌ Does not activate</td></tr>
+      <tr><td><span class="row-head">Rune Attributes</span> (I) and (II)</td><td><span aria-hidden="true">✅</span> Work</td><td><span aria-hidden="true">✅</span> Work</td></tr>
+      <tr><td><span class="row-head">Rune Effects</span> (I) and (II)</td><td><span aria-hidden="true">✅</span> Work once the skill activates</td><td><span aria-hidden="true">❌</span> Ineffective</td></tr>
+      <tr><td><span class="row-head">Arcana skill</span></td><td><span aria-hidden="true">✅</span> Activates</td><td><span aria-hidden="true">❌</span> Does not activate</td></tr>
     </tbody>
   </table>
 </div>
@@ -822,7 +895,7 @@
 <h2 id="2-high-tier-arcana-skills">2. High-Tier Arcana Skills</h2>
 
 <div class="callout key-terms">
-  <p class="title">💡 Key Terms</p>
+  <p class="title"><span aria-hidden="true">💡</span> Key Terms</p>
   <div class="point-list">
     <div class="point">
       <div class="point-title">Screen Sweep</div>
@@ -930,7 +1003,7 @@
 <h2 id="3-activation-mechanics">3. Activation Mechanics</h2>
 
 <div class="callout key-terms">
-  <p class="title">💡 Key Terms</p>
+  <p class="title"><span aria-hidden="true">💡</span> Key Terms</p>
   <div class="point-list">
     <div class="point">
       <div class="point-title">Activation condition</div>
@@ -1017,7 +1090,7 @@
 <h2 id="4-runes">4. Runes</h2>
 
 <div class="callout key-terms">
-  <p class="title">💡 Key Terms: Attribute vs. Effect</p>
+  <p class="title"><span aria-hidden="true">💡</span> Key Terms: Attribute vs. Effect</p>
   <div class="point-list">
     <div class="point">
       <div class="point-title">Rune Attribute</div>
@@ -1096,7 +1169,7 @@
 <h2 id="5-rune-effects">5. Rune Effects</h2>
 
 <div class="callout key-terms">
-  <p class="title">💡 Key Terms: Class and Pool</p>
+  <p class="title"><span aria-hidden="true">💡</span> Key Terms: Class and Pool</p>
   <div class="point-list">
     <div class="point">
       <div class="point-title">Class</div>
@@ -1320,17 +1393,38 @@
     const menuBtn = document.getElementById('menuBtn');
     const closeBtn = document.getElementById('drawerClose');
     const drawerNav = document.getElementById('drawerNav');
+    const mainEl = document.getElementById('main-content');
     const progressBar = document.getElementById('progressBar');
     const themeBtn = document.getElementById('themeBtn');
     const themeLabel = document.getElementById('themeLabel');
     const themeIcon = document.getElementById('themeIcon');
+    const themeColorMeta = document.getElementById('themeColorMeta');
 
-    const isDesktop = () => window.matchMedia('(min-width: 1080px)').matches;
+    const desktopMql = window.matchMedia('(min-width: 1080px)');
+    const reducedMotionMql = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const darkMql = window.matchMedia('(prefers-color-scheme: dark)');
+    const isDesktop = () => desktopMql.matches;
+
+    function onMqlChange(mql, fn) {
+      if (mql.addEventListener) mql.addEventListener('change', fn);
+      else if (mql.addListener) mql.addListener(fn);
+    }
+
+    function storageGet(key) {
+      try { return localStorage.getItem(key); } catch (e) { return null; }
+    }
+
+    function storageSet(key, value) {
+      try { localStorage.setItem(key, value); } catch (e) {}
+    }
 
     const navLinks = Array.from(drawerNav.querySelectorAll('a[href^="#"]'));
     const linkMap = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
     const headings = Array.from(document.querySelectorAll('main h2[id], main h3[id], main h4[id]'));
     let activeId = null;
+    let activeLinkEl = null;
+    let headingPositions = [];
+    let maxScroll = 0;
 
     function scrollNavToLink(link, smooth) {
       if (!link) return;
@@ -1338,18 +1432,19 @@
       const linkRect = link.getBoundingClientRect();
       const linkTop = (linkRect.top - navRect.top) + drawerNav.scrollTop;
       const targetTop = linkTop - (drawerNav.clientHeight / 2) + (linkRect.height / 2);
-      const maxScroll = Math.max(0, drawerNav.scrollHeight - drawerNav.clientHeight);
-      const clampedTop = Math.max(0, Math.min(maxScroll, targetTop));
+      const maxNavScroll = Math.max(0, drawerNav.scrollHeight - drawerNav.clientHeight);
+      const clampedTop = Math.max(0, Math.min(maxNavScroll, targetTop));
 
-      if (smooth) {
+      if (smooth && !reducedMotionMql.matches) {
         drawerNav.scrollTo({ top: clampedTop, behavior: 'smooth' });
       } else {
         drawerNav.scrollTop = clampedTop;
       }
     }
 
-    function setDrawer(open) {
+    function setDrawer(open, opts) {
       if (isDesktop()) return;
+      const wasOpen = drawer.classList.contains('open');
       if (open && activeId) {
         scrollNavToLink(linkMap.get(activeId), false);
       }
@@ -1357,16 +1452,25 @@
       backdrop.classList.toggle('open', open);
       document.body.classList.toggle('drawer-open', open);
       menuBtn.setAttribute('aria-expanded', String(open));
+      drawer.inert = !open;
+
+      if (!open && wasOpen && opts && opts.restoreFocus) {
+        menuBtn.focus();
+      }
     }
 
+    drawer.inert = !isDesktop();
+
     menuBtn.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
-    closeBtn.addEventListener('click', () => setDrawer(false));
+    closeBtn.addEventListener('click', () => setDrawer(false, { restoreFocus: true }));
     backdrop.addEventListener('click', () => setDrawer(false));
     drawerNav.addEventListener('click', (e) => {
       if (e.target.closest('a')) setDrawer(false);
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false);
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        setDrawer(false, { restoreFocus: true });
+      }
     });
 
     /* Touch swipe from anywhere on screen to open, swipe left to close */
@@ -1378,8 +1482,16 @@
       return Boolean(wrap && wrap.scrollWidth > wrap.clientWidth + 2);
     }
 
+    function hasTextSelection() {
+      const sel = window.getSelection ? window.getSelection() : null;
+      return Boolean(sel && sel.toString().length > 0);
+    }
+
     document.addEventListener('touchstart', (e) => {
-      if (isDesktop() || e.touches.length !== 1) return;
+      if (isDesktop() || e.touches.length !== 1 || hasTextSelection()) {
+        mode = null;
+        return;
+      }
       const t = e.touches[0];
       startX = dragStartX = currentX = t.clientX;
       startY = t.clientY;
@@ -1402,12 +1514,12 @@
       const dy = t.clientY - startY;
 
       if (!isDragging) {
-        if (Math.abs(dy) > Math.abs(dx) * 0.75 && Math.abs(dy) > 10) {
+        if (hasTextSelection() || (Math.abs(dy) > Math.abs(dx) * 0.75 && Math.abs(dy) > 10)) {
           mode = null;
           return;
         }
-        const horizontalIntent = Math.abs(dx) > Math.abs(dy) * 1.3;
-        if (horizontalIntent && ((mode === 'opening' && dx > 14) || (mode === 'closing' && dx < -14))) {
+        const horizontalIntent = Math.abs(dx) > Math.abs(dy) * 1.8;
+        if (horizontalIntent && ((mode === 'opening' && dx > 22) || (mode === 'closing' && dx < -22))) {
           isDragging = true;
           dragStartX = t.clientX;
           dragStartTime = Date.now();
@@ -1460,23 +1572,33 @@
     document.addEventListener('touchend', endDrag, { passive: true });
     document.addEventListener('touchcancel', endDrag, { passive: true });
 
-    /* Reading progress bar + Active section ScrollSpy synced with drawer scroll */
+    /* Cached layout metrics + GPU reading progress bar + Active section ScrollSpy */
+    function measureLayout() {
+      const scrollY = window.scrollY;
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      headingPositions = headings.map((h) => ({
+        id: h.id,
+        top: h.getBoundingClientRect().top + scrollY
+      }));
+    }
+
     function updateProgress() {
-      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
-      progressBar.style.width = pct + '%';
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      progressBar.style.transform = `scaleX(${ratio})`;
     }
 
     function getActiveHeadingId() {
-      if (!headings.length) return null;
-      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4);
-      if (atBottom) return headings[headings.length - 1].id;
+      if (!headingPositions.length) return null;
+      const scrollY = window.scrollY;
+      if (maxScroll > 0 && scrollY >= maxScroll - 4) {
+        return headingPositions[headingPositions.length - 1].id;
+      }
 
-      const threshold = 96;
-      let current = headings[0].id;
-      for (const h of headings) {
-        if (h.getBoundingClientRect().top <= threshold) {
-          current = h.id;
+      const threshold = scrollY + 96;
+      let current = headingPositions[0].id;
+      for (let i = 0; i < headingPositions.length; i++) {
+        if (headingPositions[i].top <= threshold) {
+          current = headingPositions[i].id;
         } else {
           break;
         }
@@ -1491,8 +1613,13 @@
 
       const activeLink = linkMap.get(activeId);
       if (!activeLink) return;
-      navLinks.forEach((a) => a.classList.remove('active'));
+      if (activeLinkEl) {
+        activeLinkEl.classList.remove('active');
+        activeLinkEl.removeAttribute('aria-current');
+      }
       activeLink.classList.add('active');
+      activeLink.setAttribute('aria-current', 'location');
+      activeLinkEl = activeLink;
 
       const navVisible = isDesktop() || drawer.classList.contains('open');
       scrollNavToLink(activeLink, Boolean(allowSmooth && navVisible));
@@ -1509,24 +1636,68 @@
       });
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', () => {
-      updateProgress();
-      if (activeId) scrollNavToLink(linkMap.get(activeId), false);
-    }, { passive: true });
+    let resizeTicking = false;
+    function onResize() {
+      if (resizeTicking) return;
+      resizeTicking = true;
+      requestAnimationFrame(() => {
+        measureLayout();
+        updateProgress();
+        syncActiveNav(false);
+        if (activeId) scrollNavToLink(linkMap.get(activeId), false);
+        resizeTicking = false;
+      });
+    }
 
+    onMqlChange(desktopMql, () => {
+      if (isDesktop()) {
+        drawer.classList.remove('open', 'dragging');
+        drawer.style.transform = '';
+        backdrop.classList.remove('open');
+        backdrop.style.opacity = '';
+        backdrop.style.transition = '';
+        document.body.classList.remove('drawer-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+        drawer.inert = false;
+        mode = null;
+        isDragging = false;
+      } else {
+        drawer.inert = !drawer.classList.contains('open');
+      }
+      onResize();
+    });
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    window.addEventListener('load', onResize, { once: true });
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(onResize);
+    }
+    if ('ResizeObserver' in window && mainEl) {
+      new ResizeObserver(onResize).observe(mainEl);
+    }
+
+    measureLayout();
     updateProgress();
     syncActiveNav(false);
 
-    /* Light / Dark theme toggle */
+    /* Light / Dark theme toggle + live OS theme sync */
+    const initialSaved = storageGet('nmd-theme');
+    let hasManualTheme = initialSaved === 'light' || initialSaved === 'dark';
+
     function effectiveTheme() {
       const explicit = document.documentElement.getAttribute('data-theme');
-      if (explicit) return explicit;
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      if (explicit === 'light' || explicit === 'dark') return explicit;
+      return darkMql.matches ? 'dark' : 'light';
     }
 
-    function syncThemeUI() {
-      const dark = effectiveTheme() === 'dark';
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      if (themeColorMeta) {
+        themeColorMeta.setAttribute('content', theme === 'dark' ? '#121316' : '#faf8f4');
+      }
+      const dark = theme === 'dark';
       themeLabel.textContent = dark ? 'Light' : 'Dark';
       themeIcon.innerHTML = dark
         ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
@@ -1535,11 +1706,18 @@
 
     themeBtn.addEventListener('click', () => {
       const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('nmd-theme', next);
-      syncThemeUI();
+      hasManualTheme = true;
+      storageSet('nmd-theme', next);
+      applyTheme(next);
     });
-    syncThemeUI();
+
+    onMqlChange(darkMql, (e) => {
+      if (!hasManualTheme) {
+        applyTheme(e.matches ? 'dark' : 'light');
+      }
+    });
+
+    applyTheme(effectiveTheme());
   })();
 </script>
 
