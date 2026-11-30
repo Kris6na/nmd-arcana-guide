@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v8 -->
+<!-- Version: v9 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -377,25 +377,35 @@
     color: var(--heading);
   }
 
-  /* Stacked Point Headings (same left-bar hierarchy as H4, distinct from H3 blue) */
+  /* Stacked Point Headings with Circular Bullets (aligns cleanly with standard lists) */
   .point-list {
-    margin: 0.9rem 0 1.2rem;
+    margin: 0.75rem 0 1.2rem;
   }
   .point {
-    margin: 1.05rem 0;
+    padding-left: 1.25rem;
+    margin: 0.95rem 0;
   }
   .point:first-child { margin-top: 0; }
   .point:last-child { margin-bottom: 0; }
   .point-title {
+    position: relative;
     font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    font-size: 0.95rem;
+    font-size: 0.96rem;
     font-weight: 700;
-    line-height: 1.35;
+    line-height: 1.4;
     letter-spacing: -0.01em;
     color: var(--heading);
-    padding-left: 10px;
-    border-left: 2.5px solid var(--border-strong);
-    margin: 0 0 0.3rem;
+    margin: 0 0 0.22rem;
+  }
+  .point-title::before {
+    content: "";
+    position: absolute;
+    left: -0.95rem;
+    top: calc(0.7em - 3px);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-muted);
   }
   .point-meta {
     font-family: "Inter", system-ui, -apple-system, sans-serif;
@@ -406,7 +416,6 @@
   }
   .point > p {
     margin: 0;
-    padding-left: 12.5px;
     text-wrap: pretty;
   }
 
@@ -482,12 +491,16 @@
     margin: 0;
   }
   .attr-card .point {
-    margin: 0.85rem 0;
+    padding-left: 1.2rem;
+    margin: 0.8rem 0;
   }
   .attr-card .point:first-child { margin-top: 0; }
   .attr-card .point:last-child { margin-bottom: 0; }
   .attr-card .point-title {
-    font-size: 0.92rem;
+    font-size: 0.93rem;
+  }
+  .attr-card .point-title::before {
+    left: -0.92rem;
   }
   .attr-card .point > p {
     font-size: 0.95rem;
@@ -534,10 +547,19 @@
     margin: 0 0 0.65rem;
   }
   .callout .point-list { margin: 0; }
-  .callout .point { margin: 0.7rem 0; }
+  .callout .point {
+    padding-left: 1.15rem;
+    margin: 0.68rem 0;
+  }
   .callout .point:first-child { margin-top: 0; }
   .callout .point:last-child { margin-bottom: 0; }
-  .callout .point-title { font-size: 0.9rem; margin-bottom: 0.18rem; }
+  .callout .point-title { font-size: 0.91rem; margin-bottom: 0.16rem; }
+  .callout .point-title::before {
+    left: -0.9rem;
+    width: 5.5px;
+    height: 5.5px;
+    top: calc(0.7em - 2.75px);
+  }
   .callout .point > p { font-size: 0.93rem; }
   .callout .note-example {
     margin: 0.8rem 0 0;
