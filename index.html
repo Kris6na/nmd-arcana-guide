@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v13 -->
+<!-- Version: v14 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -116,9 +116,29 @@
   .topbar-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     min-width: 0;
   }
+
+  .menu-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-left: -6px;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--heading);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease;
+  }
+  .menu-btn:hover,
+  .menu-btn:active { background: var(--surface); }
+  .menu-btn svg { width: 21px; height: 21px; display: block; }
 
   .icon-btn {
     display: inline-flex;
@@ -613,9 +633,8 @@
 
 <header class="topbar">
   <div class="topbar-left">
-    <button class="icon-btn" id="menuBtn" type="button" aria-label="Open index" aria-controls="drawer" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      <span>Index</span>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Open index" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     <span class="topbar-title">Arcana System</span>
   </div>
@@ -1034,11 +1053,11 @@
 <div class="point-list">
   <div class="point">
     <div class="point-title">Rune Attribute (I)</div>
-    <p>Unlocks at rune <span class="hl">level 1</span>. Fixed to the elemental ATK of the rune’s element. Starts at <span class="hl">+50</span> and increases by <span class="hl">+50</span> at every level up, up to a max of <span class="hl">500</span>.</p>
+    <p>Unlocks at <span class="hl">rune level 1</span>. Fixed to the elemental ATK of the rune’s element. Starts at <span class="hl">+50</span> and increases by <span class="hl">+50</span> at every level up, up to a max of <span class="hl">500</span>.</p>
   </div>
   <div class="point">
     <div class="point-title">Rune Attribute (II)</div>
-    <p>Unlocks at rune <span class="hl">level 8</span>. Gain a random attribute. Its value is fixed and does not increase with further enhancements.</p>
+    <p>Unlocks at <span class="hl">rune level 8</span>. Gain a random attribute. Its value is fixed and does not increase with further enhancements.</p>
   </div>
   <div class="point">
     <div class="point-title">Lv. 8 attribute pool</div>
@@ -1051,11 +1070,11 @@
 <div class="point-list">
   <div class="point">
     <div class="point-title">Rune Effect (I)</div>
-    <p>Unlocks at rune <span class="hl">level 1</span>. Gain a random effect from First Class, Second Class, or Third Class.</p>
+    <p>Unlocks at <span class="hl">rune level 1</span>. Gain a random effect from First Class, Second Class, or Third Class.</p>
   </div>
   <div class="point">
     <div class="point-title">Rune Effect (II)</div>
-    <p>Unlocks at rune <span class="hl">level 5</span>. Gain another random effect from Second Class or Third Class. First Class effects can’t roll at this level.</p>
+    <p>Unlocks at <span class="hl">rune level 5</span>. Gain another random effect from Second Class or Third Class. First Class effects can’t roll at this level.</p>
   </div>
 </div>
 <ul>
@@ -1308,8 +1327,32 @@
 
     const isDesktop = () => window.matchMedia('(min-width: 1080px)').matches;
 
+    const navLinks = Array.from(drawerNav.querySelectorAll('a[href^="#"]'));
+    const linkMap = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+    const headings = Array.from(document.querySelectorAll('main h2[id], main h3[id], main h4[id]'));
+    let activeId = null;
+
+    function scrollNavToLink(link, smooth) {
+      if (!link) return;
+      const navRect = drawerNav.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+      const linkTop = (linkRect.top - navRect.top) + drawerNav.scrollTop;
+      const targetTop = linkTop - (drawerNav.clientHeight / 2) + (linkRect.height / 2);
+      const maxScroll = Math.max(0, drawerNav.scrollHeight - drawerNav.clientHeight);
+      const clampedTop = Math.max(0, Math.min(maxScroll, targetTop));
+
+      if (smooth) {
+        drawerNav.scrollTo({ top: clampedTop, behavior: 'smooth' });
+      } else {
+        drawerNav.scrollTop = clampedTop;
+      }
+    }
+
     function setDrawer(open) {
       if (isDesktop()) return;
+      if (open && activeId) {
+        scrollNavToLink(linkMap.get(activeId), false);
+      }
       drawer.classList.toggle('open', open);
       backdrop.classList.toggle('open', open);
       document.body.classList.toggle('drawer-open', open);
@@ -1368,6 +1411,9 @@
           isDragging = true;
           dragStartX = t.clientX;
           dragStartTime = Date.now();
+          if (mode === 'opening' && activeId) {
+            scrollNavToLink(linkMap.get(activeId), false);
+          }
           drawer.classList.add('dragging');
           backdrop.style.transition = 'none';
         } else {
@@ -1414,34 +1460,63 @@
     document.addEventListener('touchend', endDrag, { passive: true });
     document.addEventListener('touchcancel', endDrag, { passive: true });
 
-    /* Reading progress bar */
+    /* Reading progress bar + Active section ScrollSpy synced with drawer scroll */
     function updateProgress() {
       const scrollable = document.documentElement.scrollHeight - window.innerHeight;
       const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
       progressBar.style.width = pct + '%';
     }
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
 
-    /* Active section ScrollSpy in drawer */
-    const navLinks = Array.from(drawerNav.querySelectorAll('a[href^="#"]'));
-    const linkMap = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
-    const headings = Array.from(document.querySelectorAll('main h2[id], main h3[id], main h4[id]'));
+    function getActiveHeadingId() {
+      if (!headings.length) return null;
+      const atBottom = (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 4);
+      if (atBottom) return headings[headings.length - 1].id;
 
-    if ('IntersectionObserver' in window && headings.length) {
-      const observer = new IntersectionObserver((entries) => {
-        const visible = entries
-          .filter((en) => en.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (!visible.length) return;
-        const activeLink = linkMap.get(visible[0].target.id);
-        if (!activeLink) return;
-        navLinks.forEach((a) => a.classList.remove('active'));
-        activeLink.classList.add('active');
-      }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
-
-      headings.forEach((h) => observer.observe(h));
+      const threshold = 96;
+      let current = headings[0].id;
+      for (const h of headings) {
+        if (h.getBoundingClientRect().top <= threshold) {
+          current = h.id;
+        } else {
+          break;
+        }
+      }
+      return current;
     }
+
+    function syncActiveNav(allowSmooth) {
+      const nextId = getActiveHeadingId();
+      if (!nextId || nextId === activeId) return;
+      activeId = nextId;
+
+      const activeLink = linkMap.get(activeId);
+      if (!activeLink) return;
+      navLinks.forEach((a) => a.classList.remove('active'));
+      activeLink.classList.add('active');
+
+      const navVisible = isDesktop() || drawer.classList.contains('open');
+      scrollNavToLink(activeLink, Boolean(allowSmooth && navVisible));
+    }
+
+    let scrollTicking = false;
+    function onScroll() {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        updateProgress();
+        syncActiveNav(true);
+        scrollTicking = false;
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', () => {
+      updateProgress();
+      if (activeId) scrollNavToLink(linkMap.get(activeId), false);
+    }, { passive: true });
+
+    updateProgress();
+    syncActiveNav(false);
 
     /* Light / Dark theme toggle */
     function effectiveTheme() {
