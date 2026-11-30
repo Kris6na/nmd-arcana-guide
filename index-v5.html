@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ninja Must Die: Arcana System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script>
+  (function () {
+    const saved = localStorage.getItem('nmd-theme');
+    if (saved === 'light' || saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', saved);
+    }
+  })();
+</script>
+<style>
+  :root {
+    --bg: #faf9f6;
+    --surface: #f2f0ea;
+    --surface-raised: #ffffff;
+    --text: #1e1d1b;
+    --text-muted: #5c5953;
+    --border: #e5e1d8;
+    --link: #1f5ea8;
+    --accent: #4c3ab5;
+
+    --wind: #1f7a48;
+    --lightning: #9a6c00;
+    --water: #1d63a3;
+    --fire: #c23b2b;
+    --blessing: #7a3eb2;
+
+    --note-bg: #fdf6e3;   --note-bar: #c28b00;
+    --terms-bg: #f2f1ec;  --terms-bar: #757067;
+    --glance-bg: #eef5fc; --glance-bar: #1d63a3;
+
+    --header-h: 52px;
+    --drawer-w: 300px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121316;
+      --surface: #1a1c21;
+      --surface-raised: #1e2127;
+      --text: #e6e4df;
+      --text-muted: #9e9b93;
+      --border: #2a2d35;
+      --link: #7cb6f7;
+      --accent: #9c88f5;
+
+      --wind: #4cc782;
+      --lightning: #eab839;
+      --water: #5fa8eb;
+      --fire: #f07360;
+      --blessing: #ba8ae8;
+
+      --note-bg: #241f12;   --note-bar: #d9a426;
+      --terms-bg: #1a1c21;  --terms-bar: #6e7380;
+      --glance-bg: #13202e; --glance-bar: #5fa8eb;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #121316;
+    --surface: #1a1c21;
+    --surface-raised: #1e2127;
+    --text: #e6e4df;
+    --text-muted: #9e9b93;
+    --border: #2a2d35;
+    --link: #7cb6f7;
+    --accent: #9c88f5;
+
+    --wind: #4cc782;
+    --lightning: #eab839;
+    --water: #5fa8eb;
+    --fire: #f07360;
+    --blessing: #ba8ae8;
+
+    --note-bg: #241f12;   --note-bar: #d9a426;
+    --terms-bg: #1a1c21;  --terms-bar: #6e7380;
+    --glance-bg: #13202e; --glance-bar: #5fa8eb;
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + 18px);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 400 16.5px/1.7 "Inter", system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body.drawer-open { overflow: hidden; }
+
+  /* Sticky top bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0 14px;
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 11px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-raised);
+    color: var(--text);
+    font: 600 0.85rem/1 "Plus Jakarta Sans", sans-serif;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .icon-btn:hover { background: var(--surface); }
+  .icon-btn svg { width: 17px; height: 17px; display: block; }
+
+  .topbar-title {
+    font: 700 0.9rem/1.2 "Plus Jakarta Sans", sans-serif;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .progress-bar {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    height: 2px;
+    width: 0%;
+    background: var(--accent);
+    transition: width 0.08s linear;
+  }
+
+  /* Left slide-out drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.24s ease;
+  }
+  .drawer-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    width: min(var(--drawer-w), 84vw);
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border-right: 1px solid var(--border);
+    transform: translateX(-100%);
+    transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+  .drawer.open { transform: translateX(0); }
+  .drawer.dragging { transition: none; }
+
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    min-height: var(--header-h);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .drawer-brand {
+    font: 800 0.95rem/1.2 "Plus Jakarta Sans", sans-serif;
+    letter-spacing: -0.01em;
+  }
+  .drawer-close {
+    border: none;
+    background: var(--surface);
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-size: 1.15rem;
+    line-height: 1;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .drawer-nav {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px 12px max(28px, env(safe-area-inset-bottom));
+    flex: 1;
+  }
+
+  .drawer-nav ol,
+  .drawer-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .drawer-nav > ol > li { margin-bottom: 10px; }
+
+  .drawer-nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    line-height: 1.38;
+    transition: background 0.12s ease, color 0.12s ease;
+  }
+  .drawer-nav > ol > li > a {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+  .drawer-nav ul {
+    padding-left: 12px;
+    margin-top: 2px;
+    border-left: 1px solid var(--border);
+    margin-left: 10px;
+  }
+  .drawer-nav ul ul {
+    padding-left: 10px;
+    margin-left: 8px;
+  }
+  .drawer-nav ul ul a { font-size: 0.82rem; padding: 4px 8px; }
+
+  .drawer-nav a:hover {
+    background: var(--surface);
+    color: var(--text);
+  }
+  .drawer-nav a.active {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bar);
+    flex-shrink: 0;
+    transform: translateY(-1px);
+  }
+
+  /* Main content layout */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 28px 20px 84px;
+  }
+
+  a {
+    color: var(--link);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.15s ease;
+  }
+  a:hover { text-decoration-color: var(--link); }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: var(--text);
+  }
+
+  h1 {
+    font-size: clamp(1.75rem, 5vw, 2.25rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .intro {
+    font-size: 1.02rem;
+    color: var(--text-muted);
+    margin: 0 0 1.4rem;
+  }
+
+  /* Compact top chapter jump strip */
+  .quick-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 1.25rem 0 0.5rem;
+  }
+  .quick-nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-raised);
+    color: var(--text);
+    text-decoration: none;
+    font: 600 0.86rem/1.3 "Plus Jakarta Sans", sans-serif;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .quick-nav a:hover {
+    border-color: var(--accent);
+    background: var(--surface);
+  }
+  .quick-nav .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-size: 1.42rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin: 3rem 0 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+    margin: 2.1rem 0 0.65rem;
+  }
+
+  h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin: 1.6rem 0 0.5rem;
+    padding-left: 12px;
+    border-left: 3px solid var(--border);
+  }
+
+  /* Elemental color accents */
+  .wind      { --bar: var(--wind); }
+  .lightning { --bar: var(--lightning); }
+  .water     { --bar: var(--water); }
+  .fire      { --bar: var(--fire); }
+  .blessing  { --bar: var(--blessing); }
+
+  h3.wind::before, h3.lightning::before, h3.water::before,
+  h3.fire::before, h3.blessing::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bar);
+    margin: -2px 9px 0 0;
+    vertical-align: middle;
+  }
+
+  h4.wind, h4.lightning, h4.water, h4.fire, h4.blessing {
+    border-left-color: var(--bar);
+  }
+
+  span.wind, span.lightning, span.water, span.fire, span.blessing {
+    color: var(--bar);
+    background: color-mix(in srgb, var(--bar) 12%, transparent);
+    padding: 0.08em 0.45em;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.92em;
+    white-space: nowrap;
+  }
+
+  /* Skill & Attribute cards (Sections 2 & 5) */
+  .attr-card {
+    margin: 1rem 0;
+    padding: 15px 16px;
+    border-radius: 12px;
+    background: var(--surface-raised);
+    border: 1px solid var(--border);
+  }
+  .attr-card.wind,
+  .attr-card.lightning,
+  .attr-card.water,
+  .attr-card.fire,
+  .attr-card.blessing {
+    background: color-mix(in srgb, var(--bar) 6%, var(--surface-raised));
+    border-color: color-mix(in srgb, var(--bar) 22%, var(--border));
+    border-left: 3.5px solid var(--bar);
+  }
+  .attr-card h3,
+  .attr-card h4 {
+    margin: 0 0 0.55rem;
+    padding-left: 0;
+    border-left: none;
+    scroll-margin-top: calc(var(--header-h) + 32px);
+  }
+  .attr-card.wind h4::before,
+  .attr-card.lightning h4::before,
+  .attr-card.water h4::before,
+  .attr-card.fire h4::before,
+  .attr-card.blessing h4::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--bar);
+    margin: -2px 8px 0 0;
+    vertical-align: middle;
+  }
+  .attr-card p {
+    margin: 0 0 0.55rem;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+  }
+  .attr-card ul {
+    margin: 0;
+    padding-left: 1.2rem;
+    font-size: 0.96rem;
+  }
+  .attr-card li { margin-bottom: 0.4rem; }
+  .attr-card li:last-child { margin-bottom: 0; }
+
+  p { margin: 0.65rem 0 1rem; text-wrap: pretty; }
+  strong { font-weight: 600; }
+
+  ul, ol { padding-left: 1.25rem; margin: 0.5rem 0 1.15rem; }
+  li { margin-bottom: 0.45rem; }
+  li::marker { color: var(--text-muted); }
+  ul ul, ol ul { margin: 0.4rem 0; }
+
+  /* Callouts */
+  .callout {
+    margin: 1.35rem 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in srgb, var(--bar-c) 22%, var(--border));
+    border-left: 3.5px solid var(--bar-c);
+    background: var(--bg-c);
+    font-size: 0.95rem;
+  }
+  .callout > :first-child { margin-top: 0; }
+  .callout > :last-child { margin-bottom: 0; }
+  .callout .title {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+    margin: 0 0 0.5rem;
+  }
+  .callout ul { margin: 0.35rem 0 0; }
+  .glance    { --bar-c: var(--glance-bar); --bg-c: var(--glance-bg); }
+  .data-note { --bar-c: var(--note-bar);   --bg-c: var(--note-bg); }
+  .key-terms { --bar-c: var(--terms-bar);  --bg-c: var(--terms-bg); }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 1.25rem 0 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-raised);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+  th, td {
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
+  thead th {
+    background: var(--surface);
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+  }
+  .center th, .center td { text-align: center; }
+  .center td:first-child, .center th:first-child { text-align: left; }
+
+  /* FAQ */
+  .faq { margin: 1.25rem 0; }
+  .faq dt {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.4;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+  .faq dt:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+  .faq dd {
+    margin: 0.4rem 0 0;
+    color: var(--text-muted);
+  }
+
+  @media (min-width: 640px) {
+    .quick-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    main { padding: 36px 28px 96px; font-size: 17px; }
+  }
+
+  /* Dock left drawer permanently on wide desktops */
+  @media (min-width: 1080px) {
+    body { padding-left: var(--drawer-w); }
+    .drawer {
+      transform: translateX(0);
+      transition: none;
+    }
+    .drawer-close,
+    .drawer-backdrop,
+    #menuBtn { display: none; }
+    .topbar { padding: 0 28px; }
+    main { padding-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Open index" aria-controls="drawer" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span>Index</span>
+    </button>
+    <span class="topbar-title">Arcana System</span>
+  </div>
+  <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color theme">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+    <span id="themeLabel">Theme</span>
+  </button>
+  <div class="progress-bar" id="progressBar"></div>
+</header>
+
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+
+<aside class="drawer" id="drawer" aria-label="Table of contents">
+  <div class="drawer-head">
+    <span class="drawer-brand">Arcana Guide Index</span>
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close index">&times;</button>
+  </div>
+  <nav class="drawer-nav" id="drawerNav">
+    <ol>
+      <li>
+        <a href="#1-how-arcana-works">1. How Arcana Works</a>
+        <ul>
+          <li><a href="#11-arcana-tiers-and-activation-requirements">1.1 Tiers &amp; Activation Requirements</a></li>
+          <li><a href="#12-rune-sets">1.2 Rune Sets</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#2-high-tier-arcana-skills">2. High-Tier Arcana Skills</a>
+        <ul>
+          <li><a href="#21-kamaitachi-wind-element-ninja-only"><span class="dot wind"></span>2.1 Kamaitachi</a></li>
+          <li><a href="#22-beast-bull-lightning-element-ninja-only"><span class="dot lightning"></span>2.2 Beast Bull</a></li>
+          <li><a href="#23-blowfish-water-element-ninja-only"><span class="dot water"></span>2.3 Blowfish</a></li>
+          <li><a href="#24-candle-dragon-fire-element-ninja-only"><span class="dot fire"></span>2.4 Candle Dragon</a></li>
+          <li><a href="#25-divine-blessing-all-ninjas"><span class="dot blessing"></span>2.5 Divine Blessing</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#3-activation-mechanics">3. Activation Mechanics</a>
+        <ul>
+          <li><a href="#31-activation-basics">3.1 Activation Basics</a></li>
+          <li><a href="#32-countdown-and-condition">3.2 Countdown &amp; Condition</a></li>
+          <li><a href="#33-relay">3.3 Relay</a></li>
+          <li><a href="#34-bonus-activations">3.4 Bonus Activations</a></li>
+        </ul>
+      </li>
+      <li>
+        <a href="#4-runes">4. Runes</a>
+        <ul>
+          <li><a href="#41-rune-elements-and-sources">4.1 Elements &amp; Sources</a></li>
+          <li><a href="#42-leveling-milestones">4.2 Leveling Milestones</a></li>
+          <li><a href="#43-rune-stats">4.3 Rune Stat Slots</a></li>
+          <li><a href="#44-rune-attribute-slots">4.4 Rune Attribute Slots</a></li>
+          <li>
+            <a href="#45-upgrading-and-dismantling">4.5 Upgrading &amp; Dismantling</a>
+            <ul>
+              <li><a href="#451-upgrade-costs">4.5.1 Upgrade Costs</a></li>
+              <li><a href="#452-dismantle-system-and-refund-rate">4.5.2 Dismantle &amp; Refund Rate</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <a href="#5-rune-attributes">5. Rune Attributes</a>
+        <ul>
+          <li>
+            <a href="#51-first-class-attribute-pool">5.1 First Class Pool</a>
+            <ul>
+              <li><a href="#511-additional-skill-activation-wind-element-runes-only"><span class="dot wind"></span>5.1.1 Additional Activation</a></li>
+              <li><a href="#512-skill-activation-on-relay-lightning-element-runes-only"><span class="dot lightning"></span>5.1.2 Activation on Relay</a></li>
+              <li><a href="#513-skill-countdown-reduction-water-element-runes-only"><span class="dot water"></span>5.1.3 Countdown Reduction</a></li>
+              <li><a href="#514-skill-upgrade-fire-element-runes-only"><span class="dot fire"></span>5.1.4 Skill Upgrade</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#52-second-class-attribute-pool">5.2 Second Class Pool</a>
+            <ul>
+              <li><a href="#521-permanent-atk-boost-wind-element-runes-only"><span class="dot wind"></span>5.2.1 Permanent ATK Boost</a></li>
+              <li><a href="#522-skill-crit-dmg-lightning-element-runes-only"><span class="dot lightning"></span>5.2.2 Skill Crit DMG</a></li>
+              <li><a href="#523-skill-dmg-increase-water-element-runes-only"><span class="dot water"></span>5.2.3 Skill DMG Increase</a></li>
+              <li><a href="#524-skill-crit-rate-fire-element-runes-only"><span class="dot fire"></span>5.2.4 Skill Crit Rate</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#53-third-class-attribute-pool">5.3 Third Class Pool</a>
+            <ul>
+              <li><a href="#531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost</a></li>
+              <li><a href="#532-hp-recovery--instant-heal">5.3.2 HP Recovery / Instant Heal</a></li>
+              <li><a href="#533-hp-recovery-speed--regeneration-for-10-seconds">5.3.3 HP Recovery Speed</a></li>
+              <li><a href="#534-effect-resistance">5.3.4 Effect Resistance</a></li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li><a href="#6-faq">6. FAQ</a></li>
+    </ol>
+  </nav>
+</aside>
+
+<main>
+
+<h1>Ninja Must Die: Arcana System</h1>
+<p class="intro">This guide focuses exclusively on High-Tier Arcana.</p>
+
+<div class="callout data-note">
+  <p><strong>⚠️ Data note:</strong> The ranges in this guide are based on observation of thousands of runes. If you get values outside them, you are either very lucky or very unlucky.</p>
+</div>
+
+<nav class="quick-nav" aria-label="Quick chapters">
+  <a href="#1-how-arcana-works"><span class="num">1</span>How Arcana Works</a>
+  <a href="#2-high-tier-arcana-skills"><span class="num">2</span>High-Tier Skills</a>
+  <a href="#3-activation-mechanics"><span class="num">3</span>Activation Mechanics</a>
+  <a href="#4-runes"><span class="num">4</span>Runes</a>
+  <a href="#5-rune-attributes"><span class="num">5</span>Rune Attributes</a>
+  <a href="#6-faq"><span class="num">6</span>FAQ</a>
+</nav>
+
+
+<!-- ============ 1. HOW ARCANA WORKS ============ -->
+<h2 id="1-how-arcana-works">1. How Arcana Works</h2>
+
+<div class="callout key-terms">
+  <p class="title">💡 Key Terms</p>
+  <ul>
+    <li><strong>Arcana skill:</strong> the special skill that activates during Boss battles.</li>
+    <li><strong>Rune set:</strong> the runes needed to activate an arcana skill. A high-tier set is 4 runes, one per element.</li>
+    <li><strong>Activation:</strong> the moment the skill takes effect, once its condition is met and its countdown has finished.</li>
+    <li><strong>Tier:</strong> Low, Mid, or High. Higher tiers need more runes, and high-tier skills generally need a Ninja of the matching element.</li>
+  </ul>
+</div>
+
+<ul>
+  <li>Arcana is a <strong>battle buff system</strong> built around <strong>4 rune slots</strong>.</li>
+  <li>Equipping a full rune set unlocks a special skill that activates during Boss battles.</li>
+  <li>The runes in a set also provide stat bonuses and attribute effects.</li>
+</ul>
+
+<h3 id="11-arcana-tiers-and-activation-requirements">1.1 Arcana Tiers and Activation Requirements</h3>
+<p>Arcana is divided into <strong>Low</strong>, <strong>Mid</strong>, and <strong>High</strong> tiers:</p>
+<ul>
+  <li><strong>Low-tier arcana skills:</strong> Require 2 low-tier runes to activate. No Ninja restrictions.</li>
+  <li><strong>Mid-tier arcana skills:</strong> Require 3 mid-tier runes to activate. No Ninja restrictions. The exception is mid-tier Divine Blessing, which requires 4 runes.</li>
+  <li><strong>High-tier arcana skills:</strong> Require 4 high-tier runes to activate. A Ninja of the matching element is required. The exception is high-tier Divine Blessing, which has no Ninja restriction.</li>
+</ul>
+
+<h3 id="12-rune-sets">1.2 Rune Sets</h3>
+<ul>
+  <li>Every arcana skill requires a rune set to activate. A high-tier rune set is 4 runes of the same arcana skill, one of each element (<span class="wind">Wind</span>, <span class="lightning">Lightning</span>, <span class="water">Water</span>, <span class="fire">Fire</span>).</li>
+  <li>An incomplete or incorrect combination of runes will not activate the arcana skill.</li>
+</ul>
+
+<p>What still works without a complete, correct set:</p>
+<div class="table-wrap">
+  <table class="center">
+    <thead>
+      <tr><th>Feature</th><th>Complete set</th><th>Incomplete or incorrect set</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Rune Stats</strong> (I) and (II)</td><td>✅ Work</td><td>✅ Work</td></tr>
+      <tr><td><strong>Rune Attributes</strong> (I) and (II)</td><td>✅ Work once the skill activates</td><td>❌ Ineffective</td></tr>
+      <tr><td><strong>Arcana skill</strong></td><td>✅ Activates</td><td>❌ Does not activate</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>Rune Stats work for whichever Ninja you have deployed, whatever its element.</p>
+
+
+<!-- ============ 2. HIGH-TIER ARCANA SKILLS ============ -->
+<h2 id="2-high-tier-arcana-skills">2. High-Tier Arcana Skills</h2>
+
+<div class="callout key-terms">
+  <p class="title">💡 Key Terms</p>
+  <ul>
+    <li><strong>Screen Sweep:</strong> a hit that covers the whole screen. The damage it deals to the Boss varies depending on the skill.</li>
+    <li><strong>Screen clearing:</strong> Roar and Screen Sweep may not clear every projectile, especially when the Boss has an indestructible attack pattern.</li>
+  </ul>
+</div>
+
+<div class="attr-card wind">
+  <h3 id="21-kamaitachi-wind-element-ninja-only" class="wind">2.1 Kamaitachi (Wind Element Ninja Only)</h3>
+  <ul>
+    <li><strong>Skill Effect:</strong> Summons Kamaitachi to continuously fire <strong>wind blades</strong> at the Boss, then <strong>charge</strong> toward the Boss dealing collision DMG.</li>
+    <li><strong>Activation Condition:</strong> Use your <strong>main weapon skill twice</strong>.</li>
+    <li><strong>Countdown:</strong> <strong>55 seconds</strong> in a Boss battle. Weapon uses accumulate during the countdown.</li>
+  </ul>
+</div>
+
+<div class="attr-card lightning">
+  <h3 id="22-beast-bull-lightning-element-ninja-only" class="lightning">2.2 Beast Bull (Lightning Element Ninja Only)</h3>
+  <ul>
+    <li><strong>Skill Effect:</strong> Summons Minotaur to charge back and forth once, stop in front of the Ninja to <strong>roar</strong>, and dash away.</li>
+    <li><strong>Activation Condition:</strong> Activates <strong>automatically</strong> once the countdown finishes.</li>
+    <li><strong>Countdown:</strong> <strong>60 seconds</strong> in a Boss battle.</li>
+  </ul>
+</div>
+
+<div class="attr-card water">
+  <h3 id="23-blowfish-water-element-ninja-only" class="water">2.3 Blowfish (Water Element Ninja Only)</h3>
+  <ul>
+    <li><strong>Skill Effect:</strong> Summons Blowfish to <strong>block damage in front for 4s</strong>, then <strong>deal Screen Sweep DMG</strong>. The sweep damage scales based on the damage blocked.</li>
+    <li><strong>Activation Condition:</strong> Accumulate <strong>500 points of damage taken</strong> from the Boss.</li>
+    <li><strong>Countdown:</strong> <strong>55 seconds</strong> in a Boss battle. Damage taken accumulates during the countdown.</li>
+  </ul>
+</div>
+
+<div class="attr-card fire">
+  <h3 id="24-candle-dragon-fire-element-ninja-only" class="fire">2.4 Candle Dragon (Fire Element Ninja Only)</h3>
+  <ul>
+    <li><strong>Skill Effect:</strong> Summons Candle Dragon to fire <strong>4 fireballs</strong> forward, then <strong>charge</strong> toward the Boss dealing collision DMG.</li>
+    <li><strong>Activation Condition:</strong> Play <strong>without taking damage</strong> in a Boss battle.</li>
+    <li><strong>Countdown:</strong> <strong>50 seconds</strong> in a Boss battle. Taking damage pauses the countdown for 5s rather than resetting it.</li>
+  </ul>
+</div>
+
+<div class="attr-card blessing">
+  <h3 id="25-divine-blessing-all-ninjas" class="blessing">2.5 Divine Blessing (All Ninjas)</h3>
+  <ul>
+    <li><strong>Skill Effect:</strong> The Ninja grows in size and gains <strong>temporary invincibility</strong>, releasing a <strong>Screen Sweep</strong> effect when invincibility ends.</li>
+    <li><strong>Activation Condition:</strong> <strong>HP drops below 50%</strong> in a Boss battle.</li>
+    <li><strong>Countdown:</strong> <strong>60 seconds</strong> in a Boss battle.</li>
+  </ul>
+</div>
+
+
+<!-- ============ 3. ACTIVATION MECHANICS ============ -->
+<h2 id="3-activation-mechanics">3. Activation Mechanics</h2>
+
+<div class="callout key-terms">
+  <p class="title">💡 Key Terms</p>
+  <ul>
+    <li><strong>Activation condition:</strong> what has to happen in battle before the skill is allowed to activate (for example, taking no damage).</li>
+    <li><strong>Countdown:</strong> a timer that starts when the Boss HP bar appears. The skill activates only when the countdown has finished and the condition is met.</li>
+    <li><strong>Relay:</strong> switching to another Ninja during battle. See <a href="#33-relay">3.3 Relay</a> for how it affects countdowns.</li>
+  </ul>
+</div>
+
+<h3 id="31-activation-basics">3.1 Activation Basics</h3>
+<ul>
+  <li>Every arcana skill activates <strong>once per battle</strong> by default, once its countdown has finished and its activation condition is met.</li>
+  <li>Both the condition and the countdown must be fulfilled. Each skill has its own (see <a href="#2-high-tier-arcana-skills">Section 2</a>).</li>
+  <li>Each arcana skill requires its <strong>rune set</strong> to activate (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</li>
+  <li>Some rune attributes add bonus activations (see <a href="#34-bonus-activations">3.4 Bonus Activations</a>).</li>
+</ul>
+
+<h3 id="32-countdown-and-condition">3.2 Countdown and Condition</h3>
+<ul>
+  <li><strong>Start:</strong> The countdown starts when the Boss HP bar appears, as long as your Ninja is the correct element for the skill. Without the correct element Ninja, the countdown won’t start.</li>
+  <li><strong>Both are required:</strong> You can meet the condition early, but the skill still waits for the countdown to end. If you haven’t met the condition by then, it activates as soon as you do.</li>
+  <li><strong>Accumulating conditions:</strong> Kamaitachi’s weapon uses and Blowfish’s damage taken both accumulate during the countdown.</li>
+  <li><strong>Candle Dragon:</strong> Taking damage pauses the countdown for 5s instead of resetting it.</li>
+</ul>
+
+<h3 id="33-relay">3.3 Relay</h3>
+<p>Relaying during a battle also affects your arcana skill’s countdowns. What happens depends on when you relay:</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>When you relay</th><th>What happens</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Before the skill has activated for the first time</td>
+        <td>The first activation’s countdown restarts. The additional activation’s countdown only starts after the first activation, so it isn’t affected yet.</td>
+      </tr>
+      <tr>
+        <td>After the first activation, before the additional activation</td>
+        <td>The relay restarts the additional activation’s countdown.</td>
+      </tr>
+      <tr>
+        <td>After the skill has used all its activations</td>
+        <td>No countdown is left to restart. A relay can still activate the skill if you have the <strong>Skill Activation on Relay</strong> attribute.</td>
+      </tr>
+      <tr>
+        <td>2nd relay</td>
+        <td>No further effect.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="34-bonus-activations">3.4 Bonus Activations</h3>
+<ul>
+  <li>Once per battle is the default. Two rune attributes add bonus activations on top of it: <a href="#511-additional-skill-activation-wind-element-runes-only"><strong>Additional Skill Activation</strong></a> and <a href="#512-skill-activation-on-relay-lightning-element-runes-only"><strong>Skill Activation on Relay</strong></a>.</li>
+  <li><strong>Additional Skill Activation</strong> has its own countdown. It starts only after the first activation, and it’s a separate wait from the first one.</li>
+  <li><strong>Condition for the additional activation:</strong> You must meet the activation condition again, because it resets along with the countdown.</li>
+  <li><strong>Skill Activation on Relay</strong> ignores the condition. It also doesn’t wait on any countdown, so it activates on your 1st relay no matter which element Ninja you started with or relay into.</li>
+</ul>
+
+
+<!-- ============ 4. RUNES ============ -->
+<h2 id="4-runes">4. Runes</h2>
+
+<div class="callout key-terms">
+  <p class="title">💡 Key Terms: Stat vs. Attribute</p>
+  <ul>
+    <li><strong>Stat:</strong> a plain numeric bonus on the rune, such as ATK or Max HP. Stats always work for the deployed Ninja, even with an incomplete set.</li>
+    <li><strong>Attribute:</strong> a special effect that modifies the arcana skill, such as an extra activation or bonus crit. Attributes only work once the skill activates.</li>
+  </ul>
+</div>
+
+<h3 id="41-rune-elements-and-sources">4.1 Rune Elements and Sources</h3>
+<p>Runes come in 4 elements:</p>
+<ul>
+  <li><span class="wind">Wind</span></li>
+  <li><span class="lightning">Lightning</span></li>
+  <li><span class="water">Water</span></li>
+  <li><span class="fire">Fire</span></li>
+</ul>
+<p>You can get runes from a weekly event called <strong>4 Symbols Exploration</strong>.</p>
+
+<h3 id="42-leveling-milestones">4.2 Leveling Milestones</h3>
+<p>Runes can be leveled from <strong>Lv. 1 to Lv. 10</strong>. Leveling up runes increases base stats and unlocks additional <strong>Rune Attributes</strong> and <strong>Rune Stats</strong> at specific levels.</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>Level</th><th>Unlocks</th><th>What it gives</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Lv. 1</strong></td><td>Rune Stat (I) and Rune Attribute (I)</td><td>+50 elemental ATK (grows with level), plus a random attribute from First, Second, or Third Class</td></tr>
+      <tr><td><strong>Lv. 5</strong></td><td>Rune Attribute (II)</td><td>A random attribute from Second or Third Class</td></tr>
+      <tr><td><strong>Lv. 8</strong></td><td>Rune Stat (II)</td><td>A random stat that does not grow with level</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 id="43-rune-stats">4.3 Rune Stat Slots</h3>
+<ul>
+  <li><strong>Rune Stat (I)</strong> (unlocks at Lv. 1): Gain +50 elemental ATK. Increases by +50 at every level up, up to a max of 500.</li>
+  <li><strong>Rune Stat (II)</strong> (unlocks at Lv. 8): Gain a random stat. It does not increase with level up. It stays at what it rolled, including past Lv. 8.</li>
+  <li><strong>Lv. 8 stats pool:</strong> ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</li>
+  <li>Rune Stats work for any deployed Ninja, even with an incomplete or incorrect set (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</li>
+</ul>
+
+<h3 id="44-rune-attribute-slots">4.4 Rune Attribute Slots</h3>
+<ul>
+  <li><strong>Rune Attribute (I)</strong> (unlocks at Lv. 1): Gain a random attribute from First Class, Second Class, or Third Class.</li>
+  <li><strong>Rune Attribute (II)</strong> (unlocks at Lv. 5): Gain another random attribute from Second Class or Third Class. First Class attributes can’t roll at this level.</li>
+  <li>Attribute (II) can roll the same attribute as Attribute (I), but only Second and Third Class attributes can be duplicated this way.</li>
+  <li>The First Class and Second Class attribute pools are limited by the element of the rune.</li>
+  <li>Attributes stay ineffective without arcana skill activation (see <a href="#12-rune-sets">1.2 Rune Sets</a>). Full details are in <a href="#5-rune-attributes">Section 5</a>.</li>
+</ul>
+
+<h3 id="45-upgrading-and-dismantling">4.5 Upgrading and Dismantling</h3>
+
+<h4 id="451-upgrade-costs">4.5.1 Upgrade Costs</h4>
+<ul>
+  <li>Certain materials are used to level up runes.</li>
+  <li>The material cost to level up a rune <strong>increases with each level</strong>.</li>
+</ul>
+
+<h4 id="452-dismantle-system-and-refund-rate">4.5.2 Dismantle System and Refund Rate</h4>
+<ul>
+  <li>Unwanted or poorly rolled runes can be <strong>dismantled</strong> for upgrade materials.</li>
+  <li>Dismantling a <strong>Lv. 1 rune</strong> yields a <strong>fixed base amount</strong> of materials.</li>
+  <li>Leveled-up runes return the base amount <strong>plus 80% of the upgrade materials</strong> spent on them.</li>
+</ul>
+
+
+<!-- ============ 5. RUNE ATTRIBUTES ============ -->
+<h2 id="5-rune-attributes">5. Rune Attributes</h2>
+
+<div class="callout key-terms">
+  <p class="title">💡 Key Terms: Class and Pool</p>
+  <ul>
+    <li><strong>Class:</strong> a convenient classification of all available attributes for all runes. This is based on attribute rarity and impact upon gameplay.</li>
+    <li><strong>Pool:</strong> the list of attributes a slot can roll from. Some pools are limited by the rune’s element.</li>
+    <li><strong>Stack:</strong> identical attributes add together. Almost all identical attributes equipped in a rune set stack together.</li>
+  </ul>
+  <p><em>Example: Attribute (II) draws from the Second and Third Class pools. Second Class is limited to the rune’s element, and Third Class is open to every element.</em></p>
+</div>
+
+<h3 id="51-first-class-attribute-pool">5.1 First Class Attribute Pool</h3>
+<ul>
+  <li>Can be obtained from specific element runes only.</li>
+  <li>Can be obtained in the Rune Attribute (I) slot only.</li>
+  <li>Can be obtained at rune Level 1 only.</li>
+</ul>
+
+<div class="attr-card wind">
+  <h4 id="511-additional-skill-activation-wind-element-runes-only" class="wind">5.1.1 Additional Skill Activation (Wind Element Runes Only)</h4>
+  <ul>
+    <li>Grants <strong>+1 arcana skill activation</strong> per battle at <strong>20% to 50%</strong> of original skill DMG.</li>
+    <li>The additional activation has its own countdown, which starts after the first activation.</li>
+    <li>All equipped <strong>Second Class</strong> and <strong>Third Class</strong> rune attributes take effect upon skill activation.</li>
+  </ul>
+</div>
+
+<div class="attr-card lightning">
+  <h4 id="512-skill-activation-on-relay-lightning-element-runes-only" class="lightning">5.1.2 Skill Activation on Relay (Lightning Element Runes Only)</h4>
+  <ul>
+    <li>Immediately triggers the arcana skill once upon your <strong>1st relay</strong> at <strong>50% to 100%</strong> of original DMG.</li>
+    <li>All equipped <strong>Second Class</strong> and <strong>Third Class</strong> rune attributes take effect upon skill activation.</li>
+    <li>Does not trigger on a 2nd relay.</li>
+  </ul>
+</div>
+
+<div class="attr-card water">
+  <h4 id="513-skill-countdown-reduction-water-element-runes-only" class="water">5.1.3 Skill Countdown Reduction (Water Element Runes Only)</h4>
+  <ul>
+    <li>Reduces the skill’s Boss battle countdown by <strong>5s to 12s</strong>.</li>
+    <li>Also shortens the additional activation countdown.</li>
+  </ul>
+</div>
+
+<div class="attr-card fire">
+  <h4 id="514-skill-upgrade-fire-element-runes-only" class="fire">5.1.4 Skill Upgrade (Fire Element Runes Only)</h4>
+  <p>Enhances the active effect of the specific arcana skill:</p>
+  <ul>
+    <li><strong>Kamaitachi:</strong> Increases Wind Blade release duration by <strong>+0.5s to +1.5s</strong>.</li>
+    <li><strong>Beast Bull:</strong> Increases <strong>Roar DMG</strong>. The Roar can clear the screen.</li>
+    <li><strong>Blowfish:</strong> Increases <strong>Screen Sweep DMG</strong> at the end of the skill.</li>
+    <li><strong>Candle Dragon:</strong> Releases <strong>+1 to +2 extra Fireballs</strong>.</li>
+    <li><strong>Divine Blessing:</strong> Increases invincibility duration by <strong>+0.5s to +1.5s</strong>.</li>
+  </ul>
+</div>
+
+<h3 id="52-second-class-attribute-pool">5.2 Second Class Attribute Pool</h3>
+<ul>
+  <li>Can be obtained from specific element runes only.</li>
+  <li>Can be obtained in the Rune Attribute (I) and (II) slots.</li>
+  <li>Can be obtained at rune Level 1 and 5 only.</li>
+  <li><strong>Note:</strong> Rolling the same Second Class attribute in both the Attribute (I) and Attribute (II) slots is possible, though this has only been confirmed for Permanent ATK Boost.</li>
+</ul>
+
+<div class="attr-card wind">
+  <h4 id="521-permanent-atk-boost-wind-element-runes-only" class="wind">5.2.1 Permanent ATK Boost (Wind Element Runes Only)</h4>
+  <ul>
+    <li>Gain a permanent stack of <strong>+50 to +120 ATK</strong> after the first skill activation.</li>
+    <li>Can stack with identical attributes.</li>
+    <li>Additional skill activations do not add more stacks. It only stacks once from the first skill activation.</li>
+  </ul>
+</div>
+
+<div class="attr-card lightning">
+  <h4 id="522-skill-crit-dmg-lightning-element-runes-only" class="lightning">5.2.2 Skill Crit DMG (Lightning Element Runes Only)</h4>
+  <ul>
+    <li>Gain <strong>+10% to +30%</strong> Crit DMG for the arcana skill.</li>
+    <li>Can stack with identical attributes.</li>
+  </ul>
+</div>
+
+<div class="attr-card water">
+  <h4 id="523-skill-dmg-increase-water-element-runes-only" class="water">5.2.3 Skill DMG Increase (Water Element Runes Only)</h4>
+  <ul>
+    <li>Gain <strong>+10% to +15%</strong> DMG for the arcana skill.</li>
+    <li>Can stack with identical attributes.</li>
+  </ul>
+</div>
+
+<div class="attr-card fire">
+  <h4 id="524-skill-crit-rate-fire-element-runes-only" class="fire">5.2.4 Skill Crit Rate (Fire Element Runes Only)</h4>
+  <ul>
+    <li>Gain <strong>+5% to +25%</strong> Crit Rate for the arcana skill.</li>
+    <li>Can stack with identical attributes.</li>
+  </ul>
+</div>
+
+<h3 id="53-third-class-attribute-pool">5.3 Third Class Attribute Pool</h3>
+<ul>
+  <li>Can be obtained from all element runes.</li>
+  <li>Can be obtained in the Rune Attribute (I) and (II) slots.</li>
+  <li>Can be obtained at rune Level 1 and 5 only.</li>
+</ul>
+
+<div class="attr-card">
+  <h4 id="531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost (for 10 seconds)</h4>
+  <ul>
+    <li><strong>Beast Bull, Blowfish, Divine Blessing:</strong> Gain <strong>+50 to +120 ATK</strong> on skill activation.</li>
+    <li><strong>Candle Dragon:</strong> Gain <strong>+6 to +20 ATK</strong> per Fireball hit.</li>
+    <li><strong>Kamaitachi:</strong> Gain <strong>+2 to +8 ATK</strong> per Wind Blade hit.</li>
+    <li>Can stack with identical attributes.</li>
+    <li>Capped at <strong>400 ATK</strong> per activation.</li>
+  </ul>
+</div>
+
+<div class="attr-card">
+  <h4 id="532-hp-recovery--instant-heal">5.3.2 HP Recovery / Instant Heal</h4>
+  <ul>
+    <li>Recover <strong>+50 to +120 HP</strong> immediately upon activation.</li>
+    <li>Can stack with identical attributes.</li>
+    <li>Capped at <strong>500 HP</strong> per activation.</li>
+  </ul>
+</div>
+
+<div class="attr-card">
+  <h4 id="533-hp-recovery-speed--regeneration-for-10-seconds">5.3.3 HP Recovery Speed / Regeneration (for 10 seconds)</h4>
+  <ul>
+    <li>Recover <strong>+5 to +10 HP/s</strong> continuously for 10 seconds.</li>
+    <li>Can stack with identical attributes.</li>
+  </ul>
+</div>
+
+<div class="attr-card">
+  <h4 id="534-effect-resistance">5.3.4 Effect Resistance</h4>
+  <ul>
+    <li>Gain <strong>+5% to +8%</strong> debuff resistance.</li>
+    <li>Can stack with identical attributes.</li>
+  </ul>
+</div>
+
+
+<!-- ============ 6. FAQ ============ -->
+<h2 id="6-faq">6. FAQ</h2>
+<p>Short answers, with links to the full explanation.</p>
+
+<dl class="faq">
+  <dt>Q: Can I change my rune’s stats or attributes?</dt>
+  <dd>No. All stats, attributes, and their values are randomly generated (RNG). See <a href="#43-rune-stats">4.3 Rune Stat Slots</a> and <a href="#44-rune-attribute-slots">4.4 Rune Attribute Slots</a>.</dd>
+
+  <dt>Q: The skill activates “once per battle,” but I’ve seen it activate more than once. Why?</dt>
+  <dd>Rune attributes can add bonus activations. See <a href="#34-bonus-activations">3.4 Bonus Activations</a>.</dd>
+
+  <dt>Q: What does a relay do to my skill?</dt>
+  <dd>Your 1st relay restarts the running countdown, and your 2nd has no further effect. See <a href="#33-relay">3.3 Relay</a>.</dd>
+
+  <dt>Q: What happens if my Ninja’s element doesn’t match the skill?</dt>
+  <dd>The countdown won’t start. See <a href="#32-countdown-and-condition">3.2 Countdown and Condition</a>.</dd>
+
+  <dt>Q: Do runes still help if I don’t have a complete set?</dt>
+  <dd>Only partly: Rune Stats work, Rune Attributes don’t. See <a href="#12-rune-sets">1.2 Rune Sets</a>.</dd>
+
+  <dt>Q: Do Rune Stats only work for a Ninja of the matching element?</dt>
+  <dd>No. They work for any deployed Ninja. See <a href="#43-rune-stats">4.3 Rune Stat Slots</a>.</dd>
+
+  <dt>Q: Can my Level 5 rune give a First Class attribute? Can it match my Level 1 attribute?</dt>
+  <dd>No to the first. Yes to the second, but only for Second and Third Class attributes. See <a href="#44-rune-attribute-slots">4.4 Rune Attribute Slots</a>.</dd>
+
+  <dt>Q: Does Rune Stat (II) get stronger when I level the rune past 8?</dt>
+  <dd>No. See <a href="#43-rune-stats">4.3 Rune Stat Slots</a>.</dd>
+
+  <dt>Q: Can I stack identical attributes?</dt>
+  <dd>Yes, for the Second and Third Class attributes listed with that rule. Temporary ATK Boost is capped at 400 ATK for 10 seconds, and HP Recovery / Instant Heal is capped at 500 HP per activation. See <a href="#5-rune-attributes">Section 5</a>.</dd>
+
+  <dt>Q: Do bonus activations add more stacks of Permanent ATK Boost?</dt>
+  <dd>No. See <a href="#521-permanent-atk-boost-wind-element-runes-only">5.2.1</a>.</dd>
+
+  <dt>Q: How much do I get back from dismantling a rune?</dt>
+  <dd>See <a href="#452-dismantle-system-and-refund-rate">4.5.2 Dismantle System and Refund Rate</a>.</dd>
+</dl>
+
+</main>
+
+<script>
+  (function () {
+    const drawer = document.getElementById('drawer');
+    const backdrop = document.getElementById('drawerBackdrop');
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('drawerClose');
+    const drawerNav = document.getElementById('drawerNav');
+    const progressBar = document.getElementById('progressBar');
+    const themeBtn = document.getElementById('themeBtn');
+    const themeLabel = document.getElementById('themeLabel');
+    const themeIcon = document.getElementById('themeIcon');
+
+    const isDesktop = () => window.matchMedia('(min-width: 1080px)').matches;
+
+    function setDrawer(open) {
+      if (isDesktop()) return;
+      drawer.classList.toggle('open', open);
+      backdrop.classList.toggle('open', open);
+      document.body.classList.toggle('drawer-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    }
+
+    menuBtn.addEventListener('click', () => setDrawer(!drawer.classList.contains('open')));
+    closeBtn.addEventListener('click', () => setDrawer(false));
+    backdrop.addEventListener('click', () => setDrawer(false));
+    drawerNav.addEventListener('click', (e) => {
+      if (e.target.closest('a')) setDrawer(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) setDrawer(false);
+    });
+
+    /* Touch swipe from anywhere on screen to open, swipe left to close */
+    let startX = 0, startY = 0, dragStartX = 0, currentX = 0, dragStartTime = 0;
+    let mode = null, isDragging = false;
+
+    function isScrollableTable(target) {
+      const wrap = target && target.closest ? target.closest('.table-wrap') : null;
+      return Boolean(wrap && wrap.scrollWidth > wrap.clientWidth + 2);
+    }
+
+    document.addEventListener('touchstart', (e) => {
+      if (isDesktop() || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      startX = dragStartX = currentX = t.clientX;
+      startY = t.clientY;
+      isDragging = false;
+      const isOpen = drawer.classList.contains('open');
+
+      if (!isOpen && !isScrollableTable(e.target)) {
+        mode = 'opening';
+      } else if (isOpen) {
+        mode = 'closing';
+      } else {
+        mode = null;
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if (!mode || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - startX;
+      const dy = t.clientY - startY;
+
+      if (!isDragging) {
+        if (Math.abs(dy) > Math.abs(dx) * 0.75 && Math.abs(dy) > 10) {
+          mode = null;
+          return;
+        }
+        const horizontalIntent = Math.abs(dx) > Math.abs(dy) * 1.3;
+        if (horizontalIntent && ((mode === 'opening' && dx > 14) || (mode === 'closing' && dx < -14))) {
+          isDragging = true;
+          dragStartX = t.clientX;
+          dragStartTime = Date.now();
+          drawer.classList.add('dragging');
+          backdrop.style.transition = 'none';
+        } else {
+          return;
+        }
+      }
+
+      e.preventDefault();
+      currentX = t.clientX;
+      const w = drawer.offsetWidth || 300;
+      const dragDx = currentX - dragStartX;
+      const offset = mode === 'opening'
+        ? Math.min(0, -w + Math.max(0, dragDx))
+        : Math.max(-w, Math.min(0, dragDx));
+      const progress = Math.max(0, Math.min(1, (w + offset) / w));
+
+      drawer.style.transform = `translateX(${offset}px)`;
+      backdrop.style.opacity = String(progress);
+    }, { passive: false });
+
+    function endDrag() {
+      if (!mode) return;
+      const dragDx = currentX - dragStartX;
+      const elapsed = Math.max(1, Date.now() - dragStartTime);
+      const velocity = dragDx / elapsed;
+      const wasDragging = isDragging;
+
+      drawer.classList.remove('dragging');
+      drawer.style.transform = '';
+      backdrop.style.opacity = '';
+      backdrop.style.transition = '';
+
+      if (wasDragging) {
+        if (mode === 'opening') {
+          setDrawer(dragDx > 60 || velocity > 0.35);
+        } else if (mode === 'closing') {
+          setDrawer(!(dragDx < -60 || velocity < -0.35));
+        }
+      }
+      mode = null;
+      isDragging = false;
+    }
+
+    document.addEventListener('touchend', endDrag, { passive: true });
+    document.addEventListener('touchcancel', endDrag, { passive: true });
+
+    /* Reading progress bar */
+    function updateProgress() {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = scrollable > 0 ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100)) : 0;
+      progressBar.style.width = pct + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    /* Active section ScrollSpy in drawer */
+    const navLinks = Array.from(drawerNav.querySelectorAll('a[href^="#"]'));
+    const linkMap = new Map(navLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+    const headings = Array.from(document.querySelectorAll('main h2[id], main h3[id], main h4[id]'));
+
+    if ('IntersectionObserver' in window && headings.length) {
+      const observer = new IntersectionObserver((entries) => {
+        const visible = entries
+          .filter((en) => en.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (!visible.length) return;
+        const activeLink = linkMap.get(visible[0].target.id);
+        if (!activeLink) return;
+        navLinks.forEach((a) => a.classList.remove('active'));
+        activeLink.classList.add('active');
+      }, { rootMargin: '-70px 0px -70% 0px', threshold: 0 });
+
+      headings.forEach((h) => observer.observe(h));
+    }
+
+    /* Light / Dark theme toggle */
+    function effectiveTheme() {
+      const explicit = document.documentElement.getAttribute('data-theme');
+      if (explicit) return explicit;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function syncThemeUI() {
+      const dark = effectiveTheme() === 'dark';
+      themeLabel.textContent = dark ? 'Light' : 'Dark';
+      themeIcon.innerHTML = dark
+        ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>'
+        : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+    }
+
+    themeBtn.addEventListener('click', () => {
+      const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('nmd-theme', next);
+      syncThemeUI();
+    });
+    syncThemeUI();
+  })();
+</script>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "18839c6fc16b4c689571127fdb571030"}'></script><!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>
