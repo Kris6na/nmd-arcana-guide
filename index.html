@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v11 -->
+<!-- Version: v12 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -17,7 +17,7 @@
   })();
 </script>
 <style>
-  /* Theme: Sumi & Washi (Cinnabar Vermilion, Aizome Indigo, Ochre Gold) */
+  /* Theme: Sumi & Washi | Cinnabar Vermilion (Primary), Aizome Indigo (Secondary), Ochre Gold (Highlights) */
   :root {
     --bg: #faf8f4;
     --surface: #f1eee7;
@@ -35,7 +35,6 @@
     --note-bg: #fbf4e4;   --note-bar: #b37a18;
     --terms-bg: #f2efe9;  --terms-bar: #7c766c;
 
-    --font: "Inter", system-ui, -apple-system, sans-serif;
     --header-h: 52px;
     --drawer-w: 300px;
   }
@@ -90,7 +89,7 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 400 16.5px/1.7 var(--font);
+    font: 400 16.5px/1.7 "Inter", system-ui, -apple-system, sans-serif;
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
   }
@@ -130,7 +129,7 @@
     border-radius: 10px;
     background: var(--surface-raised);
     color: var(--heading);
-    font: 600 0.85rem/1 var(--font);
+    font: 600 0.85rem/1 "Inter", system-ui, -apple-system, sans-serif;
     cursor: pointer;
     flex-shrink: 0;
     transition: background 0.15s ease, border-color 0.15s ease;
@@ -139,7 +138,8 @@
   .icon-btn svg { width: 17px; height: 17px; display: block; }
 
   .topbar-title {
-    font: 700 0.9rem/1.2 var(--font);
+    font: 700 0.9rem/1.2 "Inter", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
     color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;
@@ -199,8 +199,8 @@
     flex-shrink: 0;
   }
   .drawer-brand {
-    font: 800 0.95rem/1.2 var(--font);
-    letter-spacing: -0.015em;
+    font: 800 0.95rem/1.2 "Inter", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.02em;
     color: var(--heading);
   }
   .drawer-close {
@@ -247,6 +247,7 @@
   .drawer-nav > ol > li > a {
     font-weight: 700;
     font-size: 0.9rem;
+    letter-spacing: -0.01em;
     color: var(--heading);
   }
   .drawer-nav ul {
@@ -287,9 +288,10 @@
   }
   a:hover { text-decoration-color: var(--accent-2); }
 
-  /* Typographic & Color Hierarchy (single font, bold reserved for headings & point titles) */
+  /* Typographic & Color Hierarchy | Bold reserved strictly for headings & point titles */
   h1, h2, h3, h4 {
-    letter-spacing: -0.02em;
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
@@ -297,7 +299,6 @@
     font-size: clamp(1.75rem, 5vw, 2.25rem);
     font-weight: 800;
     line-height: 1.15;
-    letter-spacing: -0.025em;
     margin: 0.25rem 0 0.5rem;
     color: var(--heading);
   }
@@ -325,7 +326,8 @@
     background: var(--surface-raised);
     color: var(--heading);
     text-decoration: none;
-    font: 600 0.86rem/1.3 var(--font);
+    font: 600 0.86rem/1.3 "Inter", system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.01em;
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   .quick-nav a:hover {
@@ -351,7 +353,6 @@
     font-size: 1.45rem;
     font-weight: 800;
     line-height: 1.25;
-    letter-spacing: -0.025em;
     margin: 3.1rem 0 1rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--border);
@@ -372,7 +373,6 @@
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.4;
-    letter-spacing: -0.015em;
     margin: 1.5rem 0 0.55rem;
     color: var(--heading);
   }
@@ -392,7 +392,7 @@
     font-size: 0.96rem;
     font-weight: 700;
     line-height: 1.4;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
     color: var(--heading);
     margin: 0 0 0.22rem;
   }
@@ -407,8 +407,9 @@
     background: var(--text-muted);
   }
   .point-meta {
-    font-weight: 400;
+    font-weight: 500;
     font-size: 0.88rem;
+    letter-spacing: 0;
     color: var(--text-muted);
     margin-left: 4px;
   }
@@ -417,13 +418,13 @@
     text-wrap: pretty;
   }
 
-  /* Inline Term & Value Highlights (color only, regular weight) */
+  /* Inline Term & Value Highlights (Color only, regular weight) */
   .hl {
     color: var(--hl);
     font-weight: 400;
   }
 
-  /* Table Row Labels (heading weight) */
+  /* Table Row Labels (Heading weight) */
   .row-head {
     font-weight: 700;
     color: var(--heading);
@@ -546,7 +547,7 @@
   .key-terms { --bar-c: var(--terms-bar); --bg-c: var(--terms-bg); }
   .data-note .title { color: var(--note-bar); margin-bottom: 0.35rem; }
 
-  /* Tables (left alignment across all columns) */
+  /* Tables | consistent left alignment across all columns */
   .table-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -570,7 +571,7 @@
   tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
   thead th {
     background: var(--surface);
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -583,6 +584,7 @@
     font-weight: 700;
     font-size: 1rem;
     line-height: 1.4;
+    letter-spacing: -0.015em;
     color: var(--heading);
     margin-top: 1.25rem;
     padding-top: 1.25rem;
@@ -670,17 +672,17 @@
         <a href="#4-runes">4. Runes</a>
         <ul>
           <li><a href="#41-rune-elements-and-sources">4.1 Elements &amp; Sources</a></li>
-          <li><a href="#42-leveling-and-upgrading">4.2 Leveling &amp; Upgrading</a></li>
-          <li><a href="#43-rune-stats">4.3 Rune Stat Slots</a></li>
-          <li><a href="#44-rune-attribute-slots">4.4 Rune Attribute Slots</a></li>
-          <li><a href="#45-dismantling">4.5 Dismantling</a></li>
+          <li><a href="#42-enhancing-and-leveling">4.2 Enhancing &amp; Leveling</a></li>
+          <li><a href="#43-rune-attribute-slots">4.3 Rune Attribute Slots</a></li>
+          <li><a href="#44-rune-effect-slots">4.4 Rune Effect Slots</a></li>
+          <li><a href="#45-dismantling-and-locking">4.5 Dismantling &amp; Locking</a></li>
         </ul>
       </li>
       <li>
-        <a href="#5-rune-attributes">5. Rune Attributes</a>
+        <a href="#5-rune-effects">5. Rune Effects</a>
         <ul>
           <li>
-            <a href="#51-first-class-attribute-pool">5.1 First Class Pool</a>
+            <a href="#51-first-class-effect-pool">5.1 First Class Pool</a>
             <ul>
               <li><a href="#511-additional-skill-activation-wind-element-runes-only">5.1.1 Additional Activation</a></li>
               <li><a href="#512-skill-activation-on-relay-lightning-element-runes-only">5.1.2 Activation on Relay</a></li>
@@ -689,7 +691,7 @@
             </ul>
           </li>
           <li>
-            <a href="#52-second-class-attribute-pool">5.2 Second Class Pool</a>
+            <a href="#52-second-class-effect-pool">5.2 Second Class Pool</a>
             <ul>
               <li><a href="#521-permanent-atk-boost-wind-element-runes-only">5.2.1 Permanent ATK Boost</a></li>
               <li><a href="#522-skill-crit-dmg-lightning-element-runes-only">5.2.2 Skill Crit DMG</a></li>
@@ -698,7 +700,7 @@
             </ul>
           </li>
           <li>
-            <a href="#53-third-class-attribute-pool">5.3 Third Class Pool</a>
+            <a href="#53-third-class-effect-pool">5.3 Third Class Pool</a>
             <ul>
               <li><a href="#531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost</a></li>
               <li><a href="#532-hp-recovery--instant-heal">5.3.2 HP Recovery / Instant Heal</a></li>
@@ -728,7 +730,7 @@
   <a href="#2-high-tier-arcana-skills"><span class="num">2</span>High-Tier Skills</a>
   <a href="#3-activation-mechanics"><span class="num">3</span>Activation Mechanics</a>
   <a href="#4-runes"><span class="num">4</span>Runes</a>
-  <a href="#5-rune-attributes"><span class="num">5</span>Rune Attributes</a>
+  <a href="#5-rune-effects"><span class="num">5</span>Rune Effects</a>
   <a href="#6-faq"><span class="num">6</span>FAQ</a>
 </nav>
 
@@ -741,7 +743,7 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Arcana skill</div>
-      <p>The special skill that activates during Boss battles.</p>
+      <p>The special skill that activates during Boss battles (also called a Set Skill in-game).</p>
     </div>
     <div class="point">
       <div class="point-title">Rune set</div>
@@ -752,20 +754,21 @@
       <p>The moment the skill takes effect, once its condition is met and its countdown has finished.</p>
     </div>
     <div class="point">
-      <div class="point-title">Tier</div>
-      <p>Low, Mid, or High. Higher tiers need more runes, and high-tier skills generally need a Ninja of the matching element.</p>
+      <div class="point-title">Tier / Quality</div>
+      <p>Low, Mid, or High (called Quality in-game). Higher tiers need more runes, and high-tier skills generally need a Ninja of the matching element.</p>
     </div>
   </div>
 </div>
 
 <ul>
+  <li>Unlocks automatically at <span class="hl">Shadow Ninja 3 Stars</span> and above.</li>
   <li>Arcana is a battle buff system built around <span class="hl">4 rune slots</span>.</li>
   <li>Equipping a full rune set unlocks a special skill that activates during Boss battles.</li>
-  <li>The runes in a set also provide stat bonuses and attribute effects.</li>
+  <li>The runes in a set also provide Rune Attributes and Rune Effects.</li>
 </ul>
 
 <h3 id="11-arcana-tiers-and-activation-requirements">1.1 Arcana Tiers and Activation Requirements</h3>
-<p>Arcana is divided into <span class="hl">Low</span>, <span class="hl">Mid</span>, and <span class="hl">High</span> tiers:</p>
+<p>Arcana is divided into <span class="hl">Low</span>, <span class="hl">Mid</span>, and <span class="hl">High</span> tiers (qualities):</p>
 <div class="point-list">
   <div class="point">
     <div class="point-title">Low-tier arcana skills</div>
@@ -794,13 +797,13 @@
       <tr><th>Feature</th><th>Complete set</th><th>Incomplete or incorrect set</th></tr>
     </thead>
     <tbody>
-      <tr><td><span class="row-head">Rune Stats</span> (I) and (II)</td><td>✅ Work</td><td>✅ Work</td></tr>
-      <tr><td><span class="row-head">Rune Attributes</span> (I) and (II)</td><td>✅ Work once the skill activates</td><td>❌ Ineffective</td></tr>
+      <tr><td><span class="row-head">Rune Attributes</span> (I) and (II)</td><td>✅ Work</td><td>✅ Work</td></tr>
+      <tr><td><span class="row-head">Rune Effects</span> (I) and (II)</td><td>✅ Work once the skill activates</td><td>❌ Ineffective</td></tr>
       <tr><td><span class="row-head">Arcana skill</span></td><td>✅ Activates</td><td>❌ Does not activate</td></tr>
     </tbody>
   </table>
 </div>
-<p>Rune Stats work for whichever Ninja you have deployed, whatever its element.</p>
+<p>Rune Attributes work for whichever Ninja you have deployed, whatever its element.</p>
 
 
 <!-- ============ 2. HIGH-TIER ARCANA SKILLS ============ -->
@@ -937,7 +940,7 @@
   <li>Every arcana skill activates <span class="hl">once per battle</span> by default, once its countdown has finished and its activation condition is met.</li>
   <li>Both the condition and the countdown must be fulfilled. Each skill has its own (see <a href="#2-high-tier-arcana-skills">Section 2</a>).</li>
   <li>Each arcana skill requires its <span class="hl">rune set</span> to activate (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</li>
-  <li>Some rune attributes add bonus activations (see <a href="#34-bonus-activations">3.4 Bonus Activations</a>).</li>
+  <li>Some rune effects add bonus activations (see <a href="#34-bonus-activations">3.4 Bonus Activations</a>).</li>
 </ul>
 
 <h3 id="32-countdown-and-condition">3.2 Countdown and Condition</h3>
@@ -979,7 +982,7 @@
       </tr>
       <tr>
         <td>After the skill has used all its activations</td>
-        <td>No countdown is left to restart. A relay can still activate the skill if you have the <span class="hl">Skill Activation on Relay</span> attribute.</td>
+        <td>No countdown is left to restart. A relay can still activate the skill if you have the <span class="hl">Skill Activation on Relay</span> effect.</td>
       </tr>
       <tr>
         <td>2nd relay</td>
@@ -991,7 +994,7 @@
 
 <h3 id="34-bonus-activations">3.4 Bonus Activations</h3>
 <ul>
-  <li>Once per battle is the default. Two rune attributes add bonus activations on top of it: <a href="#511-additional-skill-activation-wind-element-runes-only">Additional Skill Activation</a> and <a href="#512-skill-activation-on-relay-lightning-element-runes-only">Skill Activation on Relay</a>.</li>
+  <li>Once per battle is the default. Two rune effects add bonus activations on top of it: <a href="#511-additional-skill-activation-wind-element-runes-only">Additional Skill Activation</a> and <a href="#512-skill-activation-on-relay-lightning-element-runes-only">Skill Activation on Relay</a>.</li>
   <li><span class="hl">Additional Skill Activation</span> has its own countdown. It starts only after the first activation, and it’s a separate wait from the first one.</li>
   <li>For the additional activation, you must meet the activation condition again, because it resets along with the countdown.</li>
   <li><span class="hl">Skill Activation on Relay</span> ignores the condition. It also doesn’t wait on any countdown, so it activates on your <span class="hl">1st relay</span> no matter which element Ninja you started with or relay into.</li>
@@ -1002,15 +1005,15 @@
 <h2 id="4-runes">4. Runes</h2>
 
 <div class="callout key-terms">
-  <p class="title">💡 Key Terms: Stat vs. Attribute</p>
+  <p class="title">💡 Key Terms: Attribute vs. Effect</p>
   <div class="point-list">
     <div class="point">
-      <div class="point-title">Stat</div>
-      <p>A plain numeric bonus on the rune, such as ATK or Max HP. Stats always work for the deployed Ninja, even with an incomplete set.</p>
+      <div class="point-title">Rune Attribute</div>
+      <p>A plain numeric bonus on the rune, such as elemental ATK or Max HP (Slot I is called Basic Attribute in-game). Attributes always work for the deployed Ninja, even with an incomplete set.</p>
     </div>
     <div class="point">
-      <div class="point-title">Attribute</div>
-      <p>A special effect that modifies the arcana skill, such as an extra activation or bonus crit. Attributes only work once the skill activates.</p>
+      <div class="point-title">Rune Effect</div>
+      <p>A special effect that modifies the arcana skill, such as an extra activation or bonus crit. Effects only work once the skill activates.</p>
     </div>
   </div>
 </div>
@@ -1023,83 +1026,86 @@
   <li><span class="elem-tag">Water</span></li>
   <li><span class="elem-tag">Fire</span></li>
 </ul>
-<p>You can get runes from a weekly event called <span class="hl">4 Symbols Exploration</span>.</p>
+<p>You can get runes from a weekly event called <span class="hl">Four Symbols Exploration</span>.</p>
 
-<h3 id="42-leveling-and-upgrading">4.2 Leveling and Upgrading</h3>
+<h3 id="42-enhancing-and-leveling">4.2 Enhancing and Leveling</h3>
 <ul>
-  <li>Runes can be leveled from <span class="hl">Lv. 1 to Lv. 10</span> using upgrade materials.</li>
-  <li>The material cost to level up a rune increases with each level.</li>
-  <li>Leveling up grows the rune’s base elemental ATK and unlocks extra slots at <span class="hl">Lv. 5</span> (Rune Attribute II) and <span class="hl">Lv. 8</span> (Rune Stat II).</li>
+  <li>Runes can be enhanced from <span class="hl">Lv. 1 to Lv. 10</span> by consuming other runes or <span class="hl">Rune Fragments</span>.</li>
+  <li>Only runes or Rune Fragments of the <span class="hl">same quality or lower</span> can be selected as enhancement materials.</li>
+  <li>Locked and equipped runes will not appear in the enhancement selection list.</li>
+  <li>The material cost to enhance a rune increases with each level.</li>
+  <li>Enhancing grows the rune’s elemental ATK (Rune Attribute I) and unlocks extra slots at <span class="hl">Lv. 5</span> (Rune Effect II) and <span class="hl">Lv. 8</span> (Rune Attribute II).</li>
 </ul>
 
-<h3 id="43-rune-stats">4.3 Rune Stat Slots</h3>
-<div class="point-list">
-  <div class="point">
-    <div class="point-title">Rune Stat (I) <span class="point-meta">(Unlocks at <span class="hl">Lv. 1</span>)</span></div>
-    <p>Gain <span class="hl">+50</span> elemental ATK. Increases by <span class="hl">+50</span> at every level up, up to a max of <span class="hl">500</span>.</p>
-  </div>
-  <div class="point">
-    <div class="point-title">Rune Stat (II) <span class="point-meta">(Unlocks at <span class="hl">Lv. 8</span>)</span></div>
-    <p>Gain a random stat. It does not increase with level up. It stays at what it rolled, including past Lv. 8.</p>
-  </div>
-  <div class="point">
-    <div class="point-title">Lv. 8 stats pool</div>
-    <p>ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</p>
-  </div>
-</div>
-<p>Rune Stats work for any deployed Ninja, even with an incomplete or incorrect set (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</p>
-
-<h3 id="44-rune-attribute-slots">4.4 Rune Attribute Slots</h3>
+<h3 id="43-rune-attribute-slots">4.3 Rune Attribute Slots</h3>
 <div class="point-list">
   <div class="point">
     <div class="point-title">Rune Attribute (I) <span class="point-meta">(Unlocks at <span class="hl">Lv. 1</span>)</span></div>
-    <p>Gain a random attribute from First Class, Second Class, or Third Class.</p>
+    <p>Fixed to the elemental ATK of the rune’s element. Starts at <span class="hl">+50</span> and increases by <span class="hl">+50</span> at every level up, up to a max of <span class="hl">500</span>.</p>
   </div>
   <div class="point">
-    <div class="point-title">Rune Attribute (II) <span class="point-meta">(Unlocks at <span class="hl">Lv. 5</span>)</span></div>
-    <p>Gain another random attribute from Second Class or Third Class. First Class attributes can’t roll at this level.</p>
+    <div class="point-title">Rune Attribute (II) <span class="point-meta">(Unlocks at <span class="hl">Lv. 8</span>)</span></div>
+    <p>Gain a random attribute. It does not increase with level up. It stays at what it rolled, including past Lv. 8.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Lv. 8 attribute pool</div>
+    <p>ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</p>
+  </div>
+</div>
+<p>Rune Attributes work for any deployed Ninja, even with an incomplete or incorrect set (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</p>
+
+<h3 id="44-rune-effect-slots">4.4 Rune Effect Slots</h3>
+<div class="point-list">
+  <div class="point">
+    <div class="point-title">Rune Effect (I) <span class="point-meta">(Unlocks at <span class="hl">Lv. 1</span>)</span></div>
+    <p>Gain a random effect from First Class, Second Class, or Third Class.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Rune Effect (II) <span class="point-meta">(Unlocks at <span class="hl">Lv. 5</span>)</span></div>
+    <p>Gain another random effect from Second Class or Third Class. First Class effects can’t roll at this level.</p>
   </div>
 </div>
 <ul>
-  <li>Attribute (II) can roll the same attribute as Attribute (I), but only Second and Third Class attributes can be duplicated this way.</li>
-  <li>The First Class and Second Class attribute pools are limited by the element of the rune.</li>
-  <li>Attributes stay ineffective without arcana skill activation (see <a href="#12-rune-sets">1.2 Rune Sets</a>). Full details are in <a href="#5-rune-attributes">Section 5</a>.</li>
+  <li>Effect (II) can roll the same effect as Effect (I), but only Second and Third Class effects can be duplicated this way.</li>
+  <li>The First Class and Second Class effect pools are limited by the element of the rune.</li>
+  <li>Effects stay ineffective without arcana skill activation (see <a href="#12-rune-sets">1.2 Rune Sets</a>). Full details are in <a href="#5-rune-effects">Section 5</a>.</li>
 </ul>
 
-<h3 id="45-dismantling">4.5 Dismantling</h3>
+<h3 id="45-dismantling-and-locking">4.5 Dismantling and Locking</h3>
 <ul>
-  <li>Unwanted or poorly rolled runes can be dismantled for upgrade materials.</li>
-  <li>Dismantling a <span class="hl">Lv. 1</span> rune yields a fixed base amount of materials.</li>
-  <li>Leveled-up runes return the base amount plus <span class="hl">80%</span> of the upgrade materials spent on them.</li>
+  <li>Unwanted or poorly rolled runes can be dismantled into <span class="hl">Rune Fragments</span> of the <span class="hl">corresponding quality</span> for use in rune enhancing.</li>
+  <li>Dismantling a <span class="hl">Lv. 1</span> rune yields a fixed base amount of Rune Fragments.</li>
+  <li>Enhanced runes return the base amount plus <span class="hl">80%</span> of the enhancement materials spent on them.</li>
+  <li>Runes can be <span class="hl">locked</span> to prevent accidental loss. Locked and equipped runes will not appear in the dismantle or enhance lists.</li>
 </ul>
 
 
-<!-- ============ 5. RUNE ATTRIBUTES ============ -->
-<h2 id="5-rune-attributes">5. Rune Attributes</h2>
+<!-- ============ 5. RUNE EFFECTS ============ -->
+<h2 id="5-rune-effects">5. Rune Effects</h2>
 
 <div class="callout key-terms">
   <p class="title">💡 Key Terms: Class and Pool</p>
   <div class="point-list">
     <div class="point">
       <div class="point-title">Class</div>
-      <p>A convenient classification of all available attributes for all runes. This is based on attribute rarity and impact upon gameplay.</p>
+      <p>A convenient classification of all available effects for all runes. This is based on effect rarity and impact upon gameplay.</p>
     </div>
     <div class="point">
       <div class="point-title">Pool</div>
-      <p>The list of attributes a slot can roll from. Some pools are limited by the rune’s element.</p>
+      <p>The list of effects a slot can roll from. Some pools are limited by the rune’s element.</p>
     </div>
     <div class="point">
       <div class="point-title">Stack</div>
-      <p>Identical attributes add together. All identical attributes equipped in a rune set stack together.</p>
+      <p>Identical effects add together. All identical effects equipped in a rune set stack together.</p>
     </div>
   </div>
-  <p class="note-example"><em>Example: Attribute (II) draws from the Second and Third Class pools. Second Class is limited to the rune’s element, and Third Class is open to every element.</em></p>
+  <p class="note-example"><em>Example: Effect (II) draws from the Second and Third Class pools. Second Class is limited to the rune’s element, and Third Class is open to every element.</em></p>
 </div>
 
-<h3 id="51-first-class-attribute-pool">5.1 First Class Attribute Pool</h3>
+<h3 id="51-first-class-effect-pool">5.1 First Class Effect Pool</h3>
 <ul>
   <li>Can be obtained from specific element runes only.</li>
-  <li>Can be obtained in the Rune Attribute (I) slot only.</li>
+  <li>Can be obtained in the Rune Effect (I) slot only.</li>
   <li>Can be obtained at rune Level 1 only.</li>
 </ul>
 
@@ -1108,7 +1114,7 @@
   <ul>
     <li>Grants <span class="hl">+1 arcana skill activation</span> per battle at <span class="hl">20% to 50%</span> of original skill DMG.</li>
     <li>The additional activation has its own countdown, which starts after the first activation.</li>
-    <li>All equipped <span class="hl">Second Class</span> and <span class="hl">Third Class</span> rune attributes take effect upon skill activation.</li>
+    <li>All equipped <span class="hl">Second Class</span> and <span class="hl">Third Class</span> rune effects take effect upon skill activation.</li>
   </ul>
 </div>
 
@@ -1116,7 +1122,7 @@
   <h4 id="512-skill-activation-on-relay-lightning-element-runes-only">5.1.2 Skill Activation on Relay (Lightning Element Runes Only)</h4>
   <ul>
     <li>Immediately triggers the arcana skill once upon your <span class="hl">1st relay</span> at <span class="hl">50% to 100%</span> of original DMG.</li>
-    <li>All equipped <span class="hl">Second Class</span> and <span class="hl">Third Class</span> rune attributes take effect upon skill activation.</li>
+    <li>All equipped <span class="hl">Second Class</span> and <span class="hl">Third Class</span> rune effects take effect upon skill activation.</li>
     <li>Does not trigger on a 2nd relay.</li>
   </ul>
 </div>
@@ -1156,18 +1162,18 @@
   </div>
 </div>
 
-<h3 id="52-second-class-attribute-pool">5.2 Second Class Attribute Pool</h3>
+<h3 id="52-second-class-effect-pool">5.2 Second Class Effect Pool</h3>
 <ul>
   <li>Can be obtained from specific element runes only.</li>
-  <li>Can be obtained in the Rune Attribute (I) and (II) slots.</li>
+  <li>Can be obtained in the Rune Effect (I) and (II) slots.</li>
   <li>Can be obtained at rune Level 1 and 5 only.</li>
 </ul>
 
 <div class="attr-card">
   <h4 id="521-permanent-atk-boost-wind-element-runes-only">5.2.1 Permanent ATK Boost (Wind Element Runes Only)</h4>
   <ul>
-    <li>Gain a permanent stack of <span class="hl">+50 to +120 ATK</span> after the first skill activation.</li>
-    <li>Can stack with identical attributes.</li>
+    <li>Gain a permanent <span class="hl">+50 to +120 ATK</span> boost for the rest of the battle after the first skill activation.</li>
+    <li>Can stack with identical effects.</li>
     <li>Triggers once per battle. Bonus activations do not grant this boost again.</li>
   </ul>
 </div>
@@ -1176,7 +1182,7 @@
   <h4 id="522-skill-crit-dmg-lightning-element-runes-only">5.2.2 Skill Crit DMG (Lightning Element Runes Only)</h4>
   <ul>
     <li>Gain <span class="hl">+10% to +30%</span> Crit DMG for the arcana skill.</li>
-    <li>Can stack with identical attributes.</li>
+    <li>Can stack with identical effects.</li>
   </ul>
 </div>
 
@@ -1184,7 +1190,7 @@
   <h4 id="523-skill-dmg-increase-water-element-runes-only">5.2.3 Skill DMG Increase (Water Element Runes Only)</h4>
   <ul>
     <li>Gain <span class="hl">+10% to +15%</span> DMG for the arcana skill.</li>
-    <li>Can stack with identical attributes.</li>
+    <li>Can stack with identical effects.</li>
   </ul>
 </div>
 
@@ -1192,14 +1198,14 @@
   <h4 id="524-skill-crit-rate-fire-element-runes-only">5.2.4 Skill Crit Rate (Fire Element Runes Only)</h4>
   <ul>
     <li>Gain <span class="hl">+5% to +25%</span> Crit Rate for the arcana skill.</li>
-    <li>Can stack with identical attributes.</li>
+    <li>Can stack with identical effects.</li>
   </ul>
 </div>
 
-<h3 id="53-third-class-attribute-pool">5.3 Third Class Attribute Pool</h3>
+<h3 id="53-third-class-effect-pool">5.3 Third Class Effect Pool</h3>
 <ul>
   <li>Can be obtained from all element runes.</li>
-  <li>Can be obtained in the Rune Attribute (I) and (II) slots.</li>
+  <li>Can be obtained in the Rune Effect (I) and (II) slots.</li>
   <li>Can be obtained at rune Level 1 and 5 only.</li>
 </ul>
 
@@ -1220,7 +1226,7 @@
     </div>
   </div>
   <ul>
-    <li>Can stack with identical attributes.</li>
+    <li>Can stack with identical effects.</li>
     <li>Capped at <span class="hl">400 ATK</span> per activation.</li>
   </ul>
 </div>
@@ -1229,7 +1235,7 @@
   <h4 id="532-hp-recovery--instant-heal">5.3.2 HP Recovery / Instant Heal</h4>
   <ul>
     <li>Recover <span class="hl">+50 to +120 HP</span> immediately upon activation.</li>
-    <li>Can stack with identical attributes.</li>
+    <li>Can stack with identical effects.</li>
     <li>Capped at <span class="hl">500 HP</span> per activation.</li>
   </ul>
 </div>
@@ -1238,7 +1244,7 @@
   <h4 id="533-hp-recovery-speed--regeneration-for-10-seconds">5.3.3 HP Recovery Speed / Regeneration (for 10 seconds)</h4>
   <ul>
     <li>Recover <span class="hl">+5 to +10 HP/s</span> continuously for 10 seconds.</li>
-    <li>Can stack with identical attributes.</li>
+    <li>Can stack with identical effects.</li>
   </ul>
 </div>
 
@@ -1246,7 +1252,7 @@
   <h4 id="534-effect-resistance">5.3.4 Effect Resistance</h4>
   <ul>
     <li>Gain <span class="hl">+5% to +8%</span> debuff resistance.</li>
-    <li>Can stack with identical attributes.</li>
+    <li>Can stack with identical effects.</li>
   </ul>
 </div>
 
@@ -1256,11 +1262,11 @@
 <p>Short answers, with links to the full explanation.</p>
 
 <dl class="faq">
-  <dt>Q: Can I change my rune’s stats or attributes?</dt>
-  <dd>No. All stats, attributes, and their values are randomly generated (RNG). See <a href="#43-rune-stats">4.3 Rune Stat Slots</a> and <a href="#44-rune-attribute-slots">4.4 Rune Attribute Slots</a>.</dd>
+  <dt>Q: Can I change my rune’s attributes or effects?</dt>
+  <dd>No. All attributes, effects, and their values are randomly generated (RNG). See <a href="#43-rune-attribute-slots">4.3 Rune Attribute Slots</a> and <a href="#44-rune-effect-slots">4.4 Rune Effect Slots</a>.</dd>
 
   <dt>Q: The skill activates “once per battle,” but I’ve seen it activate more than once. Why?</dt>
-  <dd>Rune attributes can add bonus activations. See <a href="#34-bonus-activations">3.4 Bonus Activations</a>.</dd>
+  <dd>Rune effects can add bonus activations. See <a href="#34-bonus-activations">3.4 Bonus Activations</a>.</dd>
 
   <dt>Q: What does a relay do to my skill?</dt>
   <dd>Your 1st relay restarts the running countdown, and your 2nd has no further effect. See <a href="#33-relay">3.3 Relay</a>.</dd>
@@ -1269,28 +1275,28 @@
   <dd>The countdown won’t start. See <a href="#32-countdown-and-condition">3.2 Countdown and Condition</a>.</dd>
 
   <dt>Q: Do runes still help if I don’t have a complete set?</dt>
-  <dd>Only partly: Rune Stats work, Rune Attributes don’t. See <a href="#12-rune-sets">1.2 Rune Sets</a>.</dd>
+  <dd>Only partly: Rune Attributes work, Rune Effects don’t. See <a href="#12-rune-sets">1.2 Rune Sets</a>.</dd>
 
-  <dt>Q: Do Rune Stats only work for a Ninja of the matching element?</dt>
-  <dd>No. They work for any deployed Ninja. See <a href="#43-rune-stats">4.3 Rune Stat Slots</a>.</dd>
+  <dt>Q: Do Rune Attributes only work for a Ninja of the matching element?</dt>
+  <dd>No. They work for any deployed Ninja. See <a href="#43-rune-attribute-slots">4.3 Rune Attribute Slots</a>.</dd>
 
-  <dt>Q: Can my Level 5 rune give a First Class attribute? Can it match my Level 1 attribute?</dt>
-  <dd>No to the first. Yes to the second, but only for Second and Third Class attributes. See <a href="#44-rune-attribute-slots">4.4 Rune Attribute Slots</a>.</dd>
+  <dt>Q: Can my Level 5 rune give a First Class effect? Can it match my Level 1 effect?</dt>
+  <dd>No to the first. Yes to the second, but only for Second and Third Class effects. See <a href="#44-rune-effect-slots">4.4 Rune Effect Slots</a>.</dd>
 
-  <dt>Q: Can I roll the same Second Class attribute in both slots on one rune?</dt>
-  <dd>Yes, though so far this has only been confirmed for Permanent ATK Boost. See <a href="#44-rune-attribute-slots">4.4 Rune Attribute Slots</a>.</dd>
+  <dt>Q: Can I roll the same Second Class effect in both slots on one rune?</dt>
+  <dd>Yes, though so far this has only been confirmed for Permanent ATK Boost. See <a href="#44-rune-effect-slots">4.4 Rune Effect Slots</a>.</dd>
 
-  <dt>Q: Does Rune Stat (II) get stronger when I level the rune past 8?</dt>
-  <dd>No. See <a href="#43-rune-stats">4.3 Rune Stat Slots</a>.</dd>
+  <dt>Q: Does Rune Attribute (II) get stronger when I enhance the rune past Lv. 8?</dt>
+  <dd>No. See <a href="#43-rune-attribute-slots">4.3 Rune Attribute Slots</a>.</dd>
 
-  <dt>Q: Can I stack identical attributes?</dt>
-  <dd>Yes, for the Second and Third Class attributes listed with that rule. Temporary ATK Boost is capped at 400 ATK for 10 seconds, and HP Recovery / Instant Heal is capped at 500 HP per activation. See <a href="#5-rune-attributes">Section 5</a>.</dd>
+  <dt>Q: Can I stack identical effects?</dt>
+  <dd>Yes, for the Second and Third Class effects listed with that rule. Temporary ATK Boost is capped at 400 ATK for 10 seconds, and HP Recovery / Instant Heal is capped at 500 HP per activation. See <a href="#5-rune-effects">Section 5</a>.</dd>
 
   <dt>Q: Do bonus activations increase Permanent ATK Boost?</dt>
   <dd>No. It triggers on the first activation and does not increase with bonus activations. See <a href="#521-permanent-atk-boost-wind-element-runes-only">5.2.1</a>.</dd>
 
   <dt>Q: How much do I get back from dismantling a rune?</dt>
-  <dd>See <a href="#45-dismantling">4.5 Dismantling</a>.</dd>
+  <dd>See <a href="#45-dismantling-and-locking">4.5 Dismantling and Locking</a>.</dd>
 </dl>
 
 </main>
