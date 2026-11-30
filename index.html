@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v9 -->
+<!-- Version: v10 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -28,8 +28,8 @@
     --border: #e5e0d6;
     --border-strong: #c9c2b5;
 
-    --accent: #a83529;    /* Level 1: H2 chapters, Tier 1 cards, progress bar */
-    --accent-2: #265073;  /* Level 2: H3 subsections, links, Tier 2 & Skill cards */
+    --accent: #a83529;    /* Level 1: H2 chapters, progress bar, active index item */
+    --accent-2: #265073;  /* Level 2: H3 subsections, links, unified content cards */
     --hl: #8a5600;        /* Inline highlights: key values, numbers, and terms (regular weight) */
 
     --note-bg: #fbf4e4;   --note-bar: #b37a18;
@@ -366,18 +366,16 @@
     color: var(--accent-2);
   }
 
-  /* Level 3 Sub-item: Crisp Ink/Off-White with Subtle Left Bar */
+  /* Level 3 Sub-item: Crisp Ink/Off-White (no vertical line) */
   h4 {
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.4;
-    margin: 1.6rem 0 0.55rem;
-    padding-left: 11px;
-    border-left: 3px solid var(--border-strong);
+    margin: 1.5rem 0 0.55rem;
     color: var(--heading);
   }
 
-  /* Stacked Point Headings with Circular Bullets (aligns cleanly with standard lists) */
+  /* Stacked Point Headings with Circular Bullets */
   .point-list {
     margin: 0.75rem 0 1.2rem;
   }
@@ -419,13 +417,6 @@
     text-wrap: pretty;
   }
 
-  /* Fallback inline label (neutral crisp heading weight, never clashes with H3 blue) */
-  .label {
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-    font-weight: 700;
-    color: var(--heading);
-  }
-
   /* Inline Term & Value Highlights (Color only, regular weight — no bold) */
   .hl {
     color: var(--hl);
@@ -453,35 +444,20 @@
     white-space: nowrap;
   }
 
-  /* Skill & Attribute cards (Sections 2 & 5) — Theme-based tier hierarchy */
+  /* Unified Content Cards (Sections 2 & 5 — consistent color theme) */
   .attr-card {
     margin: 1rem 0;
     padding: 15px 16px;
     border-radius: 12px;
-    background: var(--surface-raised);
-    border: 1px solid var(--border);
-    border-left: 3.5px solid var(--border-strong);
-  }
-  .attr-card.tier-1 {
-    background: color-mix(in srgb, var(--accent) 4.5%, var(--surface-raised));
-    border-color: color-mix(in srgb, var(--accent) 22%, var(--border));
-    border-left: 3.5px solid var(--accent);
-  }
-  .attr-card.tier-2,
-  .attr-card.skill {
     background: color-mix(in srgb, var(--accent-2) 4.5%, var(--surface-raised));
-    border-color: color-mix(in srgb, var(--accent-2) 22%, var(--border));
+    border: 1px solid color-mix(in srgb, var(--accent-2) 22%, var(--border));
     border-left: 3.5px solid var(--accent-2);
   }
   .attr-card h3,
   .attr-card h4 {
     margin: 0 0 0.7rem;
-    padding-left: 0;
-    border-left: none;
     scroll-margin-top: calc(var(--header-h) + 32px);
   }
-  .attr-card.tier-1 h4,
-  .attr-card.tier-2 h4 { color: var(--heading); }
   .attr-card > p {
     margin: 0 0 0.75rem;
     font-size: 0.95rem;
@@ -572,7 +548,7 @@
   .key-terms { --bar-c: var(--terms-bar); --bg-c: var(--terms-bg); }
   .data-note .title { color: var(--note-bar); margin-bottom: 0.35rem; }
 
-  /* Tables */
+  /* Tables — consistent left alignment across all columns */
   .table-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -603,8 +579,6 @@
     letter-spacing: 0.04em;
     color: var(--text-muted);
   }
-  .center th, .center td { text-align: center; }
-  .center td:first-child, .center th:first-child { text-align: left; }
 
   /* FAQ */
   .faq { margin: 1.25rem 0; }
@@ -700,16 +674,10 @@
         <a href="#4-runes">4. Runes</a>
         <ul>
           <li><a href="#41-rune-elements-and-sources">4.1 Elements &amp; Sources</a></li>
-          <li><a href="#42-leveling-milestones">4.2 Leveling Milestones</a></li>
+          <li><a href="#42-leveling-and-upgrading">4.2 Leveling &amp; Upgrading</a></li>
           <li><a href="#43-rune-stats">4.3 Rune Stat Slots</a></li>
           <li><a href="#44-rune-attribute-slots">4.4 Rune Attribute Slots</a></li>
-          <li>
-            <a href="#45-upgrading-and-dismantling">4.5 Upgrading &amp; Dismantling</a>
-            <ul>
-              <li><a href="#451-upgrade-costs">4.5.1 Upgrade Costs</a></li>
-              <li><a href="#452-dismantle-system-and-refund-rate">4.5.2 Dismantle &amp; Refund Rate</a></li>
-            </ul>
-          </li>
+          <li><a href="#45-dismantling">4.5 Dismantling</a></li>
         </ul>
       </li>
       <li>
@@ -825,7 +793,7 @@
 
 <p>What still works without a complete, correct set:</p>
 <div class="table-wrap">
-  <table class="center">
+  <table>
     <thead>
       <tr><th>Feature</th><th>Complete set</th><th>Incomplete or incorrect set</th></tr>
     </thead>
@@ -856,7 +824,7 @@
   </div>
 </div>
 
-<div class="attr-card skill">
+<div class="attr-card">
   <h3 id="21-kamaitachi-wind-element-ninja-only">2.1 Kamaitachi (Wind Element Ninja Only)</h3>
   <div class="point-list">
     <div class="point">
@@ -874,7 +842,7 @@
   </div>
 </div>
 
-<div class="attr-card skill">
+<div class="attr-card">
   <h3 id="22-beast-bull-lightning-element-ninja-only">2.2 Beast Bull (Lightning Element Ninja Only)</h3>
   <div class="point-list">
     <div class="point">
@@ -892,7 +860,7 @@
   </div>
 </div>
 
-<div class="attr-card skill">
+<div class="attr-card">
   <h3 id="23-blowfish-water-element-ninja-only">2.3 Blowfish (Water Element Ninja Only)</h3>
   <div class="point-list">
     <div class="point">
@@ -910,7 +878,7 @@
   </div>
 </div>
 
-<div class="attr-card skill">
+<div class="attr-card">
   <h3 id="24-candle-dragon-fire-element-ninja-only">2.4 Candle Dragon (Fire Element Ninja Only)</h3>
   <div class="point-list">
     <div class="point">
@@ -928,7 +896,7 @@
   </div>
 </div>
 
-<div class="attr-card skill">
+<div class="attr-card">
   <h3 id="25-divine-blessing-all-ninjas">2.5 Divine Blessing (All Ninjas)</h3>
   <div class="point-list">
     <div class="point">
@@ -1061,21 +1029,12 @@
 </ul>
 <p>You can get runes from a weekly event called <span class="hl">4 Symbols Exploration</span>.</p>
 
-<h3 id="42-leveling-milestones">4.2 Leveling Milestones</h3>
-<p>Runes can be leveled from <span class="hl">Lv. 1 to Lv. 10</span>. Leveling up runes increases base stats and unlocks additional Rune Attributes and Rune Stats at specific levels.</p>
-
-<div class="table-wrap">
-  <table>
-    <thead>
-      <tr><th>Level</th><th>Unlocks</th><th>What it gives</th></tr>
-    </thead>
-    <tbody>
-      <tr><td><span class="row-head">Lv. 1</span></td><td>Rune Stat (I) and Rune Attribute (I)</td><td><span class="hl">+50</span> elemental ATK (grows with level), plus a random attribute from First, Second, or Third Class</td></tr>
-      <tr><td><span class="row-head">Lv. 5</span></td><td>Rune Attribute (II)</td><td>A random attribute from Second or Third Class</td></tr>
-      <tr><td><span class="row-head">Lv. 8</span></td><td>Rune Stat (II)</td><td>A random stat that does not grow with level</td></tr>
-    </tbody>
-  </table>
-</div>
+<h3 id="42-leveling-and-upgrading">4.2 Leveling and Upgrading</h3>
+<ul>
+  <li>Runes can be leveled from <span class="hl">Lv. 1 to Lv. 10</span> using upgrade materials.</li>
+  <li>The material cost to level up a rune increases with each level.</li>
+  <li>Leveling up grows the rune’s base elemental ATK and unlocks extra slots at <span class="hl">Lv. 5</span> (Rune Attribute II) and <span class="hl">Lv. 8</span> (Rune Stat II).</li>
+</ul>
 
 <h3 id="43-rune-stats">4.3 Rune Stat Slots</h3>
 <div class="point-list">
@@ -1085,7 +1044,7 @@
   </div>
   <div class="point">
     <div class="point-title">Rune Stat (II) <span class="point-meta">· Unlocks at <span class="hl">Lv. 8</span></span></div>
-    <p>Gain a random stat. It does not increase with level up. It stays at what it rolled, including past Lv. 8.</p>
+    <p>Gain a random stat. It does not increase with level up—it stays at what it rolled, including past Lv. 8.</p>
   </div>
   <div class="point">
     <div class="point-title">Lv. 8 stats pool</div>
@@ -1111,15 +1070,7 @@
   <li>Attributes stay ineffective without arcana skill activation (see <a href="#12-rune-sets">1.2 Rune Sets</a>). Full details are in <a href="#5-rune-attributes">Section 5</a>.</li>
 </ul>
 
-<h3 id="45-upgrading-and-dismantling">4.5 Upgrading and Dismantling</h3>
-
-<h4 id="451-upgrade-costs">4.5.1 Upgrade Costs</h4>
-<ul>
-  <li>Certain materials are used to level up runes.</li>
-  <li>The material cost to level up a rune increases with each level.</li>
-</ul>
-
-<h4 id="452-dismantle-system-and-refund-rate">4.5.2 Dismantle System and Refund Rate</h4>
+<h3 id="45-dismantling">4.5 Dismantling</h3>
 <ul>
   <li>Unwanted or poorly rolled runes can be dismantled for upgrade materials.</li>
   <li>Dismantling a <span class="hl">Lv. 1</span> rune yields a fixed base amount of materials.</li>
@@ -1156,7 +1107,7 @@
   <li>Can be obtained at rune Level 1 only.</li>
 </ul>
 
-<div class="attr-card tier-1">
+<div class="attr-card">
   <h4 id="511-additional-skill-activation-wind-element-runes-only">5.1.1 Additional Skill Activation (Wind Element Runes Only)</h4>
   <ul>
     <li>Grants <span class="hl">+1 arcana skill activation</span> per battle at <span class="hl">20% to 50%</span> of original skill DMG.</li>
@@ -1165,7 +1116,7 @@
   </ul>
 </div>
 
-<div class="attr-card tier-1">
+<div class="attr-card">
   <h4 id="512-skill-activation-on-relay-lightning-element-runes-only">5.1.2 Skill Activation on Relay (Lightning Element Runes Only)</h4>
   <ul>
     <li>Immediately triggers the arcana skill once upon your <span class="hl">1st relay</span> at <span class="hl">50% to 100%</span> of original DMG.</li>
@@ -1174,7 +1125,7 @@
   </ul>
 </div>
 
-<div class="attr-card tier-1">
+<div class="attr-card">
   <h4 id="513-skill-countdown-reduction-water-element-runes-only">5.1.3 Skill Countdown Reduction (Water Element Runes Only)</h4>
   <ul>
     <li>Reduces the skill’s Boss battle countdown by <span class="hl">5s to 12s</span>.</li>
@@ -1182,7 +1133,7 @@
   </ul>
 </div>
 
-<div class="attr-card tier-1">
+<div class="attr-card">
   <h4 id="514-skill-upgrade-fire-element-runes-only">5.1.4 Skill Upgrade (Fire Element Runes Only)</h4>
   <p>Enhances the active effect of the specific arcana skill:</p>
   <div class="point-list">
@@ -1216,7 +1167,7 @@
   <li>Can be obtained at rune Level 1 and 5 only.</li>
 </ul>
 
-<div class="attr-card tier-2">
+<div class="attr-card">
   <h4 id="521-permanent-atk-boost-wind-element-runes-only">5.2.1 Permanent ATK Boost (Wind Element Runes Only)</h4>
   <ul>
     <li>Gain a permanent stack of <span class="hl">+50 to +120 ATK</span> after the first skill activation.</li>
@@ -1225,7 +1176,7 @@
   </ul>
 </div>
 
-<div class="attr-card tier-2">
+<div class="attr-card">
   <h4 id="522-skill-crit-dmg-lightning-element-runes-only">5.2.2 Skill Crit DMG (Lightning Element Runes Only)</h4>
   <ul>
     <li>Gain <span class="hl">+10% to +30%</span> Crit DMG for the arcana skill.</li>
@@ -1233,7 +1184,7 @@
   </ul>
 </div>
 
-<div class="attr-card tier-2">
+<div class="attr-card">
   <h4 id="523-skill-dmg-increase-water-element-runes-only">5.2.3 Skill DMG Increase (Water Element Runes Only)</h4>
   <ul>
     <li>Gain <span class="hl">+10% to +15%</span> DMG for the arcana skill.</li>
@@ -1241,7 +1192,7 @@
   </ul>
 </div>
 
-<div class="attr-card tier-2">
+<div class="attr-card">
   <h4 id="524-skill-crit-rate-fire-element-runes-only">5.2.4 Skill Crit Rate (Fire Element Runes Only)</h4>
   <ul>
     <li>Gain <span class="hl">+5% to +25%</span> Crit Rate for the arcana skill.</li>
@@ -1343,7 +1294,7 @@
   <dd>No. It triggers on the first activation and does not increase with bonus activations. See <a href="#521-permanent-atk-boost-wind-element-runes-only">5.2.1</a>.</dd>
 
   <dt>Q: How much do I get back from dismantling a rune?</dt>
-  <dd>See <a href="#452-dismantle-system-and-refund-rate">4.5.2 Dismantle System and Refund Rate</a>.</dd>
+  <dd>See <a href="#45-dismantling">4.5 Dismantling</a>.</dd>
 </dl>
 
 </main>
