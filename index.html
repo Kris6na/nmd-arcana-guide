@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v10 -->
+<!-- Version: v11 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -7,7 +7,7 @@
 <title>Ninja Must Die: Arcana System</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>
   (function () {
     const saved = localStorage.getItem('nmd-theme');
@@ -17,7 +17,7 @@
   })();
 </script>
 <style>
-  /* Theme: Sumi & Washi — Cinnabar Vermilion (Primary), Aizome Indigo (Secondary), Ochre Gold (Highlights) */
+  /* Theme: Sumi & Washi (Cinnabar Vermilion, Aizome Indigo, Ochre Gold) */
   :root {
     --bg: #faf8f4;
     --surface: #f1eee7;
@@ -35,6 +35,7 @@
     --note-bg: #fbf4e4;   --note-bar: #b37a18;
     --terms-bg: #f2efe9;  --terms-bar: #7c766c;
 
+    --font: "Inter", system-ui, -apple-system, sans-serif;
     --header-h: 52px;
     --drawer-w: 300px;
   }
@@ -89,7 +90,7 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 400 16.5px/1.7 "Inter", system-ui, -apple-system, sans-serif;
+    font: 400 16.5px/1.7 var(--font);
     font-variant-numeric: tabular-nums;
     -webkit-font-smoothing: antialiased;
   }
@@ -129,7 +130,7 @@
     border-radius: 10px;
     background: var(--surface-raised);
     color: var(--heading);
-    font: 600 0.85rem/1 "Plus Jakarta Sans", sans-serif;
+    font: 600 0.85rem/1 var(--font);
     cursor: pointer;
     flex-shrink: 0;
     transition: background 0.15s ease, border-color 0.15s ease;
@@ -138,7 +139,7 @@
   .icon-btn svg { width: 17px; height: 17px; display: block; }
 
   .topbar-title {
-    font: 700 0.9rem/1.2 "Plus Jakarta Sans", sans-serif;
+    font: 700 0.9rem/1.2 var(--font);
     color: var(--text-muted);
     white-space: nowrap;
     overflow: hidden;
@@ -198,8 +199,8 @@
     flex-shrink: 0;
   }
   .drawer-brand {
-    font: 800 0.95rem/1.2 "Plus Jakarta Sans", sans-serif;
-    letter-spacing: -0.01em;
+    font: 800 0.95rem/1.2 var(--font);
+    letter-spacing: -0.015em;
     color: var(--heading);
   }
   .drawer-close {
@@ -244,7 +245,6 @@
     transition: background 0.12s ease, color 0.12s ease;
   }
   .drawer-nav > ol > li > a {
-    font-family: "Plus Jakarta Sans", sans-serif;
     font-weight: 700;
     font-size: 0.9rem;
     color: var(--heading);
@@ -287,9 +287,8 @@
   }
   a:hover { text-decoration-color: var(--accent-2); }
 
-  /* Typographic & Color Hierarchy — Bold reserved strictly for headings & point titles */
+  /* Typographic & Color Hierarchy (single font, bold reserved for headings & point titles) */
   h1, h2, h3, h4 {
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     letter-spacing: -0.02em;
     text-wrap: balance;
   }
@@ -298,6 +297,7 @@
     font-size: clamp(1.75rem, 5vw, 2.25rem);
     font-weight: 800;
     line-height: 1.15;
+    letter-spacing: -0.025em;
     margin: 0.25rem 0 0.5rem;
     color: var(--heading);
   }
@@ -325,7 +325,7 @@
     background: var(--surface-raised);
     color: var(--heading);
     text-decoration: none;
-    font: 600 0.86rem/1.3 "Plus Jakarta Sans", sans-serif;
+    font: 600 0.86rem/1.3 var(--font);
     transition: border-color 0.15s ease, background 0.15s ease;
   }
   .quick-nav a:hover {
@@ -351,6 +351,7 @@
     font-size: 1.45rem;
     font-weight: 800;
     line-height: 1.25;
+    letter-spacing: -0.025em;
     margin: 3.1rem 0 1rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--border);
@@ -366,11 +367,12 @@
     color: var(--accent-2);
   }
 
-  /* Level 3 Sub-item: Crisp Ink/Off-White (no vertical line) */
+  /* Level 3 Sub-item: Crisp Ink/Off-White */
   h4 {
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.4;
+    letter-spacing: -0.015em;
     margin: 1.5rem 0 0.55rem;
     color: var(--heading);
   }
@@ -387,7 +389,6 @@
   .point:last-child { margin-bottom: 0; }
   .point-title {
     position: relative;
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     font-size: 0.96rem;
     font-weight: 700;
     line-height: 1.4;
@@ -406,9 +407,8 @@
     background: var(--text-muted);
   }
   .point-meta {
-    font-family: "Inter", system-ui, -apple-system, sans-serif;
-    font-weight: 500;
-    font-size: 0.85rem;
+    font-weight: 400;
+    font-size: 0.88rem;
     color: var(--text-muted);
     margin-left: 4px;
   }
@@ -417,15 +417,14 @@
     text-wrap: pretty;
   }
 
-  /* Inline Term & Value Highlights (Color only, regular weight — no bold) */
+  /* Inline Term & Value Highlights (color only, regular weight) */
   .hl {
     color: var(--hl);
     font-weight: 400;
   }
 
-  /* Table Row Labels (Heading weight) */
+  /* Table Row Labels (heading weight) */
   .row-head {
-    font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
     font-weight: 700;
     color: var(--heading);
   }
@@ -444,7 +443,7 @@
     white-space: nowrap;
   }
 
-  /* Unified Content Cards (Sections 2 & 5 — consistent color theme) */
+  /* Unified Content Cards (Sections 2 & 5) */
   .attr-card {
     margin: 1rem 0;
     padding: 15px 16px;
@@ -515,7 +514,6 @@
   .callout > :first-child { margin-top: 0; }
   .callout > :last-child { margin-bottom: 0; }
   .callout .title {
-    font-family: "Plus Jakarta Sans", sans-serif;
     font-weight: 700;
     font-size: 0.9rem;
     letter-spacing: 0.01em;
@@ -548,7 +546,7 @@
   .key-terms { --bar-c: var(--terms-bar); --bg-c: var(--terms-bg); }
   .data-note .title { color: var(--note-bar); margin-bottom: 0.35rem; }
 
-  /* Tables — consistent left alignment across all columns */
+  /* Tables (left alignment across all columns) */
   .table-wrap {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -572,8 +570,7 @@
   tbody tr:last-child td, tbody tr:last-child th { border-bottom: none; }
   thead th {
     background: var(--surface);
-    font-family: "Plus Jakarta Sans", sans-serif;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -583,7 +580,6 @@
   /* FAQ */
   .faq { margin: 1.25rem 0; }
   .faq dt {
-    font-family: "Plus Jakarta Sans", sans-serif;
     font-weight: 700;
     font-size: 1rem;
     line-height: 1.4;
@@ -1039,12 +1035,12 @@
 <h3 id="43-rune-stats">4.3 Rune Stat Slots</h3>
 <div class="point-list">
   <div class="point">
-    <div class="point-title">Rune Stat (I) <span class="point-meta">· Unlocks at <span class="hl">Lv. 1</span></span></div>
+    <div class="point-title">Rune Stat (I) <span class="point-meta">(Unlocks at <span class="hl">Lv. 1</span>)</span></div>
     <p>Gain <span class="hl">+50</span> elemental ATK. Increases by <span class="hl">+50</span> at every level up, up to a max of <span class="hl">500</span>.</p>
   </div>
   <div class="point">
-    <div class="point-title">Rune Stat (II) <span class="point-meta">· Unlocks at <span class="hl">Lv. 8</span></span></div>
-    <p>Gain a random stat. It does not increase with level up—it stays at what it rolled, including past Lv. 8.</p>
+    <div class="point-title">Rune Stat (II) <span class="point-meta">(Unlocks at <span class="hl">Lv. 8</span>)</span></div>
+    <p>Gain a random stat. It does not increase with level up. It stays at what it rolled, including past Lv. 8.</p>
   </div>
   <div class="point">
     <div class="point-title">Lv. 8 stats pool</div>
@@ -1056,11 +1052,11 @@
 <h3 id="44-rune-attribute-slots">4.4 Rune Attribute Slots</h3>
 <div class="point-list">
   <div class="point">
-    <div class="point-title">Rune Attribute (I) <span class="point-meta">· Unlocks at <span class="hl">Lv. 1</span></span></div>
+    <div class="point-title">Rune Attribute (I) <span class="point-meta">(Unlocks at <span class="hl">Lv. 1</span>)</span></div>
     <p>Gain a random attribute from First Class, Second Class, or Third Class.</p>
   </div>
   <div class="point">
-    <div class="point-title">Rune Attribute (II) <span class="point-meta">· Unlocks at <span class="hl">Lv. 5</span></span></div>
+    <div class="point-title">Rune Attribute (II) <span class="point-meta">(Unlocks at <span class="hl">Lv. 5</span>)</span></div>
     <p>Gain another random attribute from Second Class or Third Class. First Class attributes can’t roll at this level.</p>
   </div>
 </div>
