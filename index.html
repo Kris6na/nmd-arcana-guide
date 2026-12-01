@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v26 -->
+<!-- Version: v28 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -995,7 +995,16 @@
   </table>
 </div>
 
-<p>All active buffs (ATK+, HP Recovery Speed+, Effect Resistance+) end immediately when you relay.</p>
+<div class="point-list">
+  <div class="point">
+    <div class="point-title">Active buffs</div>
+    <p>All active buffs from <a href="#5-rune-effects">Rune Effects</a> (ATK+, HP Recovery Speed+, Effect Resistance+) end immediately when you relay.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Passive buffs</div>
+    <p>All passive buffs from <a href="#43-rune-attribute-slots">Rune Attributes</a> are always in effect throughout a battle, even after you relay (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</p>
+  </div>
+</div>
 
 <!-- ============ 4. RUNES ============ -->
 <h2 id="4-runes">4. Runes</h2>
@@ -1032,7 +1041,6 @@
     <p>ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</p>
   </div>
 </div>
-<p>Rune Attributes are always in effect during a battle (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</p>
 
 <h3 id="44-rune-effect-slots">4.4 Rune Effect Slots</h3>
 <div class="point-list">
@@ -1123,8 +1131,8 @@
   <h4 id="521-permanent-atk-boost-wind-element-runes-only">5.2.1 Permanent ATK Boost (Wind Element Runes Only)</h4>
   <ul>
     <li>Gain <span class="hl">+50 to +120 ATK</span> upon skill activation until you die or relay.</li>
-    <li>Capped at <span class="hl">1 active stack</span>; bonus activations do not increase the active buff.</li>
-    <li>Relaying removes the active buff. You can trigger it again with a bonus activation on the relay Ninja.</li>
+    <li>Only <span class="hl">1 Permanent ATK buff</span> is allowed at a time; bonus activations do not increase the buff value.</li>
+    <li>Relaying ends the Permanent ATK buff. Skill activation after relaying grants the buff again.</li>
   </ul>
 </div>
 
@@ -1207,8 +1215,8 @@
   <dt>Q: Can I start with a different element Ninja and relay into the matching one?</dt>
   <dd>No. Starting with a non-matching Ninja voids the skill for the entire battle (see <a href="#31-ninja">3.1 Ninja</a>).</dd>
 
-  <dt>Q: Do bonus activations stack Permanent ATK Boost?</dt>
-  <dd>No. Only 1 stack can be active at a time, though it can re-activate after relaying (see <a href="#34-relay">3.4</a> and <a href="#521-permanent-atk-boost-wind-element-runes-only">5.2.1</a>).</dd>
+  <dt>Q: Do bonus activations increase Permanent ATK Boost?</dt>
+  <dd>No. Only 1 Permanent ATK buff is allowed at a time; bonus activations do not increase the buff value. Relaying ends the buff, and skill activation after relaying grants it again (see <a href="#34-relay">3.4</a> and <a href="#521-permanent-atk-boost-wind-element-runes-only">5.2.1</a>).</dd>
 
   <dt>Q: Do I lose materials if I use an enhanced rune directly instead of dismantling it first?</dt>
   <dd>No. Direct use and dismantling return the same amount (see <a href="#45-dismantling-and-locking">4.5</a>).</dd>
