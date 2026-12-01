@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v28 -->
+<!-- Version: v30 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -755,7 +755,7 @@
             <a href="#53-third-class-effect-pool">5.3 Third Class Pool</a>
             <ul>
               <li><a href="#531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost</a></li>
-              <li><a href="#532-hp-recovery--instant-heal">5.3.2 HP Recovery / Instant Heal</a></li>
+              <li><a href="#532-hp-recovery--instant-heal">5.3.2 HP Recovery (Instant Heal)</a></li>
               <li><a href="#533-hp-recovery-speed--regeneration-for-10-seconds">5.3.3 HP Recovery Speed</a></li>
               <li><a href="#534-effect-resistance">5.3.4 Effect Resistance</a></li>
             </ul>
@@ -774,7 +774,7 @@
 
 <div class="callout data-note">
   <p class="title"><span aria-hidden="true">⚠️</span> Data Note</p>
-  <p>The ranges in this guide are based on observation of thousands of runes. If you get values outside them, you are either very lucky or very unlucky.</p>
+  <p>The ranges in this guide are based on data from thousands of runes. If you get values outside these ranges, you are either very lucky or very unlucky.</p>
 </div>
 
 <nav class="quick-nav" aria-label="Quick chapters">
@@ -790,8 +790,8 @@
 <!-- ============ 1. HOW ARCANA WORKS ============ -->
 <h2 id="1-how-arcana-works">1. How Arcana Works</h2>
 <ul>
-  <li>Arcana System is a Ninja buff system for Boss battles.</li>
-  <li>The Arcana system unlocks at <span class="hl">Shadow Ninja 3 Stars</span> and above.</li>
+  <li>The Arcana System is a Ninja buff system for Boss battles.</li>
+  <li>The Arcana System unlocks at <span class="hl">Shadow Ninja 3 Stars</span>.</li>
   <li>It is built around <span class="hl">4 rune slots</span> providing Rune Attributes, Rune Effects, and an <span class="hl">arcana skill</span> (called a Set Skill in-game).</li>
   <li>Equipping matching runes forms a <span class="hl">rune set</span>, allowing the arcana skill to trigger (<span class="hl">activate</span>) during Boss battles.</li>
 </ul>
@@ -801,15 +801,15 @@
 <div class="point-list">
   <div class="point">
     <div class="point-title">Low-tier arcana skills</div>
-    <p>Require <span class="hl">2</span> low-tier runes to activate. No Ninja restrictions.</p>
+    <p>Require <span class="hl">2</span> matching low-tier runes to activate. No Ninja restrictions.</p>
   </div>
   <div class="point">
     <div class="point-title">Mid-tier arcana skills</div>
-    <p>Require <span class="hl">3</span> mid-tier runes to activate. No Ninja restrictions. Exception: mid-tier <span class="hl">Divine Blessing</span> requires <span class="hl">4</span> runes.</p>
+    <p>Require <span class="hl">3</span> matching mid-tier runes to activate. No Ninja restrictions. Exception: mid-tier <span class="hl">Divine Blessing</span> requires <span class="hl">4</span> matching runes.</p>
   </div>
   <div class="point">
     <div class="point-title">High-tier arcana skills</div>
-    <p>Require <span class="hl">4</span> high-tier runes and a matching-element Ninja. Exception: high-tier <span class="hl">Divine Blessing</span> has no Ninja restriction.</p>
+    <p>Require <span class="hl">4</span> matching high-tier runes and a matching-element Ninja. Exception: high-tier <span class="hl">Divine Blessing</span> has no Ninja restriction.</p>
   </div>
 </div>
 
@@ -822,8 +822,8 @@
       <tr><th>Arcana Feature</th><th>Correct Rune Set</th><th>Incorrect Rune Set</th></tr>
     </thead>
     <tbody>
-      <tr><td><span class="row-head">Rune Attributes</span> (I) and (II)</td><td><span aria-hidden="true">✅</span> Work</td><td><span aria-hidden="true">✅</span> Work</td></tr>
-      <tr><td><span class="row-head">Rune Effects</span> (I) and (II)</td><td><span aria-hidden="true">✅</span> Work once the skill activates</td><td><span aria-hidden="true">❌</span> Ineffective</td></tr>
+      <tr><td><span class="row-head">Rune Attributes</span></td><td><span aria-hidden="true">✅</span> Work</td><td><span aria-hidden="true">✅</span> Work</td></tr>
+      <tr><td><span class="row-head">Rune Effects</span></td><td><span aria-hidden="true">✅</span> Work (active in battle)</td><td><span aria-hidden="true">❌</span> Do not work</td></tr>
       <tr><td><span class="row-head">Arcana skill</span></td><td><span aria-hidden="true">✅</span> Activates</td><td><span aria-hidden="true">❌</span> Does not activate</td></tr>
     </tbody>
   </table>
@@ -832,14 +832,14 @@
 
 <!-- ============ 2. HIGH-TIER ARCANA SKILLS ============ -->
 <h2 id="2-high-tier-arcana-skills">2. High-Tier Arcana Skills</h2>
-<p>There are <span class="hl">5</span> high-tier arcana skills: four element-specific skills and <span class="hl">Divine Blessing</span>, which works with all Ninjas.</p>
+<p>There are <span class="hl">5</span> high-tier arcana skills: <span class="hl">4</span> element-specific skills and <span class="hl">Divine Blessing</span>, which works with all Ninjas.</p>
 
 <div class="attr-card">
   <h3 id="21-kamaitachi-wind-element-ninja-only">2.1 Kamaitachi (Wind Element Ninja Only)</h3>
   <div class="point-list">
     <div class="point">
       <div class="point-title">Skill Effect</div>
-      <p>Summons Kamaitachi to continuously fire wind blades at the Boss, then charge toward the Boss dealing collision DMG.</p>
+      <p>Summons Kamaitachi to continuously fire Wind Blades at the Boss, then charge toward the Boss dealing collision DMG.</p>
     </div>
     <div class="point">
       <div class="point-title">Activation Condition</div>
@@ -857,7 +857,7 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Skill Effect</div>
-      <p>Summons Minotaur to charge back and forth once, stop in front of the Ninja to <span class="hl">roar</span>, and dash away.</p>
+      <p>Summons Minotaur to charge back and forth once, stop in front of the Ninja to <span class="hl">Roar</span>, and dash away.</p>
     </div>
     <div class="point">
       <div class="point-title">Activation Condition</div>
@@ -875,7 +875,7 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Skill Effect</div>
-      <p>Summons Blowfish to block damage in front for <span class="hl">4s</span>, then deal <span class="hl">Screen Sweep</span> DMG scaling with the damage blocked.</p>
+      <p>Summons Blowfish to block damage in front for <span class="hl">4 seconds</span>, then deal <span class="hl">Screen Sweep</span> DMG scaling with the damage blocked.</p>
     </div>
     <div class="point">
       <div class="point-title">Activation Condition</div>
@@ -893,7 +893,7 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Skill Effect</div>
-      <p>Summons Candle Dragon to fire <span class="hl">4 fireballs</span> forward, then charge toward the Boss dealing collision DMG.</p>
+      <p>Summons Candle Dragon to fire <span class="hl">4 Fireballs</span> forward, then charge toward the Boss dealing collision DMG.</p>
     </div>
     <div class="point">
       <div class="point-title">Activation Condition</div>
@@ -901,7 +901,7 @@
     </div>
     <div class="point">
       <div class="point-title">Countdown</div>
-      <p><span class="hl">50 seconds</span>. Taking damage pauses the countdown for <span class="hl">5s</span> rather than resetting it.</p>
+      <p><span class="hl">50 seconds</span>. Taking damage pauses the countdown for <span class="hl">5 seconds</span> rather than resetting it.</p>
     </div>
   </div>
 </div>
@@ -927,10 +927,10 @@
 
 <!-- ============ 3. ACTIVATION MECHANICS ============ -->
 <h2 id="3-activation-mechanics">3. Activation Mechanics</h2>
-<p>By default, an arcana skill activates <span class="hl">once per battle</span> once its <span class="hl">countdown</span> finishes and its <span class="hl">activation condition</span> is met.</p>
+<p>By default, an arcana skill activates <span class="hl">once per battle</span> after its <span class="hl">countdown</span> finishes and its <span class="hl">activation condition</span> is met.</p>
 
 <h3 id="31-ninja">3.1 Ninja</h3>
-<p>Your <span class="hl">starting Ninja</span> dictates whether the arcana skill is valid for the entire battle.</p>
+<p>Your <span class="hl">starting Ninja</span> determines whether the arcana skill is valid for the entire battle.</p>
 <div class="point-list">
   <div class="point">
     <div class="point-title">Valid start</div>
@@ -938,7 +938,7 @@
   </div>
   <div class="point">
     <div class="point-title">Invalid start</div>
-    <p>Starting with a non-matching Ninja voids the arcana skill for the entire battle. Relaying into a matching Ninja later will not start a countdown or trigger <a href="#512-skill-activation-on-relay-lightning-element-runes-only">Skill Activation on Relay</a>.</p>
+    <p>Starting with a non-matching Ninja disables the arcana skill for the entire battle. Relaying into a matching Ninja later will not start a countdown or trigger <a href="#512-skill-activation-on-relay-lightning-element-runes-only">Skill Activation on Relay</a>.</p>
   </div>
 </div>
 
@@ -950,12 +950,12 @@
   </div>
   <div class="point">
     <div class="point-title">Both are required</div>
-    <p>Meeting the condition early still waits for the countdown to end. Finishing the countdown early waits until the condition is met.</p>
+    <p>If you meet the condition early, the skill waits for the countdown to end. If the countdown finishes first, it waits until the condition is met.</p>
   </div>
 </div>
 
 <h3 id="33-bonus-activations">3.3 Bonus Activations</h3>
-<p>Two First Class rune effects can grant extra activations beyond the default:</p>
+<p>Two First Class Rune Effects can grant extra activations beyond the default:</p>
 <div class="point-list">
   <div class="point">
     <div class="point-title">Additional Skill Activation</div>
@@ -989,7 +989,7 @@
       </tr>
       <tr>
         <td>2nd relay</td>
-        <td>No further effect.</td>
+        <td>Does not trigger <span class="hl">Skill Activation on Relay</span> or restart countdowns; active buffs still end.</td>
       </tr>
     </tbody>
   </table>
@@ -998,7 +998,7 @@
 <div class="point-list">
   <div class="point">
     <div class="point-title">Active buffs</div>
-    <p>All active buffs from <a href="#5-rune-effects">Rune Effects</a> (ATK+, HP Recovery Speed+, Effect Resistance+) end immediately when you relay.</p>
+    <p>All active buffs from <a href="#5-rune-effects">Rune Effects</a> (ATK Boost, HP Recovery Speed, Effect Resistance) end immediately when you relay.</p>
   </div>
   <div class="point">
     <div class="point-title">Passive buffs</div>
@@ -1011,34 +1011,34 @@
 <ul>
   <li>Every rune grants <span class="hl">Rune Attributes</span> and <span class="hl">Rune Effects</span>.</li>
   <li>Rune Attributes are offensive or defensive buffs for Ninjas.</li>
-  <li>Rune Effects can either enhance the arcana skill activation or grant offensive or defensive buffs upon arcana skill activation.</li>
-  <li>All attributes (except Rune Attribute I), effects, and stat values are <span class="hl">rolled randomly</span> by the system and cannot be changed or rerolled.</li>
+  <li>Rune Effects either enhance the arcana skill itself or grant Ninja buffs when the skill activates.</li>
+  <li>All attributes (except Rune Attribute (I)), effects, and stat values are <span class="hl">rolled randomly</span> by the system and cannot be changed or rerolled.</li>
 </ul>
 
 <h3 id="41-rune-elements-and-sources">4.1 Rune Elements and Sources</h3>
 <p>Runes come in 4 elements: Wind, Lightning, Water, and Fire.</p>
-<p>Obtained from the weekly event <span class="hl">Four Symbols Exploration</span>.</p>
+<p>Runes are obtained from the weekly event <span class="hl">Four Symbols Exploration</span>.</p>
 
 <h3 id="42-enhancing-and-leveling">4.2 Enhancing and Leveling</h3>
 <ul>
-  <li>Enhance runes from <span class="hl">Lv. 1 to Lv. 10</span> using other runes or <span class="hl">Rune Fragments</span> of the <span class="hl">same quality or lower</span>.</li>
+  <li>Enhance runes from <span class="hl">Lv. 1 to Lv. 10</span> using other runes or <span class="hl">Rune Fragments</span> of the <span class="hl">same tier or lower</span>.</li>
   <li>Material cost increases with each level.</li>
-  <li>Enhancing increases Rune Attribute (I) and unlocks Rune Effect (II) at <span class="hl">Lv. 5</span> and Rune Attribute (II) at <span class="hl">Lv. 8</span>.</li>
+  <li>Enhancing increases Rune Attribute (I), unlocks Rune Effect (II) at <span class="hl">Lv. 5</span>, and unlocks Rune Attribute (II) at <span class="hl">Lv. 8</span>.</li>
 </ul>
 
 <h3 id="43-rune-attribute-slots">4.3 Rune Attribute Slots</h3>
 <div class="point-list">
   <div class="point">
     <div class="point-title">Rune Attribute (I)</div>
-    <p>Unlocks at <span class="hl">Lv. 1</span>. Fixed to the rune’s elemental ATK; starts at <span class="hl">+50</span> and grows by <span class="hl">+50</span> per level, up to <span class="hl">500</span>.</p>
+    <p>Unlocks at <span class="hl">Lv. 1</span>. Fixed to the rune’s elemental ATK; starts at <span class="hl">+50</span> and grows by <span class="hl">+50</span> per level, up to <span class="hl">+500</span>.</p>
   </div>
   <div class="point">
     <div class="point-title">Rune Attribute (II)</div>
     <p>Unlocks at <span class="hl">Lv. 8</span> with a random attribute whose value does not scale with further levels.</p>
   </div>
   <div class="point">
-    <div class="point-title">Rune Attribute (II) pool: obtain any one attribute randomly</div>
-    <p>ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</p>
+    <div class="point-title">Rune Attribute (II) Pool</div>
+    <p>Randomly grants one of the following: ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</p>
   </div>
 </div>
 
@@ -1060,7 +1060,7 @@
 
 <h3 id="45-dismantling-and-locking">4.5 Dismantling and Locking</h3>
 <ul>
-  <li>Unwanted runes can be dismantled into <span class="hl">Rune Fragments</span> of the <span class="hl">corresponding quality</span>.</li>
+  <li>Unwanted runes can be dismantled into <span class="hl">Rune Fragments</span> of the <span class="hl">corresponding tier</span>.</li>
   <li>Dismantling returns a fixed base amount of Rune Fragments plus <span class="hl">80%</span> of any enhancement materials spent. Using a rune directly as enhancement material gives the same return.</li>
   <li>Runes can be <span class="hl">locked</span> to prevent accidental loss. Locked and equipped runes will not appear in the dismantle or enhance lists.</li>
 </ul>
@@ -1069,12 +1069,12 @@
 <!-- ============ 5. RUNE EFFECTS ============ -->
 <h2 id="5-rune-effects">5. Rune Effects</h2>
 <ul>
-  <li>Rune effects are grouped into three <span class="hl">Classes</span> by rarity and gameplay impact, each forming a <span class="hl">pool</span> of effects that eligible slots can roll from.</li>
+  <li>Rune Effects are grouped into three <span class="hl">Classes</span> by rarity and gameplay impact, each forming a <span class="hl">pool</span> of effects that eligible slots can roll from.</li>
   <li>Identical effects in a rune set <span class="hl">stack</span> (add together), up to any cap noted on the effect.</li>
 </ul>
 
 <h3 id="51-first-class-effect-pool">5.1 First Class Effect Pool</h3>
-<p class="pool-meta">Specific Element Rune only · <span class="hl">Effect (I) (Lv. 1)</span> only.</p>
+<p class="pool-meta">Element-locked (each effect rolls on 1 rune element) · <span class="hl">Effect (I)</span> only.</p>
 
 <div class="attr-card">
   <h4 id="511-additional-skill-activation-wind-element-runes-only">5.1.1 Additional Skill Activation (Wind Element Runes Only)</h4>
@@ -1115,7 +1115,7 @@
     </div>
     <div class="point">
       <div class="point-title">Candle Dragon</div>
-      <p>Releases <span class="hl">+1 to +2 extra Fireballs</span>.</p>
+      <p>Releases <span class="hl">1 to 2 extra Fireballs</span>.</p>
     </div>
     <div class="point">
       <div class="point-title">Divine Blessing</div>
@@ -1125,7 +1125,7 @@
 </div>
 
 <h3 id="52-second-class-effect-pool">5.2 Second Class Effect Pool</h3>
-<p class="pool-meta">Specific Element Rune only · <span class="hl">Effect (I) (Lv. 1)</span> and <span class="hl">Effect (II) (Lv. 5)</span> · Identical effects stack.</p>
+<p class="pool-meta">Element-locked (each effect rolls on 1 rune element) · <span class="hl">Effect (I)</span> and <span class="hl">Effect (II)</span> · Identical effects stack.</p>
 
 <div class="attr-card">
   <h4 id="521-permanent-atk-boost-wind-element-runes-only">5.2.1 Permanent ATK Boost (Wind Element Runes Only)</h4>
@@ -1158,10 +1158,10 @@
 </div>
 
 <h3 id="53-third-class-effect-pool">5.3 Third Class Effect Pool</h3>
-<p class="pool-meta">All elements · <span class="hl">Effect (I) (Lv. 1)</span> and <span class="hl">Effect (II) (Lv. 5)</span> · Identical effects stack.</p>
+<p class="pool-meta">All elements · <span class="hl">Effect (I)</span> and <span class="hl">Effect (II)</span> · Identical effects stack.</p>
 
 <div class="attr-card">
-  <h4 id="531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost (for 10 seconds)</h4>
+  <h4 id="531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost (10 seconds)</h4>
   <div class="point-list">
     <div class="point">
       <div class="point-title">Beast Bull, Blowfish, Divine Blessing</div>
@@ -1177,20 +1177,20 @@
     </div>
   </div>
   <ul>
-    <li>Capped at <span class="hl">400 ATK</span> per activation.</li>
+    <li>Capped at <span class="hl">+400 ATK</span> per activation.</li>
   </ul>
 </div>
 
 <div class="attr-card">
-  <h4 id="532-hp-recovery--instant-heal">5.3.2 HP Recovery / Instant Heal</h4>
+  <h4 id="532-hp-recovery--instant-heal">5.3.2 HP Recovery (Instant Heal)</h4>
   <ul>
     <li>Recover <span class="hl">+50 to +120 HP</span> immediately upon activation.</li>
-    <li>Capped at <span class="hl">500 HP</span> per activation.</li>
+    <li>Capped at <span class="hl">+500 HP</span> per activation.</li>
   </ul>
 </div>
 
 <div class="attr-card">
-  <h4 id="533-hp-recovery-speed--regeneration-for-10-seconds">5.3.3 HP Recovery Speed / Regeneration (for 10 seconds)</h4>
+  <h4 id="533-hp-recovery-speed--regeneration-for-10-seconds">5.3.3 HP Recovery Speed (Regeneration, 10 seconds)</h4>
   <ul>
     <li>Recover <span class="hl">+5 to +10 HP/s</span> continuously for 10 seconds upon activation.</li>
   </ul>
@@ -1212,8 +1212,8 @@
   <dt>Q: Can I change or reroll a rune’s attributes or effects?</dt>
   <dd>No. All random attributes, effects, and values are fixed once rolled (see <a href="#4-runes">Section 4</a>).</dd>
 
-  <dt>Q: Can I start with a different element Ninja and relay into the matching one?</dt>
-  <dd>No. Starting with a non-matching Ninja voids the skill for the entire battle (see <a href="#31-ninja">3.1 Ninja</a>).</dd>
+  <dt>Q: Can I start with a different-element Ninja and relay into the matching one?</dt>
+  <dd>No. Starting with a non-matching Ninja disables the skill for the entire battle (see <a href="#31-ninja">3.1 Ninja</a>).</dd>
 
   <dt>Q: Do bonus activations increase Permanent ATK Boost?</dt>
   <dd>No. Only 1 Permanent ATK buff is allowed at a time; bonus activations do not increase the buff value. Relaying ends the buff, and skill activation after relaying grants it again (see <a href="#34-relay">3.4</a> and <a href="#521-permanent-atk-boost-wind-element-runes-only">5.2.1</a>).</dd>
