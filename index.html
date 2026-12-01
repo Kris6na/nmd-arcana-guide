@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v15 -->
+<!-- Version: v22 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -430,6 +430,12 @@
     color: var(--heading);
   }
 
+  .pool-meta {
+    margin: -0.2rem 0 1rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+
   /* Stacked Point Headings with Circular Bullets */
   .point-list {
     margin: 0.75rem 0 1.2rem;
@@ -585,13 +591,6 @@
     top: calc(0.7em - 2.75px);
   }
   .callout .point > p { font-size: 0.93rem; }
-  .callout .note-example {
-    margin: 0.8rem 0 0;
-    padding-top: 0.65rem;
-    border-top: 1px solid var(--border);
-    color: var(--text-muted);
-    font-size: 0.92rem;
-  }
   .data-note { --bar-c: var(--note-bar);  --bg-c: var(--note-bg); }
   .key-terms { --bar-c: var(--terms-bar); --bg-c: var(--terms-bg); }
   .data-note .title { color: var(--note-bar); margin-bottom: 0.35rem; }
@@ -747,10 +746,10 @@
       <li>
         <a href="#3-activation-mechanics">3. Activation Mechanics</a>
         <ul>
-          <li><a href="#31-activation-basics">3.1 Activation Basics</a></li>
+          <li><a href="#31-ninja">3.1 Ninja</a></li>
           <li><a href="#32-countdown-and-condition">3.2 Countdown &amp; Condition</a></li>
-          <li><a href="#33-relay">3.3 Relay</a></li>
-          <li><a href="#34-bonus-activations">3.4 Bonus Activations</a></li>
+          <li><a href="#33-bonus-activations">3.3 Bonus Activations</a></li>
+          <li><a href="#34-relay">3.4 Relay</a></li>
         </ul>
       </li>
       <li>
@@ -828,32 +827,29 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Arcana skill</div>
-      <p>The special skill that activates during Boss battles (also called a Set Skill in-game).</p>
+      <p>The Set Skill unlocked by a rune set.</p>
     </div>
     <div class="point">
       <div class="point-title">Rune set</div>
-      <p>The runes needed to activate an arcana skill. A high-tier set is <span class="hl">4 runes</span>, one per element.</p>
+      <p>Matching runes equipped together to unlock an arcana skill.</p>
     </div>
     <div class="point">
       <div class="point-title">Activation</div>
-      <p>The moment the skill takes effect, once its condition is met and its countdown has finished.</p>
+      <p>When an arcana skill triggers during a Boss battle.</p>
     </div>
     <div class="point">
       <div class="point-title">Tier / Quality</div>
-      <p>Low, Mid, or High (called Quality in-game). Higher tiers need more runes, and high-tier skills generally need a Ninja of the matching element.</p>
+      <p>Low, Mid, or High (called Quality in-game).</p>
     </div>
   </div>
 </div>
 
 <ul>
   <li>Unlocks automatically at <span class="hl">Shadow Ninja 3 Stars</span> and above.</li>
-  <li>Arcana is a battle buff system built around <span class="hl">4 rune slots</span>.</li>
-  <li>Equipping a full rune set unlocks a special skill that activates during Boss battles.</li>
-  <li>The runes in a set also provide Rune Attributes and Rune Effects.</li>
+  <li>Built around <span class="hl">4 rune slots</span> providing Rune Attributes, Rune Effects, and a Boss-battle arcana skill.</li>
 </ul>
 
 <h3 id="11-arcana-tiers-and-activation-requirements">1.1 Arcana Tiers and Activation Requirements</h3>
-<p>Arcana is divided into <span class="hl">Low</span>, <span class="hl">Mid</span>, and <span class="hl">High</span> tiers (qualities):</p>
 <div class="point-list">
   <div class="point">
     <div class="point-title">Low-tier arcana skills</div>
@@ -861,21 +857,17 @@
   </div>
   <div class="point">
     <div class="point-title">Mid-tier arcana skills</div>
-    <p>Require <span class="hl">3</span> mid-tier runes to activate. No Ninja restrictions. The exception is mid-tier <span class="hl">Divine Blessing</span>, which requires <span class="hl">4</span> runes.</p>
+    <p>Require <span class="hl">3</span> mid-tier runes to activate. No Ninja restrictions. Exception: mid-tier <span class="hl">Divine Blessing</span> requires <span class="hl">4</span> runes.</p>
   </div>
   <div class="point">
     <div class="point-title">High-tier arcana skills</div>
-    <p>Require <span class="hl">4</span> high-tier runes to activate. A Ninja of the matching element is required. The exception is high-tier <span class="hl">Divine Blessing</span>, which has no Ninja restriction.</p>
+    <p>Require <span class="hl">4</span> high-tier runes and a matching-element Ninja. Exception: high-tier <span class="hl">Divine Blessing</span> has no Ninja restriction.</p>
   </div>
 </div>
 
 <h3 id="12-rune-sets">1.2 Rune Sets</h3>
-<ul>
-  <li>Every arcana skill requires a rune set to activate. A high-tier rune set is <span class="hl">4 runes</span> of the same arcana skill, one of each element (<span class="elem-tag">Wind</span>, <span class="elem-tag">Lightning</span>, <span class="elem-tag">Water</span>, <span class="elem-tag">Fire</span>).</li>
-  <li>An incomplete or incorrect combination of runes will not activate the arcana skill.</li>
-</ul>
+<p>A high-tier rune set requires <span class="hl">4 runes</span> of the same arcana skill—one of each element (<span class="elem-tag">Wind</span>, <span class="elem-tag">Lightning</span>, <span class="elem-tag">Water</span>, <span class="elem-tag">Fire</span>).</p>
 
-<p>What still works without a complete, correct set:</p>
 <div class="table-wrap">
   <table>
     <thead>
@@ -888,7 +880,6 @@
     </tbody>
   </table>
 </div>
-<p>Rune Attributes work for whichever Ninja you have deployed, whatever its element.</p>
 
 
 <!-- ============ 2. HIGH-TIER ARCANA SKILLS ============ -->
@@ -899,11 +890,11 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Screen Sweep</div>
-      <p>A hit that covers the whole screen. The damage it deals to the Boss varies depending on the skill.</p>
+      <p>A full-screen hit whose Boss damage varies by skill.</p>
     </div>
     <div class="point">
       <div class="point-title">Screen clearing</div>
-      <p>Roar and Screen Sweep may not clear every projectile, especially when the Boss has an indestructible attack pattern.</p>
+      <p>Roar and Screen Sweep may not clear indestructible Boss projectiles.</p>
     </div>
   </div>
 </div>
@@ -921,7 +912,7 @@
     </div>
     <div class="point">
       <div class="point-title">Countdown</div>
-      <p><span class="hl">55 seconds</span> in a Boss battle. Weapon uses accumulate during the countdown.</p>
+      <p><span class="hl">55 seconds</span>. Weapon uses accumulate during the countdown.</p>
     </div>
   </div>
 </div>
@@ -939,7 +930,7 @@
     </div>
     <div class="point">
       <div class="point-title">Countdown</div>
-      <p><span class="hl">60 seconds</span> in a Boss battle.</p>
+      <p><span class="hl">60 seconds</span>.</p>
     </div>
   </div>
 </div>
@@ -949,7 +940,7 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Skill Effect</div>
-      <p>Summons Blowfish to block damage in front for <span class="hl">4s</span>, then deal <span class="hl">Screen Sweep</span> DMG. The sweep damage scales based on the damage blocked.</p>
+      <p>Summons Blowfish to block damage in front for <span class="hl">4s</span>, then deal <span class="hl">Screen Sweep</span> DMG scaling with the damage blocked.</p>
     </div>
     <div class="point">
       <div class="point-title">Activation Condition</div>
@@ -957,7 +948,7 @@
     </div>
     <div class="point">
       <div class="point-title">Countdown</div>
-      <p><span class="hl">55 seconds</span> in a Boss battle. Damage taken accumulates during the countdown.</p>
+      <p><span class="hl">55 seconds</span>. Damage taken accumulates during the countdown.</p>
     </div>
   </div>
 </div>
@@ -971,11 +962,11 @@
     </div>
     <div class="point">
       <div class="point-title">Activation Condition</div>
-      <p>Play <span class="hl">without taking damage</span> in a Boss battle.</p>
+      <p>Play <span class="hl">without taking damage</span>.</p>
     </div>
     <div class="point">
       <div class="point-title">Countdown</div>
-      <p><span class="hl">50 seconds</span> in a Boss battle. Taking damage pauses the countdown for <span class="hl">5s</span> rather than resetting it.</p>
+      <p><span class="hl">50 seconds</span>. Taking damage pauses the countdown for <span class="hl">5s</span> rather than resetting it.</p>
     </div>
   </div>
 </div>
@@ -985,15 +976,15 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Skill Effect</div>
-      <p>The Ninja grows in size and gains <span class="hl">temporary invincibility</span>, releasing a <span class="hl">Screen Sweep</span> effect when invincibility ends.</p>
+      <p>The Ninja grows in size and gains <span class="hl">temporary invincibility</span>, releasing a <span class="hl">Screen Sweep</span> when invincibility ends.</p>
     </div>
     <div class="point">
       <div class="point-title">Activation Condition</div>
-      <p>HP drops <span class="hl">below 50%</span> in a Boss battle.</p>
+      <p>HP drops <span class="hl">below 50%</span>.</p>
     </div>
     <div class="point">
       <div class="point-title">Countdown</div>
-      <p><span class="hl">60 seconds</span> in a Boss battle.</p>
+      <p><span class="hl">60 seconds</span>.</p>
     </div>
   </div>
 </div>
@@ -1007,50 +998,61 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Activation condition</div>
-      <p>What has to happen in battle before the skill is allowed to activate (for example, taking no damage).</p>
+      <p>The battle requirement needed for a skill to trigger.</p>
     </div>
     <div class="point">
       <div class="point-title">Countdown</div>
-      <p>A timer that starts when the Boss HP bar appears. The skill activates only when the countdown has finished and the condition is met.</p>
+      <p>The Boss battle timer that must finish before a skill can trigger.</p>
     </div>
     <div class="point">
       <div class="point-title">Relay</div>
-      <p>Switching to another Ninja during battle. See <a href="#33-relay">3.3 Relay</a> for how it affects countdowns.</p>
+      <p>Switching to another Ninja during battle.</p>
     </div>
   </div>
 </div>
 
-<h3 id="31-activation-basics">3.1 Activation Basics</h3>
-<ul>
-  <li>Every arcana skill activates <span class="hl">once per battle</span> by default, once its countdown has finished and its activation condition is met.</li>
-  <li>Both the condition and the countdown must be fulfilled. Each skill has its own (see <a href="#2-high-tier-arcana-skills">Section 2</a>).</li>
-  <li>Each arcana skill requires its <span class="hl">rune set</span> to activate (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</li>
-  <li>Some rune effects add bonus activations (see <a href="#34-bonus-activations">3.4 Bonus Activations</a>).</li>
-</ul>
+<p>By default, an arcana skill activates <span class="hl">once per battle</span> once its countdown finishes and its condition is met.</p>
+
+<h3 id="31-ninja">3.1 Ninja</h3>
+<p>Your <span class="hl">starting Ninja</span> dictates whether the arcana skill is valid for the entire battle.</p>
+<div class="point-list">
+  <div class="point">
+    <div class="point-title">Valid start</div>
+    <p>Starting with a matching-element Ninja (or any Ninja for <span class="hl">Divine Blessing</span>) enables the skill and all bonus activations, even if you later relay into a non-matching Ninja.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Invalid start</div>
+    <p>Starting with a non-matching Ninja voids the arcana skill for the entire battle. Relaying into a matching Ninja later will not start a countdown or trigger <a href="#512-skill-activation-on-relay-lightning-element-runes-only">Skill Activation on Relay</a>.</p>
+  </div>
+</div>
 
 <h3 id="32-countdown-and-condition">3.2 Countdown and Condition</h3>
 <div class="point-list">
   <div class="point">
     <div class="point-title">Start</div>
-    <p>The countdown starts when the Boss HP bar appears, as long as your Ninja is the correct element for the skill. Without the correct element Ninja, the countdown won’t start.</p>
+    <p>The countdown begins when the Boss HP bar appears, provided you started with a valid <a href="#31-ninja">Ninja</a>.</p>
   </div>
   <div class="point">
     <div class="point-title">Both are required</div>
-    <p>You can meet the condition early, but the skill still waits for the countdown to end. If you haven’t met the condition by then, it activates as soon as you do.</p>
-  </div>
-  <div class="point">
-    <div class="point-title">Accumulating conditions</div>
-    <p>Kamaitachi’s weapon uses and Blowfish’s damage taken both accumulate during the countdown.</p>
-  </div>
-  <div class="point">
-    <div class="point-title">Candle Dragon</div>
-    <p>Taking damage pauses the countdown for <span class="hl">5s</span> instead of resetting it.</p>
+    <p>Meeting the condition early still waits for the countdown to end. Finishing the countdown early waits until the condition is met.</p>
   </div>
 </div>
 
-<h3 id="33-relay">3.3 Relay</h3>
-<p>Relaying during a battle also affects your arcana skill’s countdowns. What happens depends on when you relay:</p>
+<h3 id="33-bonus-activations">3.3 Bonus Activations</h3>
+<p>Two First Class rune effects grant extra activations beyond the default:</p>
+<div class="point-list">
+  <div class="point">
+    <div class="point-title">Additional Skill Activation</div>
+    <p>Starts a separate countdown after the first activation. The activation condition resets with it and must be met again (see <a href="#511-additional-skill-activation-wind-element-runes-only">5.1.1</a>).</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Skill Activation on Relay</div>
+    <p>Ignores both countdown and condition, triggering immediately on your <span class="hl">1st relay</span> (see <a href="#512-skill-activation-on-relay-lightning-element-runes-only">5.1.2</a>).</p>
+  </div>
+</div>
 
+<h3 id="34-relay">3.4 Relay</h3>
+<p>With a valid <a href="#31-ninja">starting Ninja</a>, relaying affects countdowns and activations as follows:</p>
 <div class="table-wrap">
   <table>
     <thead>
@@ -1058,16 +1060,16 @@
     </thead>
     <tbody>
       <tr>
-        <td>Before the skill has activated for the first time</td>
-        <td>The first activation’s countdown restarts. The additional activation’s countdown only starts after the first activation, so it isn’t affected yet.</td>
+        <td>Before the first activation</td>
+        <td>Restarts the first activation’s countdown and condition progress.</td>
       </tr>
       <tr>
         <td>After the first activation, before the additional activation</td>
-        <td>The relay restarts the additional activation’s countdown.</td>
+        <td>Restarts the additional activation’s countdown and condition progress.</td>
       </tr>
       <tr>
-        <td>After the skill has used all its activations</td>
-        <td>No countdown is left to restart. A relay can still activate the skill if you have the <span class="hl">Skill Activation on Relay</span> effect.</td>
+        <td>After all countdown activations are used</td>
+        <td>No countdown left to restart. <span class="hl">Skill Activation on Relay</span> can still trigger.</td>
       </tr>
       <tr>
         <td>2nd relay</td>
@@ -1077,13 +1079,17 @@
   </table>
 </div>
 
-<h3 id="34-bonus-activations">3.4 Bonus Activations</h3>
-<ul>
-  <li>Once per battle is the default. Two rune effects add bonus activations on top of it: <a href="#511-additional-skill-activation-wind-element-runes-only">Additional Skill Activation</a> and <a href="#512-skill-activation-on-relay-lightning-element-runes-only">Skill Activation on Relay</a>.</li>
-  <li><span class="hl">Additional Skill Activation</span> has its own countdown. It starts only after the first activation, and it’s a separate wait from the first one.</li>
-  <li>For the additional activation, you must meet the activation condition again, because it resets along with the countdown.</li>
-  <li><span class="hl">Skill Activation on Relay</span> ignores the condition. It also doesn’t wait on any countdown, so it activates on your <span class="hl">1st relay</span> no matter which element Ninja you started with or relay into.</li>
-</ul>
+<p>How relaying affects active Rune Effects:</p>
+<div class="point-list">
+  <div class="point">
+    <div class="point-title">Active buffs clear on relay</div>
+    <p>All active skill buffs—<a href="#531-temporary-atk-boost-for-10-seconds">Temporary ATK Boost</a>, <a href="#533-hp-recovery-speed--regeneration-for-10-seconds">HP Recovery Speed</a>, and <a href="#521-permanent-atk-boost-wind-element-runes-only">Permanent ATK Boost</a>—<span class="hl">end immediately</span> when you relay.</p>
+  </div>
+  <div class="point">
+    <div class="point-title">Re-activating Permanent ATK Boost</div>
+    <p>Once <a href="#521-permanent-atk-boost-wind-element-runes-only">Permanent ATK Boost</a> clears on relay, a new skill activation on the incoming Ninja grants it again.</p>
+  </div>
+</div>
 
 
 <!-- ============ 4. RUNES ============ -->
@@ -1094,73 +1100,64 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Rune Attribute</div>
-      <p>A plain numeric bonus on the rune, such as elemental ATK or Max HP (Slot I is called Basic Attribute in-game). Attributes always work for the deployed Ninja, even with an incomplete set.</p>
+      <p>A stat bonus on a rune (Slot I is called Basic Attribute in-game).</p>
     </div>
     <div class="point">
       <div class="point-title">Rune Effect</div>
-      <p>A special effect that modifies the arcana skill, such as an extra activation or bonus crit. Effects only work once the skill activates.</p>
+      <p>A special effect tied to arcana skill activation.</p>
     </div>
   </div>
 </div>
 
 <h3 id="41-rune-elements-and-sources">4.1 Rune Elements and Sources</h3>
-<p>Runes come in 4 elements:</p>
-<ul>
-  <li><span class="elem-tag">Wind</span></li>
-  <li><span class="elem-tag">Lightning</span></li>
-  <li><span class="elem-tag">Water</span></li>
-  <li><span class="elem-tag">Fire</span></li>
-</ul>
-<p>You can get runes from a weekly event called <span class="hl">Four Symbols Exploration</span>.</p>
+<p>Runes come in 4 elements: <span class="elem-tag">Wind</span> <span class="elem-tag">Lightning</span> <span class="elem-tag">Water</span> <span class="elem-tag">Fire</span>.</p>
+<p>Obtained from the weekly event <span class="hl">Four Symbols Exploration</span>.</p>
 
 <h3 id="42-enhancing-and-leveling">4.2 Enhancing and Leveling</h3>
 <ul>
-  <li>Runes can be enhanced from <span class="hl">Lv. 1 to Lv. 10</span> by consuming other runes or <span class="hl">Rune Fragments</span>.</li>
-  <li>Only runes or Rune Fragments of the <span class="hl">same quality or lower</span> can be selected as enhancement materials.</li>
-  <li>Locked and equipped runes will not appear in the enhancement selection list.</li>
-  <li>The material cost to enhance a rune increases with each level.</li>
-  <li>Enhancing grows the rune’s elemental ATK (Rune Attribute I) and unlocks extra slots at <span class="hl">Lv. 5</span> (Rune Effect II) and <span class="hl">Lv. 8</span> (Rune Attribute II).</li>
+  <li>Enhance runes from <span class="hl">Lv. 1 to Lv. 10</span> using other runes or <span class="hl">Rune Fragments</span> of the <span class="hl">same quality or lower</span>.</li>
+  <li>Material cost increases with each level.</li>
+  <li>Enhancing increases Rune Attribute (I) and unlocks Rune Effect (II) at <span class="hl">Lv. 5</span> and Rune Attribute (II) at <span class="hl">Lv. 8</span>.</li>
 </ul>
 
 <h3 id="43-rune-attribute-slots">4.3 Rune Attribute Slots</h3>
 <div class="point-list">
   <div class="point">
     <div class="point-title">Rune Attribute (I)</div>
-    <p>Unlocks at <span class="hl">rune level 1</span>. Fixed to the elemental ATK of the rune’s element. Starts at <span class="hl">+50</span> and increases by <span class="hl">+50</span> at every level up, up to a max of <span class="hl">500</span>.</p>
+    <p>Unlocks at <span class="hl">Lv. 1</span>. Fixed to the rune’s elemental ATK; starts at <span class="hl">+50</span> and grows by <span class="hl">+50</span> per level, up to <span class="hl">500</span>.</p>
   </div>
   <div class="point">
     <div class="point-title">Rune Attribute (II)</div>
-    <p>Unlocks at <span class="hl">rune level 8</span>. Gain a random attribute. Its value is fixed and does not increase with further enhancements.</p>
+    <p>Unlocks at <span class="hl">Lv. 8</span> with a random attribute. Both the attribute and its value are fixed once rolled—they cannot be changed and do not scale with further levels.</p>
   </div>
   <div class="point">
     <div class="point-title">Lv. 8 attribute pool</div>
     <p>ATK increase, Weapon ATK increase, Ninjutsu ATK increase, Max HP increase, Score Bonus, Effect Resistance.</p>
   </div>
 </div>
-<p>Rune Attributes work for any deployed Ninja, even with an incomplete or incorrect set (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</p>
+<p>Rune Attributes apply to any deployed Ninja regardless of element, even without a complete set (see <a href="#12-rune-sets">1.2 Rune Sets</a>).</p>
 
 <h3 id="44-rune-effect-slots">4.4 Rune Effect Slots</h3>
 <div class="point-list">
   <div class="point">
     <div class="point-title">Rune Effect (I)</div>
-    <p>Unlocks at <span class="hl">rune level 1</span>. Gain a random effect from First Class, Second Class, or Third Class.</p>
+    <p>Unlocks at <span class="hl">Lv. 1</span>. Rolls a random effect from First, Second, or Third Class.</p>
   </div>
   <div class="point">
     <div class="point-title">Rune Effect (II)</div>
-    <p>Unlocks at <span class="hl">rune level 5</span>. Gain another random effect from Second Class or Third Class. First Class effects can’t roll at this level.</p>
+    <p>Unlocks at <span class="hl">Lv. 5</span>. Rolls a random effect from Second or Third Class (First Class cannot roll here).</p>
   </div>
 </div>
 <ul>
-  <li>Effect (II) can roll the same effect as Effect (I), but only Second and Third Class effects can be duplicated this way.</li>
-  <li>The First Class and Second Class effect pools are limited by the element of the rune.</li>
-  <li>Effects stay ineffective without arcana skill activation (see <a href="#12-rune-sets">1.2 Rune Sets</a>). Full details are in <a href="#5-rune-effects">Section 5</a>.</li>
+  <li>All effects and values are randomly generated (<span class="hl">RNG</span>) and cannot be changed or rerolled.</li>
+  <li>Effect (II) can roll the same effect as Effect (I) for Second and Third Class effects—among Second Class effects, this has so far only been confirmed for <span class="hl">Permanent ATK Boost</span>.</li>
+  <li>See <a href="#5-rune-effects">Section 5</a> for pool restrictions and full effect details.</li>
 </ul>
 
 <h3 id="45-dismantling-and-locking">4.5 Dismantling and Locking</h3>
 <ul>
-  <li>Unwanted or poorly rolled runes can be dismantled into <span class="hl">Rune Fragments</span> of the <span class="hl">corresponding quality</span> for use in rune enhancing.</li>
-  <li>Dismantling a <span class="hl">Lv. 1</span> rune yields a fixed base amount of Rune Fragments.</li>
-  <li>Enhanced runes return the base amount plus <span class="hl">80%</span> of the enhancement materials spent on them.</li>
+  <li>Unwanted runes can be dismantled into <span class="hl">Rune Fragments</span> of the <span class="hl">corresponding quality</span>.</li>
+  <li>Dismantling returns a fixed base amount of Rune Fragments plus <span class="hl">80%</span> of any enhancement materials spent. Using a rune directly as enhancement material gives the same return.</li>
   <li>Runes can be <span class="hl">locked</span> to prevent accidental loss. Locked and equipped runes will not appear in the dismantle or enhance lists.</li>
 </ul>
 
@@ -1173,50 +1170,40 @@
   <div class="point-list">
     <div class="point">
       <div class="point-title">Class</div>
-      <p>A convenient classification of all available effects for all runes. This is based on effect rarity and impact upon gameplay.</p>
+      <p>Effect grouping by rarity and gameplay impact.</p>
     </div>
     <div class="point">
       <div class="point-title">Pool</div>
-      <p>The list of effects a slot can roll from. Some pools are limited by the rune’s element.</p>
+      <p>The list of effects a slot can roll from.</p>
     </div>
     <div class="point">
       <div class="point-title">Stack</div>
-      <p>Identical effects add together. All identical effects equipped in a rune set stack together.</p>
+      <p>Identical equipped effects add together, up to any cap listed.</p>
     </div>
   </div>
-  <p class="note-example"><em>Example: Effect (II) draws from the Second and Third Class pools. Second Class is limited to the rune’s element, and Third Class is open to every element.</em></p>
 </div>
 
 <h3 id="51-first-class-effect-pool">5.1 First Class Effect Pool</h3>
-<ul>
-  <li>Can be obtained from specific element runes only.</li>
-  <li>Can be obtained in the Rune Effect (I) slot only.</li>
-  <li>Can be obtained at rune Level 1 only.</li>
-</ul>
+<p class="pool-meta">Element-specific · <span class="hl">Effect (I) (Lv. 1)</span> only.</p>
 
 <div class="attr-card">
   <h4 id="511-additional-skill-activation-wind-element-runes-only">5.1.1 Additional Skill Activation (Wind Element Runes Only)</h4>
   <ul>
-    <li>Grants <span class="hl">+1 arcana skill activation</span> per battle at <span class="hl">20% to 50%</span> of original skill DMG.</li>
-    <li>The additional activation has its own countdown, which starts after the first activation.</li>
-    <li>All equipped <span class="hl">Second Class</span> and <span class="hl">Third Class</span> rune effects take effect upon skill activation.</li>
+    <li>Grants <span class="hl">+1 arcana skill activation</span> per battle at <span class="hl">20% to 50%</span> of original skill DMG (see <a href="#33-bonus-activations">3.3 Bonus Activations</a>).</li>
   </ul>
 </div>
 
 <div class="attr-card">
   <h4 id="512-skill-activation-on-relay-lightning-element-runes-only">5.1.2 Skill Activation on Relay (Lightning Element Runes Only)</h4>
   <ul>
-    <li>Immediately triggers the arcana skill once upon your <span class="hl">1st relay</span> at <span class="hl">50% to 100%</span> of original DMG.</li>
-    <li>All equipped <span class="hl">Second Class</span> and <span class="hl">Third Class</span> rune effects take effect upon skill activation.</li>
-    <li>Does not trigger on a 2nd relay.</li>
+    <li>Immediately triggers the arcana skill once on your <span class="hl">1st relay</span> at <span class="hl">50% to 100%</span> of original DMG.</li>
   </ul>
 </div>
 
 <div class="attr-card">
   <h4 id="513-skill-countdown-reduction-water-element-runes-only">5.1.3 Skill Countdown Reduction (Water Element Runes Only)</h4>
   <ul>
-    <li>Reduces the skill’s Boss battle countdown by <span class="hl">5s to 12s</span>.</li>
-    <li>Also shortens the additional activation countdown.</li>
+    <li>Reduces the Boss battle countdown by <span class="hl">5s to 12s</span>, including the additional activation countdown.</li>
   </ul>
 </div>
 
@@ -1248,18 +1235,13 @@
 </div>
 
 <h3 id="52-second-class-effect-pool">5.2 Second Class Effect Pool</h3>
-<ul>
-  <li>Can be obtained from specific element runes only.</li>
-  <li>Can be obtained in the Rune Effect (I) and (II) slots.</li>
-  <li>Can be obtained at rune Level 1 and 5 only.</li>
-</ul>
+<p class="pool-meta">Element-specific · <span class="hl">Effect (I) (Lv. 1)</span> and <span class="hl">Effect (II) (Lv. 5)</span> · Identical effects stack.</p>
 
 <div class="attr-card">
   <h4 id="521-permanent-atk-boost-wind-element-runes-only">5.2.1 Permanent ATK Boost (Wind Element Runes Only)</h4>
   <ul>
-    <li>Gain a permanent <span class="hl">+50 to +120 ATK</span> boost for the rest of the battle after the first skill activation.</li>
-    <li>Can stack with identical effects.</li>
-    <li>Triggers once per battle. Bonus activations do not grant this boost again.</li>
+    <li>Gain <span class="hl">+50 to +120 ATK</span> upon skill activation until you relay.</li>
+    <li>Capped at <span class="hl">1 active stack</span>; bonus activations do not overlap it while active, but a new activation after relaying grants it again.</li>
   </ul>
 </div>
 
@@ -1267,7 +1249,6 @@
   <h4 id="522-skill-crit-dmg-lightning-element-runes-only">5.2.2 Skill Crit DMG (Lightning Element Runes Only)</h4>
   <ul>
     <li>Gain <span class="hl">+10% to +30%</span> Crit DMG for the arcana skill.</li>
-    <li>Can stack with identical effects.</li>
   </ul>
 </div>
 
@@ -1275,7 +1256,6 @@
   <h4 id="523-skill-dmg-increase-water-element-runes-only">5.2.3 Skill DMG Increase (Water Element Runes Only)</h4>
   <ul>
     <li>Gain <span class="hl">+10% to +15%</span> DMG for the arcana skill.</li>
-    <li>Can stack with identical effects.</li>
   </ul>
 </div>
 
@@ -1283,16 +1263,11 @@
   <h4 id="524-skill-crit-rate-fire-element-runes-only">5.2.4 Skill Crit Rate (Fire Element Runes Only)</h4>
   <ul>
     <li>Gain <span class="hl">+5% to +25%</span> Crit Rate for the arcana skill.</li>
-    <li>Can stack with identical effects.</li>
   </ul>
 </div>
 
 <h3 id="53-third-class-effect-pool">5.3 Third Class Effect Pool</h3>
-<ul>
-  <li>Can be obtained from all element runes.</li>
-  <li>Can be obtained in the Rune Effect (I) and (II) slots.</li>
-  <li>Can be obtained at rune Level 1 and 5 only.</li>
-</ul>
+<p class="pool-meta">All elements · <span class="hl">Effect (I) (Lv. 1)</span> and <span class="hl">Effect (II) (Lv. 5)</span> · Identical effects stack.</p>
 
 <div class="attr-card">
   <h4 id="531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost (for 10 seconds)</h4>
@@ -1311,7 +1286,6 @@
     </div>
   </div>
   <ul>
-    <li>Can stack with identical effects.</li>
     <li>Capped at <span class="hl">400 ATK</span> per activation.</li>
   </ul>
 </div>
@@ -1320,7 +1294,6 @@
   <h4 id="532-hp-recovery--instant-heal">5.3.2 HP Recovery / Instant Heal</h4>
   <ul>
     <li>Recover <span class="hl">+50 to +120 HP</span> immediately upon activation.</li>
-    <li>Can stack with identical effects.</li>
     <li>Capped at <span class="hl">500 HP</span> per activation.</li>
   </ul>
 </div>
@@ -1328,60 +1301,34 @@
 <div class="attr-card">
   <h4 id="533-hp-recovery-speed--regeneration-for-10-seconds">5.3.3 HP Recovery Speed / Regeneration (for 10 seconds)</h4>
   <ul>
-    <li>Recover <span class="hl">+5 to +10 HP/s</span> continuously for 10 seconds.</li>
-    <li>Can stack with identical effects.</li>
+    <li>Recover <span class="hl">+5 to +10 HP/s</span> continuously for 10 seconds upon activation.</li>
   </ul>
 </div>
 
 <div class="attr-card">
   <h4 id="534-effect-resistance">5.3.4 Effect Resistance</h4>
   <ul>
-    <li>Gain <span class="hl">+5% to +8%</span> debuff resistance.</li>
-    <li>Can stack with identical effects.</li>
+    <li>Gain <span class="hl">+5% to +8%</span> debuff resistance upon skill activation (no duration limit).</li>
   </ul>
 </div>
 
 
 <!-- ============ 6. FAQ ============ -->
 <h2 id="6-faq">6. FAQ</h2>
-<p>Short answers, with links to the full explanation.</p>
+<p>Quick answers to the most common misconceptions.</p>
 
 <dl class="faq">
-  <dt>Q: Can I change my rune’s attributes or effects?</dt>
-  <dd>No. All attributes, effects, and their values are randomly generated (RNG). See <a href="#43-rune-attribute-slots">4.3 Rune Attribute Slots</a> and <a href="#44-rune-effect-slots">4.4 Rune Effect Slots</a>.</dd>
+  <dt>Q: Can I change or reroll a rune’s attributes or effects?</dt>
+  <dd>No. All random attributes, effects, and values are fixed once rolled (see <a href="#43-rune-attribute-slots">4.3</a> and <a href="#44-rune-effect-slots">4.4</a>).</dd>
 
-  <dt>Q: The skill activates “once per battle,” but I’ve seen it activate more than once. Why?</dt>
-  <dd>Rune effects can add bonus activations. See <a href="#34-bonus-activations">3.4 Bonus Activations</a>.</dd>
+  <dt>Q: Can I start with a different element Ninja and relay into the matching one?</dt>
+  <dd>No. Starting with a non-matching Ninja voids the skill for the entire battle (see <a href="#31-ninja">3.1 Ninja</a>).</dd>
 
-  <dt>Q: What does a relay do to my skill?</dt>
-  <dd>Your 1st relay restarts the running countdown, and your 2nd has no further effect. See <a href="#33-relay">3.3 Relay</a>.</dd>
+  <dt>Q: Do bonus activations stack Permanent ATK Boost?</dt>
+  <dd>No. Only 1 stack can be active at a time, though it can re-activate after relaying (see <a href="#34-relay">3.4</a> and <a href="#521-permanent-atk-boost-wind-element-runes-only">5.2.1</a>).</dd>
 
-  <dt>Q: What happens if my Ninja’s element doesn’t match the skill?</dt>
-  <dd>The countdown won’t start. See <a href="#32-countdown-and-condition">3.2 Countdown and Condition</a>.</dd>
-
-  <dt>Q: Do runes still help if I don’t have a complete set?</dt>
-  <dd>Only partly: Rune Attributes work, Rune Effects don’t. See <a href="#12-rune-sets">1.2 Rune Sets</a>.</dd>
-
-  <dt>Q: Do Rune Attributes only work for a Ninja of the matching element?</dt>
-  <dd>No. They work for any deployed Ninja. See <a href="#43-rune-attribute-slots">4.3 Rune Attribute Slots</a>.</dd>
-
-  <dt>Q: Can my Level 5 rune give a First Class effect? Can it match my Level 1 effect?</dt>
-  <dd>No to the first. Yes to the second, but only for Second and Third Class effects. See <a href="#44-rune-effect-slots">4.4 Rune Effect Slots</a>.</dd>
-
-  <dt>Q: Can I roll the same Second Class effect in both slots on one rune?</dt>
-  <dd>Yes, though so far this has only been confirmed for Permanent ATK Boost. See <a href="#44-rune-effect-slots">4.4 Rune Effect Slots</a>.</dd>
-
-  <dt>Q: Does Rune Attribute (II) get stronger when I enhance the rune past Lv. 8?</dt>
-  <dd>No. See <a href="#43-rune-attribute-slots">4.3 Rune Attribute Slots</a>.</dd>
-
-  <dt>Q: Can I stack identical effects?</dt>
-  <dd>Yes, for the Second and Third Class effects listed with that rule. Temporary ATK Boost is capped at 400 ATK for 10 seconds, and HP Recovery / Instant Heal is capped at 500 HP per activation. See <a href="#5-rune-effects">Section 5</a>.</dd>
-
-  <dt>Q: Do bonus activations increase Permanent ATK Boost?</dt>
-  <dd>No. It triggers on the first activation and does not increase with bonus activations. See <a href="#521-permanent-atk-boost-wind-element-runes-only">5.2.1</a>.</dd>
-
-  <dt>Q: How much do I get back from dismantling a rune?</dt>
-  <dd>See <a href="#45-dismantling-and-locking">4.5 Dismantling and Locking</a>.</dd>
+  <dt>Q: Do I lose materials if I use an enhanced rune directly instead of dismantling it first?</dt>
+  <dd>No. Direct use and dismantling return the same amount (see <a href="#45-dismantling-and-locking">4.5</a>).</dd>
 </dl>
 
 </main>
