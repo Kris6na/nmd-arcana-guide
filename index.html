@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Version: v34 -->
+<!-- Version: v35 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -78,6 +78,13 @@
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 18px);
     -webkit-text-size-adjust: 100%;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 
   body {
@@ -489,7 +496,7 @@
   }
 
   /* Unified Content Cards (Sections 2 & 5) */
-  .attr-card {
+  .content-card {
     margin: 1rem 0;
     padding: 15px 16px;
     border-radius: 12px;
@@ -499,46 +506,46 @@
     border: 1px solid color-mix(in srgb, var(--accent-2) 22%, var(--border));
     border-left: 3.5px solid var(--accent-2);
   }
-  .attr-card h3,
-  .attr-card h4 {
+  .content-card h3,
+  .content-card h4 {
     margin: 0 0 0.7rem;
     scroll-margin-top: calc(var(--header-h) + 32px);
   }
-  .attr-card > p {
+  .content-card > p {
     margin: 0 0 0.75rem;
     font-size: 0.95rem;
     color: var(--text-muted);
   }
-  .attr-card .point-list {
+  .content-card .point-list {
     margin: 0;
   }
-  .attr-card .point {
+  .content-card .point {
     padding-left: 1.2rem;
     margin: 0.8rem 0;
   }
-  .attr-card .point:first-child { margin-top: 0; }
-  .attr-card .point:last-child { margin-bottom: 0; }
-  .attr-card .point-title {
+  .content-card .point:first-child { margin-top: 0; }
+  .content-card .point:last-child { margin-bottom: 0; }
+  .content-card .point-title {
     font-size: 0.93rem;
   }
-  .attr-card .point-title::before {
+  .content-card .point-title::before {
     left: -0.92rem;
   }
-  .attr-card .point > p {
+  .content-card .point > p {
     font-size: 0.95rem;
   }
-  .attr-card ul {
+  .content-card ul {
     margin: 0;
     padding-left: 1.2rem;
     font-size: 0.96rem;
   }
-  .attr-card .point-list + ul {
+  .content-card .point-list + ul {
     margin-top: 0.95rem;
     padding-top: 0.85rem;
     border-top: 1px solid var(--border);
   }
-  .attr-card li { margin-bottom: 0.4rem; }
-  .attr-card li:last-child { margin-bottom: 0; }
+  .content-card li { margin-bottom: 0.4rem; }
+  .content-card li:last-child { margin-bottom: 0; }
 
   p { margin: 0.65rem 0 1rem; text-wrap: pretty; }
   strong { font-weight: 700; color: var(--heading); }
@@ -669,7 +676,7 @@
       padding: 0;
     }
     h2, h3, h4 { break-after: avoid; }
-    .attr-card,
+    .content-card,
     .callout,
     .table-wrap { break-inside: avoid; }
   }
@@ -762,9 +769,9 @@
           <li>
             <a href="#53-third-class-effect-pool">5.3 Third Class Pool</a>
             <ul>
-              <li><a href="#531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost</a></li>
-              <li><a href="#532-hp-recovery--instant-heal">5.3.2 HP Recovery (Instant)</a></li>
-              <li><a href="#533-hp-recovery-speed--regeneration-for-10-seconds">5.3.3 HP Recovery Boost</a></li>
+              <li><a href="#531-temporary-atk-boost-10-seconds">5.3.1 Temporary ATK Boost</a></li>
+              <li><a href="#532-hp-recovery-instant">5.3.2 HP Recovery (Instant)</a></li>
+              <li><a href="#533-hp-recovery-boost-10-seconds">5.3.3 HP Recovery Boost</a></li>
               <li><a href="#534-effect-resistance">5.3.4 Effect Resistance</a></li>
             </ul>
           </li>
@@ -780,7 +787,7 @@
 <h1>Ninja Must Die: Arcana System</h1>
 <p class="intro">This guide focuses exclusively on High-Tier Arcana.</p>
 
-<div class="callout data-note">
+<div class="callout data-note" role="note">
   <p class="title"><span aria-hidden="true">⚠️</span> Data Note</p>
   <p>The ranges in this guide are based on data from thousands of runes. If you get values outside these ranges, you are either very lucky or very unlucky.</p>
 </div>
@@ -827,12 +834,12 @@
 <div class="table-wrap">
   <table>
     <thead>
-      <tr><th>Arcana Feature</th><th>Correct Rune Set</th><th>Incorrect Rune Set</th></tr>
+      <tr><th scope="col">Arcana Feature</th><th scope="col">Correct Rune Set</th><th scope="col">Incorrect Rune Set</th></tr>
     </thead>
     <tbody>
-      <tr><td><span class="row-head">Rune Attributes</span></td><td><span aria-hidden="true">✅</span> Work</td><td><span aria-hidden="true">✅</span> Work</td></tr>
-      <tr><td><span class="row-head">Rune Effects</span></td><td><span aria-hidden="true">✅</span> Work (active in battle)</td><td><span aria-hidden="true">❌</span> Do not work</td></tr>
-      <tr><td><span class="row-head">Arcana skill</span></td><td><span aria-hidden="true">✅</span> Activates</td><td><span aria-hidden="true">❌</span> Does not activate</td></tr>
+      <tr><th scope="row" class="row-head">Rune Attributes</th><td><span aria-hidden="true">✅</span> Work</td><td><span aria-hidden="true">✅</span> Work</td></tr>
+      <tr><th scope="row" class="row-head">Rune Effects</th><td><span aria-hidden="true">✅</span> Work (active in battle)</td><td><span aria-hidden="true">❌</span> Do not work</td></tr>
+      <tr><th scope="row" class="row-head">Arcana skill</th><td><span aria-hidden="true">✅</span> Activates</td><td><span aria-hidden="true">❌</span> Does not activate</td></tr>
     </tbody>
   </table>
 </div>
@@ -842,7 +849,7 @@
 <h2 id="2-high-tier-arcana-skills">2. High-Tier Arcana Skills</h2>
 <p>There are <span class="hl">5</span> high-tier arcana skills: <span class="hl">4</span> element-specific skills and <span class="hl">Divine Blessing</span>, which works with all Ninjas.</p>
 
-<div class="attr-card">
+<div class="content-card">
   <h3 id="21-kamaitachi-wind-element-ninja-only">2.1 Kamaitachi <span class="heading-sub">(Wind Element Ninja Only)</span></h3>
   <div class="point-list">
     <div class="point">
@@ -860,7 +867,7 @@
   </div>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h3 id="22-beast-bull-lightning-element-ninja-only">2.2 Beast Bull <span class="heading-sub">(Lightning Element Ninja Only)</span></h3>
   <div class="point-list">
     <div class="point">
@@ -878,7 +885,7 @@
   </div>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h3 id="23-blowfish-water-element-ninja-only">2.3 Blowfish <span class="heading-sub">(Water Element Ninja Only)</span></h3>
   <div class="point-list">
     <div class="point">
@@ -896,7 +903,7 @@
   </div>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h3 id="24-candle-dragon-fire-element-ninja-only">2.4 Candle Dragon <span class="heading-sub">(Fire Element Ninja Only)</span></h3>
   <div class="point-list">
     <div class="point">
@@ -914,7 +921,7 @@
   </div>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h3 id="25-divine-blessing-all-ninjas">2.5 Divine Blessing <span class="heading-sub">(All Ninjas)</span></h3>
   <div class="point-list">
     <div class="point">
@@ -980,7 +987,7 @@
 <div class="table-wrap">
   <table>
     <thead>
-      <tr><th>When you relay</th><th>What happens</th></tr>
+      <tr><th scope="col">When you relay</th><th scope="col">What happens</th></tr>
     </thead>
     <tbody>
       <tr>
@@ -1006,7 +1013,7 @@
 <div class="point-list">
   <div class="point">
     <div class="point-title">Active buffs</div>
-    <p>All active buffs from <a href="#5-rune-effects">Rune Effects</a> (ATK Boost, HP Recovery Speed Boost, Effect Resistance) end immediately when you relay.</p>
+    <p>All active buffs from <a href="#5-rune-effects">Rune Effects</a> (ATK Boost, HP Recovery Boost, Effect Resistance) end immediately when you relay.</p>
   </div>
   <div class="point">
     <div class="point-title">Passive buffs</div>
@@ -1018,13 +1025,13 @@
 <h2 id="4-runes">4. Runes</h2>
 <ul>
   <li>Every rune grants <span class="hl">Rune Attributes</span> and <span class="hl">Rune Effects</span>.</li>
-  <li>Rune Attributes are passive Ninja buffs.These buffs are always in effect throughout a battle.</li>
-  <li>Rune Effects either enhance the arcana skill itself or grant active Ninja buffs. These buffs take effect when the skill activates.</li>
+  <li>Rune Attributes are <span class="hl">passive Ninja buffs</span>. These buffs are always in effect throughout a battle.</li>
+  <li>Rune Effects either enhance the arcana skill itself or grant <span class="hl">active Ninja buffs</span>. These buffs take effect when the skill activates.</li>
   <li>All attributes (except Rune Attribute (I)), effects, and stat values are <span class="hl">rolled randomly</span> by the system and cannot be changed or rerolled.</li>
 </ul>
 
 <h3 id="41-rune-elements-and-sources">4.1 Rune Elements and Sources</h3>
-<p>Runes come in 4 elements: Wind, Lightning, Water, and Fire.</p>
+<p>Runes come in <span class="hl">4</span> elements: Wind, Lightning, Water, and Fire.</p>
 <p>Runes are obtained from the weekly event <span class="hl">Four Symbols Exploration</span>.</p>
 
 <h3 id="42-enhancing-and-leveling">4.2 Enhancing and Leveling</h3>
@@ -1087,28 +1094,28 @@
   <li>Obtainable in the <span class="hl">Rune Effect (I)</span> slot only.</li>
 </ul>
 
-<div class="attr-card">
+<div class="content-card">
   <h4 id="511-additional-skill-activation-wind-element-runes-only">5.1.1 Additional Skill Activation <span class="heading-sub">(Wind Element Runes Only)</span></h4>
   <ul>
     <li>Grants <span class="hl">+1 arcana skill activation</span> per battle at <span class="hl">20% to 50%</span> of original skill DMG (see <a href="#33-bonus-activations">3.3 Bonus Activations</a>).</li>
   </ul>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h4 id="512-skill-activation-on-relay-lightning-element-runes-only">5.1.2 Skill Activation on Relay <span class="heading-sub">(Lightning Element Runes Only)</span></h4>
   <ul>
     <li>Immediately triggers the arcana skill once on your <span class="hl">1st relay</span> at <span class="hl">50% to 100%</span> of original DMG.</li>
   </ul>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h4 id="513-skill-countdown-reduction-water-element-runes-only">5.1.3 Skill Countdown Reduction <span class="heading-sub">(Water Element Runes Only)</span></h4>
   <ul>
     <li>Reduces the skill activation countdown by <span class="hl">5s to 12s</span>, including the additional activation countdown.</li>
   </ul>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h4 id="514-skill-upgrade-fire-element-runes-only">5.1.4 Skill Upgrade <span class="heading-sub">(Fire Element Runes Only)</span></h4>
   <p>Enhances the active effect of the specific arcana skill:</p>
   <div class="point-list">
@@ -1142,7 +1149,7 @@
   <li>Identical effects in a rune set <span class="hl">stack</span> together.</li>
 </ul>
 
-<div class="attr-card">
+<div class="content-card">
   <h4 id="521-permanent-atk-boost-wind-element-runes-only">5.2.1 Permanent ATK Boost <span class="heading-sub">(Wind Element Runes Only)</span></h4>
   <ul>
     <li>Gain <span class="hl">+50 to +120 ATK</span> upon skill activation until you die or relay.</li>
@@ -1151,21 +1158,21 @@
   </ul>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h4 id="522-skill-crit-dmg-lightning-element-runes-only">5.2.2 Skill Crit DMG <span class="heading-sub">(Lightning Element Runes Only)</span></h4>
   <ul>
     <li>Gain <span class="hl">+10% to +30%</span> Crit DMG for the arcana skill.</li>
   </ul>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h4 id="523-skill-dmg-increase-water-element-runes-only">5.2.3 Skill DMG Increase <span class="heading-sub">(Water Element Runes Only)</span></h4>
   <ul>
     <li>Gain <span class="hl">+10% to +15%</span> DMG for the arcana skill.</li>
   </ul>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h4 id="524-skill-crit-rate-fire-element-runes-only">5.2.4 Skill Crit Rate <span class="heading-sub">(Fire Element Runes Only)</span></h4>
   <ul>
     <li>Gain <span class="hl">+5% to +25%</span> Crit Rate for the arcana skill.</li>
@@ -1179,8 +1186,8 @@
   <li>Identical effects in a rune set <span class="hl">stack</span> together.</li>
 </ul>
 
-<div class="attr-card">
-  <h4 id="531-temporary-atk-boost-for-10-seconds">5.3.1 Temporary ATK Boost (10 seconds)</h4>
+<div class="content-card">
+  <h4 id="531-temporary-atk-boost-10-seconds">5.3.1 Temporary ATK Boost (10 seconds)</h4>
   <div class="point-list">
     <div class="point">
       <div class="point-title">Beast Bull, Blowfish, Divine Blessing</div>
@@ -1200,22 +1207,22 @@
   </ul>
 </div>
 
-<div class="attr-card">
-  <h4 id="532-hp-recovery--instant-heal">5.3.2 HP Recovery (Instant)</h4>
+<div class="content-card">
+  <h4 id="532-hp-recovery-instant">5.3.2 HP Recovery (Instant)</h4>
   <ul>
     <li>Recover <span class="hl">+50 to +120 HP</span> immediately upon activation.</li>
     <li>Capped at <span class="hl">+500 HP</span> per activation.</li>
   </ul>
 </div>
 
-<div class="attr-card">
-  <h4 id="533-hp-recovery-speed--regeneration-for-10-seconds">5.3.3 HP Recovery Boost (10 seconds)</h4>
+<div class="content-card">
+  <h4 id="533-hp-recovery-boost-10-seconds">5.3.3 HP Recovery Boost (10 seconds)</h4>
   <ul>
-    <li>Recover <span class="hl">+5 to +10 HP/s</span> continuously for 10 seconds upon activation.</li>
+    <li>Recover <span class="hl">+5 to +10 HP/s</span> continuously for <span class="hl">10 seconds</span> upon activation.</li>
   </ul>
 </div>
 
-<div class="attr-card">
+<div class="content-card">
   <h4 id="534-effect-resistance">5.3.4 Effect Resistance</h4>
   <ul>
     <li>Gain <span class="hl">+5% to +8%</span> debuff resistance upon skill activation.</li>
